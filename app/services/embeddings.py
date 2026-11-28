@@ -40,15 +40,44 @@ def generate_embedding(text_content):
     return list(_embed(settings.EMBEDDING_MODEL, text_content.strip()))
 
 
-def embed_batch_with_retry(batch, max_retries=3):
+def embed_batch_with_retry(batch, max_retries=5):
+    from google.genai import types
+    batch = [c.strip() for c in batch]
+    if not batch:
+        return []
+    max_attempts = max(1, min(max_retries, 6))
+    # Try true multi-document batching via Content objects first (uses batchEmbedContents, 1 HTTP call per batch)
+    for attempt in range(max_attempts):
+        try:
+            content_objs = [types.Content(parts=[types.Part.from_text(text=t)]) for t in batch]
+            response = get_genai_client().models.embed_content(
+                model=settings.EMBEDDING_MODEL,
+                contents=content_objs,
+                config={"output_dimensionality": 768},
+            )
+            if len(response.embeddings) == len(batch):
+                return [validate_embedding(e.values) for e in response.embeddings]
+            break
+        except Exception as err:
+            msg = str(err)
+            if "PerDay" in msg or "per_day" in msg.lower():
+                raise
+            if attempt + 1 >= max_attempts:
+                raise
+            wait_s = 20 * (attempt + 1) if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) else (2 ** attempt)
+            time.sleep(wait_s)
+
+    # Fallback: per-item embedding with rate-limit-aware backoff
     embeddings = []
     for content in batch:
-        for attempt in range(max(1, min(max_retries, 3))):
+        for attempt in range(max_attempts):
             try:
                 embeddings.append(generate_embedding(content))
                 break
-            except Exception:
-                if attempt + 1 >= max(1, min(max_retries, 3)):
+            except Exception as err:
+                msg = str(err)
+                if "PerDay" in msg or "per_day" in msg.lower() or attempt + 1 >= max_attempts:
                     raise
-                time.sleep(2 ** attempt)
+                wait_s = 20 * (attempt + 1) if ("429" in msg or "RESOURCE_EXHAUSTED" in msg) else (2 ** attempt)
+                time.sleep(wait_s)
     return embeddings

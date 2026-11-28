@@ -3,11 +3,11 @@
     "hero_name": "Anti-Mage",
     "builds": [
       {
-        "name": "Battle Fury",
+        "name": "Pos 1 Carry",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Magic Wand, Battle Fury",
-        "mid": "Manta Style, Black King Bar, Skull Basher",
-        "late": "Abyssal Blade, Butterfly, Eye of Skadi, Aghanim's Scepter"
+        "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
+        "mid": "Manta Style, Black King Bar, Aghanim's Scepter",
+        "late": "Abyssal Blade, Butterfly, Eye of Skadi, Swift Blink"
       }
     ]
   },
@@ -15,11 +15,11 @@
     "hero_name": "Axe",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Iron Branch, Ring of Protection, Tango, Faerie Fire",
-        "early": "Phase Boots, Bracer, Soul Ring, Vanguard",
-        "mid": "Blink Dagger, Blade Mail, Aghanim's Shard, Spirit Vessel",
-        "late": "Black King Bar, Shiva's Guard, Heart of Tarrasque, Lotus Orb, Manta Style"
+        "name": "Pos 3 Offlane",
+        "starting": "Tango, Iron Branch, Gauntlets of Strength, Quelling Blade, Circlet",
+        "early": "Phase Boots, Magic Wand, Bracer, Vanguard",
+        "mid": "Blink Dagger, Blade Mail, Black King Bar, Aghanim's Shard",
+        "late": "Aghanim's Scepter, Lotus Orb, Heart of Tarrasque, Shiva's Guard"
       }
     ]
   },
@@ -27,11 +27,11 @@
     "hero_name": "Bane",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Smoke of Deceit",
-        "early": "Arcane Boots",
-        "mid": "Ghost Scepter, Solar Crest, Aghanim's Scepter, Aghanim's Shard",
-        "late": "Blink Dagger, Aether Lens, Force Staff, Glimmer Cape, Shadow Blade"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Blink Dagger, Aether Lens, Glimmer Cape, Force Staff",
+        "late": "Aghanim's Scepter, Eul's Scepter of Divinity, Spirit Vessel, Aeon Disk"
       }
     ]
   },
@@ -39,11 +39,18 @@
     "hero_name": "Bloodseeker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Quelling Blade, Circlet, Tango, Magic Stick",
-        "early": "Phase Boots, Wraith Band, Null Talisman, Bracer",
-        "mid": "Aghanim's Shard, Manta Style, Sange and Yasha, Radiance",
-        "late": "Black King Bar, Butterfly, Abyssal Blade, Swift Blink, Mjollnir"
+        "name": "Mjollnir",
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+        "early": "Phase Boots, Wraith Band, Magic Wand, Maelstrom",
+        "mid": "Black King Bar, Mjollnir, Sange and Yasha, Aghanim's Shard",
+        "late": "Abyssal Blade, Butterfly, Satanic, Swift Blink"
+      },
+      {
+        "name": "Radiance",
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+        "early": "Phase Boots, Magic Wand, Bracer, Radiance",
+        "mid": "Black King Bar, Aghanim's Scepter, Sange and Yasha",
+        "late": "Shiva's Guard, Bloodstone, Abyssal Blade, Overwhelming Blink"
       }
     ]
   },
@@ -51,11 +58,11 @@
     "hero_name": "Crystal Maiden",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Enchanted Mango, Faerie Fire",
-        "early": "Tranquil Boots, Null Talisman, Soul Ring",
-        "mid": "Aghanim's Shard, Drum of Endurance, Ghost Scepter, Aether Lens",
-        "late": "Blink Dagger, Glimmer Cape, Black King Bar, Force Staff, Solar Crest"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Enchanted Mango, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Drum of Endurance",
+        "late": "Black King Bar, Aghanim's Scepter, Eul's Scepter of Divinity, Consecrated Wraps"
       }
     ]
   },
@@ -63,11 +70,11 @@
     "hero_name": "Drow Ranger",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Circlet, Tango, Magic Stick",
-        "early": "Power Treads, Wraith Band, Null Talisman, Bracer",
-        "mid": "Manta Style, Aghanim's Scepter, Aghanim's Shard, Falcon Blade",
-        "late": "Black King Bar, Butterfly, Silver Edge, Hurricane Pike, Daedalus"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Slippers of Agility",
+        "early": "Power Treads, Falcon Blade, Wraith Band, Magic Wand",
+        "mid": "Hurricane Pike, Manta Style, Shadow Blade",
+        "late": "Aghanim's Scepter, Butterfly, Black King Bar, Daedalus"
       }
     ]
   },
@@ -75,11 +82,18 @@
     "hero_name": "Earthshaker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Enchanted Mango, Clarity",
-        "early": "Power Treads, Bottle, Soul Ring, Bracer",
-        "mid": "Aghanim's Shard, Blink Dagger, Aghanim's Scepter",
-        "late": "Black King Bar, Yasha and Kaya, Refresher Orb, Octarine Core, Aeon Disk"
+        "name": "Pos 2 Mid",
+        "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Magic Stick",
+        "early": "Bottle, Power Treads, Blink Dagger, Magic Wand",
+        "mid": "Black King Bar, Yasha and Kaya, Aghanim's Shard",
+        "late": "Octarine Core, Refresher Orb, Aghanim's Blessing, Daedalus"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Magic Stick, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Soul Ring",
+        "mid": "Blink Dagger, Force Staff, Black King Bar",
+        "late": "Yasha and Kaya, Eul's Scepter of Divinity, Refresher Orb, Octarine Core"
       }
     ]
   },
@@ -91,14 +105,14 @@
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Faerie Fire",
         "early": "Phase Boots, Magic Wand, Battle Fury",
         "mid": "Manta Style, Aghanim's Scepter, Butterfly",
-        "late": "Swift Blink, Eye of Skadi, Abyssal Blade, Refresher Orb"
+        "late": "Swift Blink, Abyssal Blade, Eye of Skadi, Nullifier"
       },
       {
         "name": "Maelstrom",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Faerie Fire",
-        "early": "Phase Boots, Wraith Band, Maelstrom",
-        "mid": "Manta Style, Diffusal Blade or Gleipnir, Aghanim's Scepter",
-        "late": "Butterfly, Nullifier, Swift Blink, Eye of Skadi"
+        "early": "Phase Boots, Wraith Band, Magic Wand, Maelstrom",
+        "mid": "Manta Style, Mjollnir, Aghanim's Scepter",
+        "late": "Butterfly, Nullifier, Swift Blink, Abyssal Blade"
       }
     ]
   },
@@ -106,18 +120,18 @@
     "hero_name": "Mirana",
     "builds": [
       {
-        "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Slippers of Agility",
-        "early": "Bottle, Power Treads, Maelstrom",
-        "mid": "Manta Style, Black King Bar, Gleipnir",
-        "late": "Eye of Skadi, Butterfly, Daedalus, Scythe of Vyse"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Circlet",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Eul's Scepter of Divinity, Essence Distiller, Spirit Vessel",
+        "late": "Rod of Atos, Force Staff, Lotus Orb, Blink Dagger"
       },
       {
-        "name": "Pos 4 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-        "early": "Tranquil or Arcane Boots, Magic Wand, Urn of Shadows",
-        "mid": "Spirit Vessel, Eul's Scepter, Force Staff, Solar Crest",
-        "late": "Lotus Orb, Glimmer Cape, Scythe of Vyse, Wind Waker"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Slippers of Agility",
+        "early": "Power Treads, Magic Wand, Wraith Band, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Manta Style, Crystalys",
+        "late": "Black King Bar, Mjollnir, Yasha and Kaya, Hydra's Breath"
       }
     ]
   },
@@ -125,18 +139,18 @@
     "hero_name": "Morphling",
     "builds": [
       {
-        "name": "Dragon Lance & Manta Physical Build",
+        "name": "Physical",
         "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Morbid Mask, Dragon Lance",
-        "mid": "Manta Style, Linken's Sphere or Black King Bar, Butterfly",
-        "late": "Eye of Skadi, Satanic, Swift Blink, Daedalus"
+        "early": "Power Treads, Magic Wand, Vlads or Morbid Mask, Dragon Lance",
+        "mid": "Manta Style, Black King Bar, Linken's Sphere, Butterfly",
+        "late": "Eye of Skadi, Satanic, Daedalus, Swift Blink"
       },
       {
-        "name": "Kaya & Sange Shotgun / Magic Build",
+        "name": "Kaya & Sange",
         "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Falcon Blade, Kaya",
-        "mid": "Kaya and Sange, Ethereal Blade, Black King Bar",
-        "late": "Eye of Skadi, Butterfly, Satanic, Swift Blink"
+        "early": "Power Treads, Magic Wand, Falcon Blade",
+        "mid": "Manta Style, Kaya and Sange, Black King Bar, Aghanim's Scepter",
+        "late": "Eye of Skadi, Butterfly, Satanic, Skypiercer"
       }
     ]
   },
@@ -144,17 +158,17 @@
     "hero_name": "Shadow Fiend",
     "builds": [
       {
-        "name": "Physical / Dragon Lance & Daedalus Build",
-        "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-        "early": "Power Treads, Wraith Band, Dragon Lance",
-        "mid": "Shadow Blade, Black King Bar, Daedalus",
-        "late": "Silver Edge, Butterfly, Swift Blink, Satanic"
+        "name": "Pos 1 Physical",
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
+        "early": "Power Treads, Magic Wand, Wraith Band, Dragon Lance",
+        "mid": "Mask of Madness, Hurricane Pike, Black King Bar, Daedalus",
+        "late": "Satanic, Butterfly, Silver Edge, Swift Blink"
       },
       {
-        "name": "Magic / Eul's & Blink Requiem Build",
-        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-        "early": "Power Treads, Bottle, Eul's Scepter",
-        "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
+        "name": "Pos 2 Magic",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Bottle, Power Treads, Magic Wand, Eul's Scepter of Divinity",
+        "mid": "Blink Dagger, Black King Bar, Kaya and Sange, Aghanim's Scepter",
         "late": "Scythe of Vyse, Arcane Blink, Refresher Orb, Wind Waker"
       }
     ]
@@ -163,11 +177,11 @@
     "hero_name": "Phantom Lancer",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Quelling Blade, Tango, Faerie Fire, Circlet",
-        "early": "Power Treads, Wraith Band, Bracer, Urn of Shadows",
-        "mid": "Manta Style, Aghanim's Shard, Diffusal Blade",
-        "late": "Eye of Skadi, Bloodthorn, Heart of Tarrasque, Aghanim's Blessing, Butterfly"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Quelling Blade, Tango, Magic Stick, Circlet",
+        "early": "Power Treads, Magic Wand, Wraith Band, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Manta Style, Sange and Yasha",
+        "late": "Eye of Skadi, Heart of Tarrasque, Bloodthorn, Disperser"
       }
     ]
   },
@@ -175,11 +189,11 @@
     "hero_name": "Puck",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Magic Stick",
-        "early": "Power Treads, Bottle, Null Talisman, Wraith Band",
-        "mid": "Aghanim's Shard, Eul's Scepter of Divinity, Maelstrom, Hurricane Pike",
-        "late": "Parasma, Octarine Core, Linken's Sphere, Overwhelming Blink, Aeon Disk"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet",
+        "early": "Bottle, Power Treads, Witch Blade, Magic Wand",
+        "mid": "Blink Dagger, Eul's Scepter of Divinity, Aghanim's Shard, Force Staff",
+        "late": "Parasma, Octarine Core, Aghanim's Scepter, Linken's Sphere"
       }
     ]
   },
@@ -187,18 +201,18 @@
     "hero_name": "Pudge",
     "builds": [
       {
-        "name": "Pos 1/3 Core",
-        "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Vanguard, Blade Mail",
-        "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
-        "late": "Heart of Tarrasque, Shiva's Guard, Overwhelming Blink, Bloodstone"
+        "name": "Pos 4/5 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Enchanted Mango",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Aether Lens, Glimmer Cape, Force Staff",
+        "late": "Aghanim's Scepter, Black King Bar, Consecrated Wraps, Eul's Scepter of Divinity"
       },
       {
-        "name": "Pos 4 Support",
-        "starting": "Tango, Blood Grenade, Observer Ward, Sentry Ward, Iron Branch, Magic Stick",
-        "early": "Tranquil Boots, Magic Wand, Glimmer Cape",
-        "mid": "Blink Dagger, Force Staff, Aghanim's Shard",
-        "late": "Lotus Orb, Wind Waker, Aghanim's Scepter, Scythe of Vyse"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Circlet, Magic Stick",
+        "early": "Phase Boots, Bracer, Magic Wand, Soul Ring",
+        "mid": "Blink Dagger, Aghanim's Scepter, Consecrated Wraps, Blade Mail",
+        "late": "Black King Bar, Shiva's Guard, Heart of Tarrasque, Lotus Orb"
       }
     ]
   },
@@ -206,11 +220,11 @@
     "hero_name": "Razor",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Circlet, Magic Stick, Faerie Fire",
-        "early": "Power Treads, Wraith Band, Falcon Blade, Bottle",
-        "mid": "Manta Style, Sange and Yasha, Mage Slayer, Mjollnir",
-        "late": "Satanic, Black King Bar, Butterfly, Linken's Sphere, Nullifier"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Circlet, Faerie Fire, Slippers of Agility",
+        "early": "Power Treads, Magic Wand, Wraith Band, Falcon Blade",
+        "mid": "Black King Bar, Sange and Yasha, Consecrated Wraps, Manta Style",
+        "late": "Satanic, Aghanim's Scepter, Shiva's Guard, Butterfly"
       }
     ]
   },
@@ -218,11 +232,11 @@
     "hero_name": "Sand King",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Sentry Ward, Faerie Fire, Quelling Blade",
-        "early": "Phase Boots, Bottle, Bracer, Soul Ring",
-        "mid": "Blink Dagger, Spirit Vessel, Aghanim's Shard, Eul's Scepter of Divinity",
-        "late": "Black King Bar, Shiva's Guard, Abyssal Blade, Refresher Orb, Aghanim's Blessing"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Quelling Blade, Faerie Fire, Magic Stick",
+        "early": "Bottle, Phase Boots, Magic Wand, Aghanim's Shard",
+        "mid": "Black King Bar, Blink Dagger, Eul's Scepter of Divinity",
+        "late": "Shiva's Guard, Octarine Core, Daedalus, Aghanim's Blessing"
       }
     ]
   },
@@ -230,18 +244,18 @@
     "hero_name": "Storm Spirit",
     "builds": [
       {
-        "name": "Witch Blade & Orchid Burst Build",
-        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-        "early": "Power Treads, Bottle, Witch Blade",
+        "name": "Witch Blade",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Bottle, Power Treads, Magic Wand, Witch Blade",
         "mid": "Orchid Malevolence, Kaya and Sange, Black King Bar",
-        "late": "Bloodthorn, Scythe of Vyse, Shiva's Guard, Parasma"
+        "late": "Parasma, Scythe of Vyse, Bloodthorn, Shiva's Guard"
       },
       {
-        "name": "Bloodstone Scaling Build",
-        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-        "early": "Power Treads, Bottle, Kaya",
-        "mid": "Bloodstone, Black King Bar, Aghanim's Scepter",
-        "late": "Scythe of Vyse, Shiva's Guard, Refresher Orb, Wind Waker"
+        "name": "Bloodstone",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Bottle, Power Treads, Null Talisman, Kaya",
+        "mid": "Kaya and Sange, Black King Bar, Aghanim's Scepter, Shiva's Guard",
+        "late": "Scythe of Vyse, Bloodstone, Refresher Orb, Wind Waker"
       }
     ]
   },
@@ -249,18 +263,18 @@
     "hero_name": "Sven",
     "builds": [
       {
-        "name": "Echo Sabre & Cleave Burst Build",
+        "name": "Echo Sabre",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
         "early": "Power Treads, Magic Wand, Echo Sabre",
-        "mid": "Blink Dagger, Black King Bar, Harpoon",
-        "late": "Daedalus, Bloodthorn, Swift Blink, Satanic"
+        "mid": "Blink Dagger, Harpoon, Black King Bar, Daedalus",
+        "late": "Satanic, Assault Cuirass, Swift Blink, Abyssal Blade"
       },
       {
-        "name": "Mask of Madness & S&Y Fighting Build",
+        "name": "Mask of Madness",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Power Treads, Mask of Madness, Sange and Yasha",
-        "mid": "Blink Dagger, Black King Bar, Daedalus",
-        "late": "Bloodthorn, Swift Blink, Satanic, Assault Cuirass"
+        "early": "Power Treads, Magic Wand, Mask of Madness",
+        "mid": "Echo Sabre, Blink Dagger, Black King Bar, Daedalus",
+        "late": "Harpoon, Satanic, Swift Blink, Monkey King Bar"
       }
     ]
   },
@@ -268,25 +282,25 @@
     "hero_name": "Tiny",
     "builds": [
       {
-        "name": "Pos 1 Carry",
-        "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-        "early": "Power Treads, Echo Sabre, Shadow Blade",
-        "mid": "Black King Bar, Daedalus, Silver Edge, Assault Cuirass",
-        "late": "Satanic, Swift Blink, Moon Shard, Nullifier"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Quelling Blade",
+        "early": "Power Treads, Blink Dagger, Magic Wand, Soul Ring",
+        "mid": "Black King Bar, Eul's Scepter of Divinity, Assault Cuirass",
+        "late": "Harpoon, Daedalus, Aghanim's Scepter, Silver Edge"
       },
       {
-        "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-        "early": "Bottle, Power Treads, Blink Dagger",
-        "mid": "Echo Sabre or Harpoon, Black King Bar, Daedalus",
-        "late": "Assault Cuirass, Satanic, Overwhelming Blink, Refresher Orb"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Quelling Blade, Tango, Magic Stick, Circlet",
+        "early": "Power Treads, Echo Sabre, Magic Wand, Wraith Band",
+        "mid": "Blink Dagger, Harpoon, Sange and Yasha",
+        "late": "Black King Bar, Silver Edge, Daedalus, Assault Cuirass"
       },
       {
         "name": "Pos 4 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Boots of Speed",
-        "early": "Tranquil Boots, Magic Wand, Wind Lace",
-        "mid": "Blink Dagger, Force Staff, Aghanim's Shard, Eul's Scepter",
-        "late": "Lotus Orb, Solar Crest, Octarine Core, Wind Waker"
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Enchanted Mango",
+        "early": "Arcane Boots, Magic Wand, Soul Ring, Aghanim's Shard",
+        "mid": "Blink Dagger, Force Staff, Phylactery",
+        "late": "Wind Waker, Glimmer Cape, Octarine Core, Lotus Orb"
       }
     ]
   },
@@ -294,18 +308,18 @@
     "hero_name": "Vengeful Spirit",
     "builds": [
       {
-        "name": "Pos 1 Carry",
-        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Falcon Blade, Dragon Lance",
-        "mid": "Manta Style, Aghanim's Scepter, Black King Bar",
-        "late": "Butterfly, Daedalus, Hurricane Pike, Satanic"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Tranquil Boots, Magic Wand, Pavise, Aghanim's Shard",
+        "mid": "Solar Crest, Aether Lens, Force Staff, Glimmer Cape",
+        "late": "Aghanim's Scepter, Vladmir's Offering, Blink Dagger, Eul's Scepter of Divinity"
       },
       {
-        "name": "Pos 5 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-        "early": "Tranquil Boots, Magic Wand, Pavise or Solar Crest",
-        "mid": "Force Staff, Glimmer Cape, Aghanim's Scepter",
-        "late": "Lotus Orb, Wind Waker, Aeon Disk, Boots of Bearing"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Circlet, Slippers of Agility, Quelling Blade",
+        "early": "Power Treads, Wraith Band, Magic Wand, Orb of Corrosion",
+        "mid": "Aghanim's Scepter, Manta Style, Sange and Yasha",
+        "late": "Hydra's Breath, Butterfly, Monkey King Bar, Daedalus"
       }
     ]
   },
@@ -313,18 +327,25 @@
     "hero_name": "Windranger",
     "builds": [
       {
-        "name": "Pos 1/2 Core",
-        "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-        "early": "Power Treads, Bottle or Falcon Blade, Maelstrom",
-        "mid": "Black King Bar, Gleipnir, Linken's Sphere or Manta Style",
-        "late": "Daedalus, Scythe of Vyse, Butterfly, Nullifier"
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Circlet, Sentry Ward",
+        "early": "Power Treads, Magic Wand, Essence Distiller",
+        "mid": "Blink Dagger, Consecrated Wraps, Force Staff, Diffusal Blade",
+        "late": "Black King Bar, Orchid Malevolence, Eul's Scepter of Divinity, Spirit Vessel"
       },
       {
-        "name": "Pos 4/5 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-        "early": "Tranquil Boots, Magic Wand, Solar Crest",
-        "mid": "Force Staff, Glimmer Cape, Aghanim's Shard",
-        "late": "Scythe of Vyse, Lotus Orb, Wind Waker, Aeon Disk"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet",
+        "early": "Power Treads, Magic Wand, Null Talisman, Diffusal Blade",
+        "mid": "Black King Bar, Blink Dagger, Orchid Malevolence",
+        "late": "Daedalus, Mjollnir, Hydra's Breath, Linken's Sphere"
+      },
+      {
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Magic Stick",
+        "early": "Power Treads, Maelstrom, Magic Wand, Null Talisman",
+        "mid": "Black King Bar, Blink Dagger, Force Staff",
+        "late": "Mjollnir, Hydra's Breath, Daedalus, Satanic"
       }
     ]
   },
@@ -332,11 +353,18 @@
     "hero_name": "Zeus",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Enchanted Mango, Blood Grenade",
-        "early": "Arcane Boots, Bottle, Null Talisman, Soul Ring",
-        "mid": "Aghanim's Shard, Phylactery, Kaya and Sange, Aether Lens",
-        "late": "Refresher Orb, Divine Rapier, Octarine Core, Yasha and Kaya, Aghanim's Blessing"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Enchanted Mango, Magic Stick, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Aghanim's Scepter, Force Staff, Aether Lens, Phylactery",
+        "late": "Refresher Orb, Eul's Scepter of Divinity, Octarine Core, Yasha and Kaya"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Enchanted Mango, Mantle of Intelligence",
+        "early": "Bottle, Arcane Boots, Magic Wand, Null Talisman",
+        "mid": "Force Staff, Phylactery, Aghanim's Shard",
+        "late": "Refresher Orb, Yasha and Kaya, Octarine Core, Aghanim's Blessing"
       }
     ]
   },
@@ -344,11 +372,11 @@
     "hero_name": "Kunkka",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Circlet, Tango, Quelling Blade",
-        "early": "Phase Boots, Bracer, Bottle, Urn of Shadows",
-        "mid": "Aghanim's Scepter, Aghanim's Shard, Blade Mail, Radiance",
-        "late": "Shiva's Guard, Black King Bar, Daedalus, Scythe of Vyse, Silver Edge"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Circlet",
+        "early": "Phase Boots, Bracer, Magic Wand, Blade Mail",
+        "mid": "Aghanim's Scepter, Black King Bar, Radiance",
+        "late": "Shiva's Guard, Heart of Tarrasque, Daedalus, Octarine Core"
       }
     ]
   },
@@ -356,25 +384,25 @@
     "hero_name": "Lina",
     "builds": [
       {
-        "name": "Pos 1 Carry",
-        "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-        "early": "Falcon Blade, Phase Boots, Maelstrom",
-        "mid": "Black King Bar, Gleipnir, Daedalus, Hurricane Pike",
-        "late": "Satanic, Butterfly, Swift Blink, Silver Edge"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Boots of Travel, Magic Wand, Null Talisman, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Yasha and Kaya, Blink Dagger, Shadow Blade",
+        "late": "Black King Bar, Ethereal Blade, Scythe of Vyse, Linken's Sphere"
       },
       {
-        "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
-        "early": "Bottle, Boots of Travel, Eul's Scepter of Divinity",
-        "mid": "Black King Bar, Aghanim's Scepter, Scythe of Vyse",
-        "late": "Octarine Core, Ethereal Blade, Refresher Orb, Swift Blink"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Magic Stick",
+        "early": "Boots of Travel, Maelstrom, Falcon Blade, Null Talisman",
+        "mid": "Hurricane Pike, Shadow Blade, Monkey King Bar",
+        "late": "Mjollnir, Black King Bar, Satanic, Daedalus"
       },
       {
         "name": "Pos 4 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-        "early": "Arcane Boots, Magic Wand, Wind Lace",
-        "mid": "Aether Lens, Eul's Scepter of Divinity, Force Staff",
-        "late": "Glimmer Cape, Aghanim's Shard, Scythe of Vyse, Lotus Orb"
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Eul's Scepter of Divinity, Aether Lens, Blink Dagger, Force Staff",
+        "late": "Aghanim's Scepter, Yasha and Kaya, Rod of Atos, Scythe of Vyse"
       }
     ]
   },
@@ -382,11 +410,11 @@
     "hero_name": "Lion",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Tranquil Boots, Bracer, Null Talisman",
-        "mid": "Blink Dagger, Ghost Scepter, Drum of Endurance, Eul's Scepter of Divinity",
-        "late": "Force Staff, Glimmer Cape, Aether Lens, Aeon Disk, Shadow Blade"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Consecrated Wraps",
+        "late": "Aether Lens, Eul's Scepter of Divinity, Aghanim's Scepter, Aeon Disk"
       }
     ]
   },
@@ -394,11 +422,11 @@
     "hero_name": "Shadow Shaman",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Faerie Fire",
-        "early": "Tranquil Boots",
-        "mid": "Aghanim's Shard, Ghost Scepter",
-        "late": "Aether Lens, Blink Dagger, Force Staff, Black King Bar, Glimmer Cape"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Iron Branch, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Blink Dagger, Aether Lens, Glimmer Cape, Force Staff",
+        "late": "Refresher Orb, Eul's Scepter of Divinity, Aghanim's Scepter, Black King Bar"
       }
     ]
   },
@@ -406,11 +434,11 @@
     "hero_name": "Slardar",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Circlet, Faerie Fire",
-        "early": "Power Treads, Bracer, Soul Ring, Bottle",
-        "mid": "Blink Dagger, Aghanim's Shard, Orchid Malevolence, Mask of Madness",
-        "late": "Black King Bar, Nullifier, Assault Cuirass, Harpoon, Heart of Tarrasque"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Gauntlets of Strength, Tango, Quelling Blade, Circlet",
+        "early": "Power Treads, Bracer, Magic Wand, Soul Ring",
+        "mid": "Blink Dagger, Black King Bar, Aghanim's Shard",
+        "late": "Aghanim's Scepter, Assault Cuirass, Harpoon, Nullifier"
       }
     ]
   },
@@ -418,11 +446,11 @@
     "hero_name": "Tidehunter",
     "builds": [
       {
-        "name": "Standard",
+        "name": "Pos 3 Offlane",
         "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Magic Stick",
-        "early": "Phase Boots, Bracer, Soul Ring, Perseverance",
-        "mid": "Blink Dagger, Aghanim's Shard, Aghanim's Scepter, Consecrated Wraps",
-        "late": "Shiva's Guard, Scythe of Vyse, Black King Bar, Refresher Orb, Crella's Crozier"
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Blink Dagger, Aghanim's Scepter, Vladmir's Offering, Consecrated Wraps",
+        "late": "Shiva's Guard, Refresher Orb, Lotus Orb, Pipe of Insight"
       }
     ]
   },
@@ -430,11 +458,11 @@
     "hero_name": "Witch Doctor",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Smoke of Deceit, Faerie Fire",
-        "early": "Arcane Boots, Null Talisman",
-        "mid": "Aghanim's Shard, Ghost Scepter, Holy Locket, Essence Distiller",
-        "late": "Blink Dagger, Force Staff, Solar Crest, Consecrated Wraps, Glimmer Cape"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Magic Stick, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Glimmer Cape, Spirit Vessel, Force Staff",
+        "late": "Aghanim's Scepter, Aether Lens, Aeon Disk, Black King Bar"
       }
     ]
   },
@@ -442,11 +470,11 @@
     "hero_name": "Lich",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Enchanted Mango",
-        "early": "Tranquil Boots",
-        "mid": "Aghanim's Shard, Force Staff, Ghost Scepter, Aether Lens",
-        "late": "Aghanim's Scepter, Blink Dagger, Glimmer Cape, Aeon Disk, Solar Crest"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Sentry Ward, Enchanted Mango",
+        "early": "Tranquil Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Aether Lens",
+        "late": "Aghanim's Scepter, Aeon Disk, Eul's Scepter of Divinity, Solar Crest"
       }
     ]
   },
@@ -454,11 +482,18 @@
     "hero_name": "Riki",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Quelling Blade, Circlet, Magic Stick",
-        "early": "Power Treads, Wraith Band, Bottle, Phylactery",
-        "mid": "Aghanim's Shard, Battle Fury, Crystalys, Orb of Corrosion",
-        "late": "Manta Style, Disperser, Black King Bar, Butterfly, Aghanim's Scepter"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Slippers of Agility, Quelling Blade, Circlet",
+        "early": "Power Treads, Diffusal Blade, Magic Wand, Orb of Corrosion",
+        "mid": "Manta Style, Desolator, Sange and Yasha, Echo Sabre",
+        "late": "Disperser, Black King Bar, Eye of Skadi, Abyssal Blade"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Slippers of Agility, Quelling Blade, Circlet",
+        "early": "Power Treads, Orb of Corrosion, Magic Wand, Wraith Band",
+        "mid": "Manta Style, Essence Distiller, Sange and Yasha",
+        "late": "Disperser, Black King Bar, Nullifier, Eye of Skadi"
       }
     ]
   },
@@ -466,11 +501,11 @@
     "hero_name": "Enigma",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Ring of Regen, Faerie Fire, Magic Stick",
-        "early": "Tranquil Boots, Null Talisman, Soul Ring, Helm of the Dominator",
-        "mid": "Blink Dagger, Aghanim's Shard, Spirit Vessel, Drum of Endurance",
-        "late": "Black King Bar, Shiva's Guard, Octarine Core, Refresher Orb, Aghanim's Blessing"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Magic Stick, Ring of Regen, Faerie Fire",
+        "early": "Tranquil Boots, Blink Dagger, Drum of Endurance, Magic Wand",
+        "mid": "Black King Bar, Aghanim's Shard, Vladmir's Offering, Helm of the Dominator",
+        "late": "Aghanim's Scepter, Refresher Orb, Octarine Core, Shiva's Guard"
       }
     ]
   },
@@ -478,11 +513,11 @@
     "hero_name": "Tinker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Mantle of Intelligence",
-        "early": "Power Treads, Bottle, Blink Dagger, Null Talisman",
-        "mid": "Aghanim's Scepter, Kaya and Sange, Aghanim's Shard, Dagon",
-        "late": "Shiva's Guard, Aether Lens, Black King Bar, Scythe of Vyse, Dagon"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Tranquil Boots, Blink Dagger, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Aether Lens, Kaya and Sange, Dagon",
+        "late": "Black King Bar, Wind Waker, Shiva's Guard"
       }
     ]
   },
@@ -490,18 +525,18 @@
     "hero_name": "Sniper",
     "builds": [
       {
-        "name": "Maelstrom & Attack Speed Build",
+        "name": "Pos 1/2 Maelstrom",
         "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Dragon Lance, Maelstrom",
-        "mid": "Hurricane Pike, Mjollnir or Gleipnir, Black King Bar",
-        "late": "Daedalus, Butterfly, Eye of Skadi, Swift Blink"
+        "early": "Power Treads, Wraith Band, Dragon Lance, Maelstrom",
+        "mid": "Hurricane Pike, Mjollnir, Black King Bar, Aghanim's Shard",
+        "late": "Daedalus, Satanic, Silver Edge, Swift Blink"
       },
       {
-        "name": "Aghanim's Shard & Burst Build",
-        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Dragon Lance, Falcon Blade",
-        "mid": "Aghanim's Scepter, Silver Edge, Black King Bar",
-        "late": "Daedalus, Eye of Skadi, Swift Blink, Refresher Orb"
+        "name": "Pos 2 Aghanim's",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Slippers of Agility",
+        "early": "Power Treads, Wraith Band, Mask of Madness, Dragon Lance",
+        "mid": "Aghanim's Scepter, Hurricane Pike, Black King Bar, Daedalus",
+        "late": "Satanic, Silver Edge, Eye of Skadi, Swift Blink"
       }
     ]
   },
@@ -509,11 +544,11 @@
     "hero_name": "Necrophos",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Faerie Fire, Tango, Magic Stick",
-        "early": "Boots of Travel, Bracer, Null Talisman, Urn of Shadows",
-        "mid": "Radiance, Aghanim's Shard, Consecrated Wraps, Lotus Orb",
-        "late": "Heart of Tarrasque, Black King Bar, Shiva's Guard, Aghanim's Blessing, Manta Style"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Magic Stick",
+        "early": "Boots of Travel, Magic Wand, Null Talisman, Aghanim's Shard",
+        "mid": "Radiance, Consecrated Wraps, Eul's Scepter of Divinity, Lotus Orb",
+        "late": "Heart of Tarrasque, Shiva's Guard, Black King Bar, Aghanim's Scepter"
       }
     ]
   },
@@ -521,11 +556,11 @@
     "hero_name": "Warlock",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Blood Grenade, Tango, Smoke of Deceit, Sentry Ward",
-        "early": "Arcane Boots, Null Talisman",
-        "mid": "Aghanim's Shard, Solar Crest, Ghost Scepter, Vladmir's Offering",
-        "late": "Aghanim's Scepter, Blink Dagger, Glimmer Cape, Force Staff, Refresher Orb"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Magic Stick, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Pavise",
+        "mid": "Glimmer Cape, Force Staff, Aether Lens, Solar Crest",
+        "late": "Aghanim's Scepter, Refresher Orb, Blink Dagger, Aeon Disk"
       }
     ]
   },
@@ -533,11 +568,11 @@
     "hero_name": "Beastmaster",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Sage's Mask, Tango, Magic Stick, Circlet",
-        "early": "Arcane Boots, Null Talisman, Bottle, Bracer",
-        "mid": "Helm of the Overlord, Blink Dagger, Aghanim's Scepter, Drum of Endurance",
-        "late": "Black King Bar, Assault Cuirass, Nullifier, Scythe of Vyse, Refresher Orb"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Magic Stick, Sage's Mask, Faerie Fire",
+        "early": "Arcane Boots, Magic Wand, Null Talisman, Helm of the Dominator",
+        "mid": "Aghanim's Scepter, Blink Dagger, Black King Bar, Vladmir's Offering",
+        "late": "Assault Cuirass, Pipe of Insight, Bloodthorn, Scythe of Vyse"
       }
     ]
   },
@@ -545,18 +580,18 @@
     "hero_name": "Queen of Pain",
     "builds": [
       {
-        "name": "Witch Blade & Orchid Burst Build",
-        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-        "early": "Power Treads, Bottle, Witch Blade",
-        "mid": "Orchid Malevolence, Black King Bar, Aghanim's Scepter",
-        "late": "Scythe of Vyse, Bloodthorn, Parasma, Refresher Orb"
+        "name": "Witch Blade",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Bottle, Power Treads, Magic Wand, Witch Blade",
+        "mid": "Kaya and Sange, Black King Bar, Aghanim's Scepter",
+        "late": "Scythe of Vyse, Parasma, Shiva's Guard, Octarine Core"
       },
       {
-        "name": "Kaya & Sange / Shiva's Teamfight Build",
-        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-        "early": "Power Treads, Bottle, Kaya",
-        "mid": "Kaya and Sange, Black King Bar, Shiva's Guard",
-        "late": "Scythe of Vyse, Refresher Orb, Wind Waker, Octarine Core"
+        "name": "Dagon / Kaya",
+        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+        "early": "Bottle, Power Treads, Magic Wand, Dagon",
+        "mid": "Kaya and Sange, Aghanim's Scepter, Black King Bar, Shiva's Guard",
+        "late": "Octarine Core, Scythe of Vyse, Wind Waker, Refresher Orb"
       }
     ]
   },
@@ -564,11 +599,11 @@
     "hero_name": "Venomancer",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Arcane Boots, Bracer, Null Talisman, Bottle",
-        "mid": "Spirit Vessel, Force Staff, Essence Distiller, Eul's Scepter of Divinity",
-        "late": "Glimmer Cape, Blink Dagger, Pipe of Insight, Solar Crest, Guardian Greaves"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Arcane Boots, Urn of Shadows, Magic Wand, Aghanim's Shard",
+        "mid": "Spirit Vessel, Force Staff, Mekansm, Glimmer Cape",
+        "late": "Aghanim's Scepter, Eul's Scepter of Divinity, Blink Dagger, Pipe of Insight"
       }
     ]
   },
@@ -578,16 +613,16 @@
       {
         "name": "Maelstrom",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Magic Wand, Maelstrom",
-        "mid": "Manta Style or Black King Bar, Mjollnir",
-        "late": "Eye of Skadi, Butterfly, Refresher Orb, Satanic"
+        "early": "Power Treads, Magic Wand, Mask of Madness or Wraith Band, Maelstrom",
+        "mid": "Manta Style, Black King Bar, Mjollnir",
+        "late": "Eye of Skadi, Butterfly, Satanic, Refresher Orb"
       },
       {
         "name": "Battle Fury",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Wraith Band, Battle Fury",
+        "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
         "mid": "Manta Style, Aghanim's Scepter, Black King Bar",
-        "late": "Butterfly, Eye of Skadi, Refresher Orb, Swift Blink"
+        "late": "Butterfly, Eye of Skadi, Satanic, Refresher Orb"
       }
     ]
   },
@@ -597,15 +632,15 @@
       {
         "name": "Radiance",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Armlet of Mordiggian, Radiance",
-        "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
-        "late": "Refresher Orb, Abyssal Blade, Overwhelming Blink, Heart of Tarrasque"
+        "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+        "mid": "Radiance, Blink Dagger, Black King Bar, Aghanim's Shard",
+        "late": "Assault Cuirass, Abyssal Blade, Overwhelming Blink, Sabatons of Mordiggian"
       },
       {
         "name": "Desolator",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Armlet of Mordiggian, Desolator",
-        "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
+        "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+        "mid": "Desolator, Blink Dagger, Black King Bar, Assault Cuirass",
         "late": "Nullifier, Abyssal Blade, Overwhelming Blink, Refresher Orb"
       }
     ]
@@ -614,11 +649,11 @@
     "hero_name": "Death Prophet",
     "builds": [
       {
-        "name": "Standard",
+        "name": "Pos 2 Mid",
         "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Mantle of Intelligence",
-        "early": "Power Treads, Bottle, Null Talisman, Soul Ring",
-        "mid": "Consecrated Wraps, Blink Dagger, Rod of Atos, Aghanim's Scepter",
-        "late": "Shiva's Guard, Black King Bar, Scythe of Vyse, Kaya and Sange, Wind Waker"
+        "early": "Bottle, Power Treads, Magic Wand, Null Talisman",
+        "mid": "Black King Bar, Aghanim's Scepter, Eul's Scepter of Divinity",
+        "late": "Shiva's Guard, Kaya and Sange, Manta Style, Parasma"
       }
     ]
   },
@@ -628,16 +663,16 @@
       {
         "name": "Battle Fury",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Wraith Band, Battle Fury",
+        "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
         "mid": "Desolator, Black King Bar, Aghanim's Scepter",
-        "late": "Skull Basher into Abyssal Blade, Satanic, Nullifier"
+        "late": "Abyssal Blade, Satanic, Nullifier, Swift Blink"
       },
       {
         "name": "Desolator",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Orb of Corrosion, Desolator",
+        "early": "Power Treads, Magic Wand, Orb of Corrosion, Desolator",
         "mid": "Black King Bar, Skull Basher, Aghanim's Scepter",
-        "late": "Abyssal Blade, Satanic, Eye of Skadi, Nullifier"
+        "late": "Abyssal Blade, Satanic, Nullifier, Eye of Skadi"
       }
     ]
   },
@@ -645,11 +680,18 @@
     "hero_name": "Pugna",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Magic Stick",
-        "early": "Arcane Boots, Null Talisman, Bottle, Soul Ring",
-        "mid": "Aghanim's Shard, Kaya and Sange, Dagon, Drum of Endurance",
-        "late": "Aether Lens, Glimmer Cape, Blink Dagger, Force Staff, Aeon Disk"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Aether Lens, Glimmer Cape, Force Staff, Meteor Hammer",
+        "late": "Aghanim's Scepter, Blink Dagger, Eul's Scepter of Divinity, Consecrated Wraps"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Arcane Boots, Magic Wand, Null Talisman",
+        "mid": "Aether Lens, Aghanim's Scepter, Blink Dagger, Dagon",
+        "late": "Shiva's Guard, Assault Cuirass, Abyssal Blade"
       }
     ]
   },
@@ -657,11 +699,11 @@
     "hero_name": "Templar Assassin",
     "builds": [
       {
-        "name": "Standard",
+        "name": "Pos 1 Carry",
         "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Magic Stick",
-        "early": "Power Treads, Falcon Blade, Wraith Band, Null Talisman",
-        "mid": "Desolator, Hydra's Breath, Butterfly, Aghanim's Scepter",
-        "late": "Daedalus, Black King Bar, Swift Blink, Monkey King Bar, Hurricane Pike"
+        "early": "Power Treads, Magic Wand, Falcon Blade, Wraith Band",
+        "mid": "Desolator, Blink Dagger, Aghanim's Shard",
+        "late": "Hurricane Pike, Daedalus, Black King Bar, Monkey King Bar"
       }
     ]
   },
@@ -669,11 +711,11 @@
     "hero_name": "Viper",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Enchanted Mango",
-        "early": "Power Treads, Wraith Band, Null Talisman, Bracer",
-        "mid": "Mage Slayer, Blink Dagger, Aghanim's Shard, Orchid Malevolence",
-        "late": "Black King Bar, Eye of Skadi, Hurricane Pike, Manta Style, Linken's Sphere"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Circlet, Faerie Fire, Slippers of Agility",
+        "early": "Boots of Travel, Magic Wand, Wraith Band, Aghanim's Shard",
+        "mid": "Hurricane Pike, Aghanim's Scepter, Blink Dagger",
+        "late": "Black King Bar, Manta Style, Eye of Skadi, Shiva's Guard"
       }
     ]
   },
@@ -681,11 +723,11 @@
     "hero_name": "Luna",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Circlet, Tango, Magic Stick",
-        "early": "Power Treads, Wraith Band, Bracer",
-        "mid": "Manta Style, Mask of Madness, Hurricane Pike, Aghanim's Scepter",
-        "late": "Black King Bar, Butterfly, Satanic, Swift Blink, Daedalus"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Magic Stick",
+        "early": "Power Treads, Mask of Madness, Wraith Band, Magic Wand",
+        "mid": "Manta Style, Black King Bar, Butterfly",
+        "late": "Satanic, Swift Blink, Daedalus, Mjollnir"
       }
     ]
   },
@@ -693,18 +735,11 @@
     "hero_name": "Dragon Knight",
     "builds": [
       {
-        "name": "Pos 2 Mid",
-        "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-        "early": "Bottle, Power Treads, Soul Ring or Armlet",
-        "mid": "Black King Bar, Blink Dagger, Manta Style or Maelstrom",
-        "late": "Assault Cuirass, Eye of Skadi, Overwhelming Blink, Satanic"
-      },
-      {
         "name": "Pos 3 Offlane",
-        "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-        "early": "Power Treads, Bracer, Blink Dagger",
-        "mid": "Black King Bar, Harpoon, Aghanim's Scepter",
-        "late": "Assault Cuirass, Overwhelming Blink, Shiva's Guard, Refresher Orb"
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Magic Stick",
+        "early": "Power Treads, Blink Dagger, Soul Ring, Magic Wand",
+        "mid": "Black King Bar, Orchid Malevolence, Aghanim's Shard, Radiance",
+        "late": "Octarine Core, Aghanim's Scepter, Shiva's Guard, Assault Cuirass"
       }
     ]
   },
@@ -712,11 +747,11 @@
     "hero_name": "Dazzle",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Smoke of Deceit, Faerie Fire",
-        "early": "Situational meta items",
-        "mid": "Holy Locket, Ghost Scepter, Vladmir's Offering, Drum of Endurance",
-        "late": "Blink Dagger, Glimmer Cape, Solar Crest, Aeon Disk, Guardian Greaves"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Pavise",
+        "mid": "Holy Locket, Mekansm, Glimmer Cape, Force Staff",
+        "late": "Blink Dagger, Aether Lens, Eul's Scepter of Divinity, Aeon Disk"
       }
     ]
   },
@@ -724,11 +759,11 @@
     "hero_name": "Clockwerk",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Tango, Iron Branch, Blood Grenade, Boots of Speed, Smoke of Deceit",
-        "early": "Tranquil Boots, Bracer",
-        "mid": "Essence Distiller, Eul's Scepter of Divinity, Ghost Scepter, Consecrated Wraps",
-        "late": "Blink Dagger, Force Staff, Solar Crest, Glimmer Cape, Aeon Disk"
+        "name": "Pos 4/5 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Wind Lace",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Force Staff, Spirit Vessel, Essence Distiller, Eul's Scepter of Divinity",
+        "late": "Blade Mail, Consecrated Wraps, Meteor Hammer, Lotus Orb"
       }
     ]
   },
@@ -736,11 +771,11 @@
     "hero_name": "Leshrac",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Sentry Ward",
-        "early": "Arcane Boots, Bottle, Null Talisman, Bracer",
-        "mid": "Blink Dagger, Yasha and Kaya, Eul's Scepter of Divinity, Consecrated Wraps",
-        "late": "Shiva's Guard, Black King Bar, Bloodstone, Kaya and Sange, Scythe of Vyse"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Arcane Boots, Magic Wand, Null Talisman",
+        "mid": "Blink Dagger, Kaya and Sange, Black King Bar",
+        "late": "Bloodstone, Aghanim's Scepter, Shiva's Guard, Scythe of Vyse"
       }
     ]
   },
@@ -748,11 +783,25 @@
     "hero_name": "Nature's Prophet",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Faerie Fire, Tango, Magic Stick",
-        "early": "Power Treads, Wraith Band, Null Talisman, Drum of Endurance",
-        "mid": "Mjollnir, Black King Bar, Hurricane Pike, Aghanim's Shard",
-        "late": "Daedalus, Satanic, Butterfly, Hydra's Breath, Moon Shard"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Faerie Fire, Tango, Circlet",
+        "early": "Power Treads, Maelstrom, Magic Wand, Wraith Band",
+        "mid": "Black King Bar, Hurricane Pike, Monkey King Bar",
+        "late": "Mjollnir, Daedalus, Satanic, Butterfly"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Circlet, Sentry Ward",
+        "early": "Power Treads, Spirit Vessel, Magic Wand",
+        "mid": "Aghanim's Scepter, Maelstrom, Dragon Lance",
+        "late": "Force Staff, Bloodthorn, Black King Bar, Shadow Blade"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Circlet, Faerie Fire",
+        "early": "Power Treads, Magic Wand, Spirit Vessel",
+        "mid": "Black King Bar, Crystalys, Satanic",
+        "late": "Mjollnir, Hurricane Pike, Bloodthorn, Hydra's Breath"
       }
     ]
   },
@@ -762,16 +811,16 @@
       {
         "name": "Radiance",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Bracer, Armlet of Mordiggian",
-        "mid": "Radiance, Sange and Yasha, Skull Basher",
-        "late": "Abyssal Blade, Assault Cuirass, Nullifier, Satanic"
+        "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+        "mid": "Radiance, Sange and Yasha, Aghanim's Scepter",
+        "late": "Abyssal Blade, Assault Cuirass, Nullifier, Sabatons of Mordiggian"
       },
       {
         "name": "Desolator",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
         "early": "Phase Boots, Orb of Corrosion, Armlet of Mordiggian",
-        "mid": "Desolator, Sange and Yasha or Black King Bar, Skull Basher",
-        "late": "Abyssal Blade, Assault Cuirass, Nullifier, Bloodthorn"
+        "mid": "Desolator, Sange and Yasha, Black King Bar, Skull Basher",
+        "late": "Abyssal Blade, Assault Cuirass, Nullifier, Satanic"
       }
     ]
   },
@@ -779,11 +828,11 @@
     "hero_name": "Dark Seer",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Circlet, Sage's Mask, Mantle of Intelligence",
-        "early": "Arcane Boots, Null Talisman, Soul Ring, Vanguard",
-        "mid": "Shiva's Guard, Aghanim's Shard, Blink Dagger, Helm of the Dominator",
-        "late": "Black King Bar, Crella's Crozier, Scythe of Vyse, Octarine Core, Linken's Sphere"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Circlet, Mantle of Intelligence, Magic Stick",
+        "early": "Arcane Boots, Helm of the Dominator, Magic Wand, Soul Ring",
+        "mid": "Blink Dagger, Shiva's Guard, Aghanim's Scepter, Mekansm",
+        "late": "Black King Bar, Lotus Orb, Pipe of Insight, Crella's Crozier"
       }
     ]
   },
@@ -791,11 +840,18 @@
     "hero_name": "Clinkz",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Faerie Fire, Iron Branch, Tango, Circlet, Magic Stick",
-        "early": "Power Treads, Falcon Blade, Soul Ring, Wraith Band",
-        "mid": "Desolator, Aghanim's Shard, Orchid Malevolence, Nullifier",
-        "late": "Daedalus, Black King Bar, Hurricane Pike, Aghanim's Blessing, Linken's Sphere"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Faerie Fire, Tango, Magic Stick, Circlet",
+        "early": "Power Treads, Falcon Blade, Magic Wand, Soul Ring",
+        "mid": "Desolator, Orchid Malevolence, Monkey King Bar",
+        "late": "Daedalus, Black King Bar, Hurricane Pike, Aghanim's Scepter"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Orb of Blight, Slippers of Agility",
+        "early": "Power Treads, Falcon Blade, Magic Wand, Soul Ring",
+        "mid": "Desolator, Dragon Lance, Force Staff",
+        "late": "Daedalus, Black King Bar, Nullifier, Bloodthorn"
       }
     ]
   },
@@ -803,11 +859,11 @@
     "hero_name": "Omniknight",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Faerie Fire, Magic Stick",
-        "early": "Phase Boots, Bracer, Soul Ring, Bottle",
-        "mid": "Harpoon, Radiance, Drum of Endurance, Aghanim's Shard",
-        "late": "Black King Bar, Octarine Core, Pipe of Insight, Force Staff, Glimmer Cape"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Gauntlets of Strength, Tango, Quelling Blade, Circlet",
+        "early": "Phase Boots, Magic Wand, Soul Ring, Bracer",
+        "mid": "Harpoon, Blink Dagger, Heaven's Halberd",
+        "late": "Black King Bar, Sange and Yasha, Radiance, Heart of Tarrasque"
       }
     ]
   },
@@ -815,11 +871,11 @@
     "hero_name": "Enchantress",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Blood Grenade, Smoke of Deceit",
-        "early": "Power Treads, Bracer, Null Talisman",
-        "mid": "Drum of Endurance, Aghanim's Scepter, Essence Distiller, Solar Crest",
-        "late": "Hurricane Pike, Blink Dagger, Black King Bar, Pipe of Insight, Assault Cuirass"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Power Treads, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Drum of Endurance, Consecrated Wraps",
+        "late": "Hurricane Pike, Glimmer Cape, Blink Dagger, Orchid Malevolence"
       }
     ]
   },
@@ -827,11 +883,11 @@
     "hero_name": "Huskar",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Iron Branch, Faerie Fire, Magic Stick, Tango",
-        "early": "Power Treads, Bracer",
-        "mid": "Blink Dagger, Armlet of Mordiggian, Aghanim's Shard, Aghanim's Scepter",
-        "late": "Satanic, Black King Bar, Heart of Tarrasque, Sange and Yasha, Hurricane Pike"
+        "name": "Pos 2 Mid",
+        "starting": "Gauntlets of Strength, Faerie Fire, Tango, Iron Branch, Magic Stick",
+        "early": "Phase Boots, Armlet of Mordiggian, Bracer, Magic Wand",
+        "mid": "Black King Bar, Blink Dagger, Aghanim's Scepter, Heaven's Halberd",
+        "late": "Hurricane Pike, Sange and Yasha, Satanic, Heart of Tarrasque"
       }
     ]
   },
@@ -839,11 +895,11 @@
     "hero_name": "Night Stalker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Iron Branch, Tango, Magic Stick, Circlet",
-        "early": "Phase Boots, Bracer, Soul Ring, Bottle",
-        "mid": "Blink Dagger, Aghanim's Shard, Drum of Endurance, Eul's Scepter of Divinity",
-        "late": "Black King Bar, Nullifier, Assault Cuirass, Abyssal Blade, Radiance"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Circlet",
+        "early": "Phase Boots, Bracer, Magic Wand, Soul Ring",
+        "mid": "Blink Dagger, Black King Bar, Skull Basher",
+        "late": "Harpoon, Nullifier, Assault Cuirass, Aghanim's Scepter"
       }
     ]
   },
@@ -851,11 +907,11 @@
     "hero_name": "Broodmother",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Quelling Blade, Faerie Fire",
-        "early": "Power Treads, Soul Ring, Wraith Band, Bracer",
-        "mid": "Manta Style, Aghanim's Shard, Crystalys, Shadow Blade",
-        "late": "Butterfly, Black King Bar, Eye of Skadi, Bloodthorn, Nullifier"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Quelling Blade, Circlet, Tango, Slippers of Agility",
+        "early": "Power Treads, Soul Ring, Wraith Band, Magic Wand",
+        "mid": "Manta Style, Black King Bar, Diffusal Blade",
+        "late": "Harpoon, Bloodthorn, Eye of Skadi, Butterfly"
       }
     ]
   },
@@ -863,11 +919,11 @@
     "hero_name": "Bounty Hunter",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Blood Grenade, Tango, Boots of Speed, Faerie Fire",
-        "early": "Tranquil Boots, Bottle",
-        "mid": "Essence Distiller, Drum of Endurance, Spirit Vessel, Aghanim's Shard",
-        "late": "Force Staff, Blink Dagger, Vladmir's Offering, Wind Waker, Lotus Orb"
+        "name": "Pos 4 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Wind Lace",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Pavise",
+        "mid": "Drum of Endurance, Eul's Scepter of Divinity, Spirit Vessel, Force Staff",
+        "late": "Lotus Orb, Consecrated Wraps, Orchid Malevolence, Pipe of Insight"
       }
     ]
   },
@@ -875,11 +931,18 @@
     "hero_name": "Weaver",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Magic Stick",
-        "early": "Power Treads, Falcon Blade, Wraith Band, Bottle",
-        "mid": "Aghanim's Shard, Desolator, Spirit Vessel, Mjollnir",
-        "late": "Daedalus, Black King Bar, Satanic, Hurricane Pike, Linken's Sphere"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Circlet, Faerie Fire, Magic Stick",
+        "early": "Power Treads, Falcon Blade, Magic Wand, Wraith Band",
+        "mid": "Desolator, Dragon Lance, Linken's Sphere",
+        "late": "Daedalus, Black King Bar, Satanic, Monkey King Bar"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Circlet, Sentry Ward",
+        "early": "Power Treads, Magic Wand, Essence Distiller",
+        "mid": "Spirit Vessel, Orchid Malevolence, Eul's Scepter of Divinity, Rod of Atos",
+        "late": "Aghanim's Scepter, Consecrated Wraps, Linken's Sphere, Lotus Orb"
       }
     ]
   },
@@ -887,11 +950,11 @@
     "hero_name": "Jakiro",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Arcane Boots, Null Talisman, Urn of Shadows",
-        "mid": "Eul's Scepter of Divinity, Solar Crest, Drum of Endurance, Ghost Scepter",
-        "late": "Aghanim's Scepter, Force Staff, Aether Lens, Blink Dagger, Glimmer Cape"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Magic Stick, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Glimmer Cape, Eul's Scepter of Divinity, Force Staff, Mekansm",
+        "late": "Aghanim's Scepter, Blink Dagger, Rod of Atos, Aether Lens"
       }
     ]
   },
@@ -899,11 +962,18 @@
     "hero_name": "Batrider",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Blood Grenade",
-        "early": "Tranquil Boots, Bracer, Null Talisman, Bottle",
-        "mid": "Blink Dagger, Drum of Endurance, Force Staff, Lotus Orb",
-        "late": "Black King Bar, Shiva's Guard, Aether Lens, Refresher Orb, Octarine Core"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Magic Stick",
+        "early": "Tranquil Boots, Drum of Endurance, Magic Wand, Null Talisman",
+        "mid": "Blink Dagger, Black King Bar, Aghanim's Shard",
+        "late": "Hurricane Pike, Shiva's Guard, Aghanim's Scepter, Parasma"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Boots of Travel, Magic Wand, Drum of Endurance",
+        "mid": "Blink Dagger, Black King Bar, Aghanim's Shard",
+        "late": "Hurricane Pike, Parasma, Octarine Core, Manta Style"
       }
     ]
   },
@@ -911,11 +981,11 @@
     "hero_name": "Chen",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Smoke of Deceit",
-        "early": "Arcane Boots",
-        "mid": "Drum of Endurance, Glimmer Cape, Force Staff, Aghanim's Shard",
-        "late": "Pipe of Insight, Guardian Greaves, Aghanim's Scepter, Vladmir's Offering, Solar Crest"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Iron Branch, Faerie Fire",
+        "early": "Arcane Boots, Magic Wand, Pavise, Aghanim's Shard",
+        "mid": "Mekansm, Drum of Endurance, Vladmir's Offering, Pipe of Insight",
+        "late": "Solar Crest, Aghanim's Scepter, Holy Locket, Force Staff"
       }
     ]
   },
@@ -925,14 +995,14 @@
       {
         "name": "Radiance",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Blade Mail, Radiance",
-        "mid": "Manta Style, Aghanim's Scepter, Heart of Tarrasque",
-        "late": "Eye of Skadi, Abyssal Blade, Butterfly, Bloodthorn"
+        "early": "Power Treads, Magic Wand, Blade Mail, Radiance",
+        "mid": "Manta Style, Aghanim's Scepter, Orchid Malevolence",
+        "late": "Bloodthorn, Eye of Skadi, Abyssal Blade, Nullifier"
       },
       {
-        "name": "Blade Mail",
+        "name": "Orchid",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Blade Mail, Orchid Malevolence",
+        "early": "Power Treads, Magic Wand, Blade Mail, Orchid Malevolence",
         "mid": "Manta Style, Aghanim's Scepter, Skull Basher",
         "late": "Bloodthorn, Abyssal Blade, Eye of Skadi, Nullifier"
       }
@@ -942,11 +1012,11 @@
     "hero_name": "Ancient Apparition",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Arcane Boots, Null Talisman, Bracer",
-        "mid": "Aghanim's Shard, Force Staff, Ghost Scepter, Essence Distiller",
-        "late": "Blink Dagger, Glimmer Cape, Aeon Disk, Scythe of Vyse, Gleipnir"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Iron Branch, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Glimmer Cape, Force Staff, Eul's Scepter of Divinity",
+        "late": "Gleipnir, Blink Dagger, Aeon Disk, Octarine Core"
       }
     ]
   },
@@ -955,17 +1025,10 @@
     "builds": [
       {
         "name": "Pos 3 Offlane",
-        "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Hand of Midas, Blink Dagger",
-        "mid": "Black King Bar, Shiva's Guard, Aghanim's Scepter",
-        "late": "Refresher Orb, Octarine Core, Overwhelming Blink, Heart of Tarrasque"
-      },
-      {
-        "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Circlet",
-        "early": "Bottle, Phase Boots, Blink Dagger",
-        "mid": "Black King Bar, Shiva's Guard, Octarine Core",
-        "late": "Refresher Orb, Overwhelming Blink, Scythe of Vyse, Aghanim's Scepter"
+        "starting": "Iron Branch, Gauntlets of Strength, Tango, Circlet, Quelling Blade",
+        "early": "Phase Boots, Bracer, Magic Wand, Drum of Endurance",
+        "mid": "Black King Bar, Radiance, Aghanim's Shard",
+        "late": "Shiva's Guard, Aghanim's Scepter, Octarine Core, Overwhelming Blink"
       }
     ]
   },
@@ -973,18 +1036,18 @@
     "hero_name": "Ursa",
     "builds": [
       {
-        "name": "Battle Fury Farming Build",
+        "name": "Battle Fury",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
         "early": "Phase Boots, Magic Wand, Battle Fury",
-        "mid": "Blink Dagger, Black King Bar, Skull Basher",
+        "mid": "Blink Dagger, Black King Bar, Aghanim's Shard, Skull Basher",
         "late": "Abyssal Blade, Aghanim's Scepter, Satanic, Swift Blink"
       },
       {
-        "name": "Diffusal Fast Aggression Build",
+        "name": "Diffusal Blade",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Phase Boots, Orb of Corrosion, Diffusal Blade",
-        "mid": "Blink Dagger, Black King Bar, Skull Basher",
-        "late": "Abyssal Blade, Aghanim's Scepter, Nullifier, Disperser"
+        "early": "Phase Boots, Orb of Corrosion, Magic Wand, Diffusal Blade",
+        "mid": "Blink Dagger, Black King Bar, Aghanim's Shard, Skull Basher",
+        "late": "Abyssal Blade, Disperser, Aghanim's Scepter, Nullifier"
       }
     ]
   },
@@ -992,11 +1055,11 @@
     "hero_name": "Spirit Breaker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Boots of Speed, Tango, Blood Grenade, Sentry Ward, Iron Branch",
-        "early": "Phase Boots, Bracer, Bottle",
-        "mid": "Drum of Endurance, Shadow Blade, Aghanim's Shard, Spirit Vessel",
-        "late": "Black King Bar, Octarine Core, Yasha and Kaya, Consecrated Wraps, Wind Waker"
+        "name": "Pos 4 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Wind Lace",
+        "early": "Phase Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Drum of Endurance, Eul's Scepter of Divinity, Spirit Vessel",
+        "late": "Yasha and Kaya, Aghanim's Scepter, Black King Bar, Silver Edge"
       }
     ]
   },
@@ -1005,17 +1068,17 @@
     "builds": [
       {
         "name": "Pos 1 Carry",
-        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-        "early": "Power Treads, Falcon Blade, Sange and Yasha",
-        "mid": "Black King Bar, Satanic, Butterfly, Aghanim's Scepter",
-        "late": "Daedalus, Swift Blink, Eye of Skadi, Nullifier"
+        "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Quelling Blade",
+        "early": "Power Treads, Falcon Blade, Magic Wand, Wraith Band",
+        "mid": "Black King Bar, Aghanim's Scepter, Monkey King Bar",
+        "late": "Satanic, Daedalus, Mjollnir, Hydra's Breath"
       },
       {
-        "name": "Pos 4/5 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-        "early": "Tranquil Boots, Magic Wand, Drum of Endurance",
-        "mid": "Force Staff, Glimmer Cape, Aghanim's Shard, Eul's Scepter",
-        "late": "Boots of Bearing, Lotus Orb, Solar Crest, Scythe of Vyse"
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Essence Distiller, Force Staff, Glimmer Cape, Consecrated Wraps",
+        "late": "Eul's Scepter of Divinity, Spirit Vessel, Blink Dagger, Phylactery"
       }
     ]
   },
@@ -1023,18 +1086,18 @@
     "hero_name": "Alchemist",
     "builds": [
       {
-        "name": "Radiance Sustain Build",
+        "name": "Radiance",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
         "early": "Phase Boots, Soul Ring, Radiance",
-        "mid": "Black King Bar, Blink Dagger, Assault Cuirass",
-        "late": "Abyssal Blade, Heart of Tarrasque, Refresher Orb, Shiva's Guard"
+        "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
+        "late": "Abyssal Blade, Swift Blink, Satanic, Nullifier"
       },
       {
-        "name": "Battle Fury Physical Burst Build",
+        "name": "Battle Fury",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-        "early": "Phase Boots, Quelling Blade, Battle Fury",
-        "mid": "Black King Bar, Sange and Yasha, Assault Cuirass",
-        "late": "Abyssal Blade, Swift Blink, Bloodthorn, Moon Shard"
+        "early": "Phase Boots, Soul Ring, Battle Fury",
+        "mid": "Blink Dagger, Sange and Yasha, Black King Bar, Assault Cuirass",
+        "late": "Abyssal Blade, Swift Blink, Bloodthorn, Satanic"
       }
     ]
   },
@@ -1042,18 +1105,18 @@
     "hero_name": "Invoker",
     "builds": [
       {
-        "name": "Quas-Wex / Witch Blade & Urn Aggressive Build",
+        "name": "Quas-Wex",
         "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Faerie Fire",
-        "early": "Phase Boots, Urn of Shadows, Witch Blade",
+        "early": "Phase Boots, Magic Wand, Urn of Shadows, Witch Blade",
         "mid": "Spirit Vessel, Black King Bar, Aghanim's Scepter",
-        "late": "Scythe of Vyse, Octarine Core, Refresher Orb, Parasma"
+        "late": "Parasma, Scythe of Vyse, Octarine Core, Refresher Orb"
       },
       {
-        "name": "Quas-Exort / Midas & Eul's Scaling Build",
+        "name": "Quas-Exort",
         "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Faerie Fire",
-        "early": "Boots of Travel, Hand of Midas, Eul's Scepter",
-        "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
-        "late": "Scythe of Vyse, Octarine Core, Refresher Orb, Shiva's Guard"
+        "early": "Hand of Midas, Boots of Travel, Magic Wand",
+        "mid": "Aghanim's Scepter, Blink Dagger, Black King Bar, Scythe of Vyse",
+        "late": "Octarine Core, Refresher Orb, Shiva's Guard, Arcane Blink"
       }
     ]
   },
@@ -1061,11 +1124,11 @@
     "hero_name": "Silencer",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Arcane Boots, Null Talisman, Urn of Shadows, Bottle",
-        "mid": "Drum of Endurance, Ghost Scepter, Aghanim's Shard, Hurricane Pike",
-        "late": "Refresher Orb, Glimmer Cape, Aghanim's Scepter, Solar Crest, Octarine Core"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Iron Branch, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Glimmer Cape, Drum of Endurance, Eul's Scepter of Divinity",
+        "late": "Aghanim's Scepter, Refresher Orb, Hurricane Pike, Witch Blade"
       }
     ]
   },
@@ -1073,11 +1136,11 @@
     "hero_name": "Outworld Devourer",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Mantle of Intelligence",
-        "early": "Power Treads, Null Talisman, Bracer, Wraith Band",
-        "mid": "Blink Dagger, Yasha and Kaya, Meteor Hammer, Orchid Malevolence",
-        "late": "Scythe of Vyse, Hurricane Pike, Black King Bar, Parasma, Aghanim's Blessing"
+        "name": "Pos 2 Mid",
+        "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Faerie Fire",
+        "early": "Power Treads, Null Talisman, Magic Wand, Meteor Hammer",
+        "mid": "Blink Dagger, Aghanim's Scepter, Linken's Sphere",
+        "late": "Hurricane Pike, Black King Bar, Parasma, Scythe of Vyse"
       }
     ]
   },
@@ -1085,11 +1148,11 @@
     "hero_name": "Lycan",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Sage's Mask, Tango, Quelling Blade, Faerie Fire",
-        "early": "Situational meta items",
-        "mid": "Helm of the Overlord, Aghanim's Shard, Orchid Malevolence, Yasha",
-        "late": "Black King Bar, Nullifier, Assault Cuirass, Scythe of Vyse, Overwhelming Blink"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Quelling Blade, Magic Stick, Circlet",
+        "early": "Power Treads, Magic Wand, Helm of the Dominator, Wraith Band",
+        "mid": "Harpoon, Black King Bar, Armlet of Mordiggian",
+        "late": "Assault Cuirass, Nullifier, Manta Style, Aghanim's Scepter"
       }
     ]
   },
@@ -1097,11 +1160,11 @@
     "hero_name": "Brewmaster",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Gauntlets of Strength, Faerie Fire",
-        "early": "Phase Boots, Bracer, Soul Ring, Wraith Band",
-        "mid": "Blink Dagger, Orchid Malevolence, Spirit Vessel, Vladmir's Offering",
-        "late": "Assault Cuirass, Black King Bar, Refresher Orb, Aghanim's Scepter, Aeon Disk"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Circlet, Tango, Quelling Blade, Magic Stick",
+        "early": "Phase Boots, Magic Wand, Bracer, Urn of Shadows",
+        "mid": "Aghanim's Scepter, Blink Dagger, Spirit Vessel, Radiance",
+        "late": "Assault Cuirass, Refresher Orb, Black King Bar, Octarine Core"
       }
     ]
   },
@@ -1109,11 +1172,11 @@
     "hero_name": "Shadow Demon",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Tranquil Boots",
-        "mid": "Blink Dagger, Aghanim's Shard, Essence Distiller, Ghost Scepter",
-        "late": "Aghanim's Scepter, Aether Lens, Aeon Disk, Glimmer Cape, Force Staff"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Blink Dagger, Aether Lens, Glimmer Cape, Force Staff",
+        "late": "Aghanim's Scepter, Eul's Scepter of Divinity, Aeon Disk, Lotus Orb"
       }
     ]
   },
@@ -1121,11 +1184,18 @@
     "hero_name": "Lone Druid",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Orb of Blight, Tango, Quelling Blade",
-        "early": "Power Treads, Orb of Corrosion",
-        "mid": "Mjollnir, Aghanim's Shard, Diffusal Blade",
-        "late": "Black King Bar, Silver Edge, Butterfly, Aghanim's Blessing, Swift Blink"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Faerie Fire, Tango, Slippers of Agility, Circlet",
+        "early": "Power Treads, Maelstrom, Wraith Band, Orb of Corrosion",
+        "mid": "Aghanim's Scepter, Blink Dagger, Diffusal Blade, Dragon Lance",
+        "late": "Mjollnir, Black King Bar, Butterfly, Monkey King Bar"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Faerie Fire, Blood Grenade",
+        "early": "Phase Boots, Diffusal Blade, Orb of Corrosion, Wraith Band",
+        "mid": "Aghanim's Scepter, Skull Basher, Aghanim's Shard",
+        "late": "Mjollnir, Harpoon, Black King Bar, Bloodthorn"
       }
     ]
   },
@@ -1133,11 +1203,11 @@
     "hero_name": "Chaos Knight",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Quelling Blade, Magic Stick",
-        "early": "Power Treads, Bracer, Soul Ring, Urn of Shadows",
-        "mid": "Armlet of Mordiggian, Blink Dagger, Aghanim's Shard, Sange and Yasha",
-        "late": "Heart of Tarrasque, Bloodthorn, Black King Bar, Manta Style, Harpoon"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Quelling Blade, Tango, Gauntlets of Strength, Magic Stick",
+        "early": "Power Treads, Armlet of Mordiggian, Magic Wand, Bracer",
+        "mid": "Blink Dagger, Black King Bar, Echo Sabre",
+        "late": "Bloodthorn, Heart of Tarrasque, Manta Style, Eye of Skadi"
       }
     ]
   },
@@ -1145,11 +1215,11 @@
     "hero_name": "Meepo",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Slippers of Agility, Tango, Quelling Blade",
-        "early": "Power Treads, Wraith Band, Bracer, Dragon Lance",
-        "mid": "Sange and Yasha, Aghanim's Shard, Consecrated Wraps, Battle Fury",
-        "late": "Eye of Skadi, Butterfly, Disperser, Swift Blink, Aghanim's Blessing"
+        "name": "Pos 2 Mid",
+        "starting": "Circlet, Iron Branch, Quelling Blade, Tango, Slippers of Agility",
+        "early": "Power Treads, Wraith Band, Aghanim's Shard, Orb of Corrosion",
+        "mid": "Blink Dagger, Sange and Yasha, Aghanim's Scepter",
+        "late": "Eye of Skadi, Abyssal Blade, Ethereal Blade, Harpoon"
       }
     ]
   },
@@ -1157,11 +1227,11 @@
     "hero_name": "Treant Protector",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Boots of Speed, Blood Grenade, Smoke of Deceit, Sentry Ward, Tango",
-        "early": "Arcane Boots",
-        "mid": "Essence Distiller, Drum of Endurance, Glimmer Cape, Mekansm",
-        "late": "Blink Dagger, Aghanim's Scepter, Force Staff, Solar Crest, Vladmir's Offering"
+        "name": "Pos 5 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Pavise, Aghanim's Shard",
+        "mid": "Blink Dagger, Meteor Hammer, Solar Crest, Force Staff",
+        "late": "Eul's Scepter of Divinity, Vladmir's Offering, Lotus Orb, Holy Locket"
       }
     ]
   },
@@ -1169,11 +1239,11 @@
     "hero_name": "Ogre Magi",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Tango, Iron Branch, Blood Grenade, Sentry Ward",
-        "early": "Arcane Boots, Soul Ring, Hand of Midas, Bracer",
-        "mid": "Blink Dagger, Aghanim's Scepter, Aether Lens, Drum of Endurance",
-        "late": "Glimmer Cape, Scythe of Vyse, Black King Bar, Force Staff, Solar Crest"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Sentry Ward, Enchanted Mango",
+        "early": "Arcane Boots, Magic Wand, Soul Ring, Aghanim's Shard",
+        "mid": "Blink Dagger, Glimmer Cape, Aether Lens, Force Staff",
+        "late": "Aghanim's Scepter, Scythe of Vyse, Lotus Orb, Pipe of Insight"
       }
     ]
   },
@@ -1181,11 +1251,18 @@
     "hero_name": "Undying",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Enchanted Mango, Tango, Blood Grenade, Gauntlets of Strength",
-        "early": "Phase Boots, Soul Ring, Bracer, Bottle",
-        "mid": "Aghanim's Shard, Blink Dagger, Octarine Core, Drum of Endurance",
-        "late": "Black King Bar, Force Staff, Glimmer Cape, Lotus Orb, Crella's Crozier"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Enchanted Mango, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Soul Ring",
+        "mid": "Mekansm, Glimmer Cape, Blink Dagger, Force Staff",
+        "late": "Lotus Orb, Pipe of Insight, Holy Locket, Consecrated Wraps"
+      },
+      {
+        "name": "Pos 3 Offlane",
+        "starting": "Tango, Gauntlets of Strength, Iron Branch, Magic Stick, Enchanted Mango",
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Black King Bar, Blink Dagger, Blade Mail",
+        "late": "Harpoon, Aghanim's Scepter, Octarine Core, Lotus Orb"
       }
     ]
   },
@@ -1193,11 +1270,11 @@
     "hero_name": "Rubick",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Circlet",
-        "early": "Arcane Boots, Bottle, Null Talisman, Perseverance",
-        "mid": "Essence Distiller, Aghanim's Shard, Consecrated Wraps, Ghost Scepter",
-        "late": "Blink Dagger, Aghanim's Scepter, Aether Lens, Aeon Disk, Force Staff"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Aether Lens, Eul's Scepter of Divinity, Glimmer Cape",
+        "late": "Aghanim's Scepter, Force Staff, Phylactery, Spirit Vessel"
       }
     ]
   },
@@ -1205,11 +1282,11 @@
     "hero_name": "Disruptor",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Smoke of Deceit",
-        "early": "Arcane Boots, Null Talisman",
-        "mid": "Ghost Scepter, Solar Crest, Essence Distiller, Drum of Endurance",
-        "late": "Aghanim's Scepter, Blink Dagger, Glimmer Cape, Aeon Disk, Vladmir's Offering"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Iron Branch, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Ghost Scepter",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Eul's Scepter of Divinity",
+        "late": "Aghanim's Scepter, Aether Lens, Aeon Disk, Spirit Vessel"
       }
     ]
   },
@@ -1217,11 +1294,11 @@
     "hero_name": "Nyx Assassin",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Boots of Speed",
-        "early": "Tranquil Boots, Bottle, Null Talisman, Bracer",
-        "mid": "Essence Distiller, Eul's Scepter of Divinity, Aghanim's Shard, Dagon",
-        "late": "Blink Dagger, Aeon Disk, Aghanim's Scepter, Force Staff, Consecrated Wraps"
+        "name": "Pos 4 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Eul's Scepter of Divinity, Consecrated Wraps, Dagon, Blink Dagger",
+        "late": "Aghanim's Scepter, Force Staff, Meteor Hammer"
       }
     ]
   },
@@ -1230,17 +1307,17 @@
     "builds": [
       {
         "name": "Pos 1 Carry",
-        "starting": "Quelling Blade, Tango, Iron Branch, Slippers of Agility, Circlet",
-        "early": "Power Treads, Wraith Band, Diffusal Blade",
-        "mid": "Manta Style, Heart of Tarrasque, Butterfly",
-        "late": "Eye of Skadi, Disperser, Bloodthorn, Swift Blink"
+        "starting": "Iron Branch, Circlet, Tango, Quelling Blade, Slippers of Agility",
+        "early": "Power Treads, Wraith Band, Magic Wand, Aghanim's Shard",
+        "mid": "Manta Style, Diffusal Blade, Radiance",
+        "late": "Heart of Tarrasque, Bloodthorn, Eye of Skadi, Butterfly"
       },
       {
         "name": "Pos 4 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-        "early": "Arcane Boots, Magic Wand, Solar Crest",
-        "mid": "Aether Lens, Lotus Orb, Aghanim's Scepter",
-        "late": "Guardian Greaves, Wind Waker, Octarine Core, Scythe of Vyse"
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Power Treads, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Manta Style, Aghanim's Scepter, Diffusal Blade",
+        "late": "Blink Dagger, Eye of Skadi, Bloodthorn, Heart of Tarrasque"
       }
     ]
   },
@@ -1248,11 +1325,18 @@
     "hero_name": "Keeper of the Light",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Circlet, Faerie Fire, Blood Grenade",
-        "early": "Tranquil Boots, Bracer",
-        "mid": "Holy Locket, Spirit Vessel, Orchid Malevolence, Ghost Scepter",
-        "late": "Scythe of Vyse, Octarine Core, Force Staff, Black King Bar, Glimmer Cape"
+        "name": "Pos 2 Mid",
+        "starting": "Tango, Iron Branch, Circlet, Faerie Fire",
+        "early": "Boots of Travel, Spirit Vessel, Magic Wand",
+        "mid": "Octarine Core, Dagon, Orchid Malevolence",
+        "late": "Aghanim's Scepter, Shiva's Guard, Assault Cuirass"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Iron Branch, Faerie Fire",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Force Staff, Glimmer Cape, Spirit Vessel",
+        "late": "Holy Locket, Eul's Scepter of Divinity, Scythe of Vyse, Octarine Core"
       }
     ]
   },
@@ -1260,11 +1344,18 @@
     "hero_name": "Io",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Sage's Mask, Magic Stick",
-        "early": "Helm of the Dominator, Soul Ring, Bottle, Null Talisman",
-        "mid": "Aghanim's Scepter, Aghanim's Shard, Mekansm, Eul's Scepter of Divinity",
-        "late": "Shiva's Guard, Mjollnir, Satanic, Black King Bar, Scythe of Vyse"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Iron Branch, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Soul Ring, Urn of Shadows",
+        "mid": "Mekansm, Holy Locket, Glimmer Cape, Vladmir's Offering",
+        "late": "Aghanim's Scepter, Eul's Scepter of Divinity, Solar Crest, Consecrated Wraps"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Power Treads, Aghanim's Scepter, Magic Wand",
+        "mid": "Black King Bar, Shiva's Guard, Eul's Scepter of Divinity, Lotus Orb",
+        "late": "Scythe of Vyse, Octarine Core, Heart of Tarrasque, Crella's Crozier"
       }
     ]
   },
@@ -1272,11 +1363,11 @@
     "hero_name": "Visage",
     "builds": [
       {
-        "name": "Standard",
+        "name": "Pos 3 Offlane",
         "starting": "Iron Branch, Circlet, Enchanted Mango, Tango, Faerie Fire",
-        "early": "Tranquil Boots, Null Talisman, Bracer, Phylactery",
-        "mid": "Drum of Endurance, Vladmir's Offering, Aghanim's Shard, Aghanim's Scepter",
-        "late": "Assault Cuirass, Scythe of Vyse, Pipe of Insight, Bloodthorn, Crimson Guard"
+        "early": "Tranquil Boots, Drum of Endurance, Vladmir's Offering, Magic Wand",
+        "mid": "Assault Cuirass, Aghanim's Scepter, Aghanim's Shard",
+        "late": "Scythe of Vyse, Bloodthorn, Pipe of Insight, Black King Bar"
       }
     ]
   },
@@ -1284,18 +1375,18 @@
     "hero_name": "Slark",
     "builds": [
       {
-        "name": "Diffusal & Orchid Aggressive Build",
+        "name": "Diffusal Blade",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
         "early": "Power Treads, Magic Wand, Diffusal Blade",
-        "mid": "Orchid Malevolence, Aghanim's Scepter, Black King Bar",
-        "late": "Eye of Skadi, Disperser, Bloodthorn, Abyssal Blade"
+        "mid": "Aghanim's Scepter, Orchid Malevolence, Black King Bar",
+        "late": "Disperser, Eye of Skadi, Bloodthorn, Abyssal Blade"
       },
       {
-        "name": "Mage Slayer & Echo Sabre Build",
+        "name": "Mage Slayer",
         "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-        "early": "Power Treads, Mage Slayer, Echo Sabre",
-        "mid": "Aghanim's Scepter, Black King Bar, Harpoon",
-        "late": "Eye of Skadi, Abyssal Blade, Butterfly, Satanic"
+        "early": "Power Treads, Magic Wand, Mage Slayer, Echo Sabre",
+        "mid": "Aghanim's Scepter, Harpoon, Black King Bar",
+        "late": "Eye of Skadi, Abyssal Blade, Butterfly, Refresher Orb"
       }
     ]
   },
@@ -1303,11 +1394,11 @@
     "hero_name": "Medusa",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Magic Stick, Circlet, Enchanted Mango, Quelling Blade",
-        "early": "Power Treads, Null Talisman, Falcon Blade, Wraith Band",
-        "mid": "Manta Style, Aghanim's Scepter, Shadow Blade, Dragon Lance",
-        "late": "Eye of Skadi, Daedalus, Black King Bar, Disperser, Butterfly"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Enchanted Mango, Magic Stick, Circlet, Quelling Blade",
+        "early": "Power Treads, Null Talisman, Magic Wand, Aghanim's Shard",
+        "mid": "Manta Style, Butterfly, Dragon Lance, Maelstrom",
+        "late": "Eye of Skadi, Daedalus, Aghanim's Scepter, Monkey King Bar"
       }
     ]
   },
@@ -1315,11 +1406,11 @@
     "hero_name": "Troll Warlord",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Quelling Blade, Magic Stick, Faerie Fire",
-        "early": "Power Treads, Wraith Band, Null Talisman, Bottle",
-        "mid": "Battle Fury, Aghanim's Scepter, Manta Style, Harpoon",
-        "late": "Black King Bar, Monkey King Bar, Sange and Yasha, Satanic, Abyssal Blade"
+        "name": "Pos 1 Carry",
+        "starting": "Quelling Blade, Iron Branch, Tango, Magic Stick, Circlet",
+        "early": "Power Treads, Battle Fury, Magic Wand, Wraith Band",
+        "mid": "Black King Bar, Sange and Yasha, Aghanim's Scepter, Manta Style",
+        "late": "Monkey King Bar, Abyssal Blade, Satanic, Swift Blink"
       }
     ]
   },
@@ -1327,11 +1418,11 @@
     "hero_name": "Centaur Warrunner",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Iron Branch, Ring of Protection, Tango, Faerie Fire",
-        "early": "Bracer, Soul Ring, Vanguard",
-        "mid": "Aghanim's Shard, Helm of the Dominator, Pipe of Insight, Blade Mail",
-        "late": "Black King Bar, Shiva's Guard, Heart of Tarrasque, Lotus Orb, Overwhelming Blink"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Tango, Iron Branch, Ring of Protection, Quelling Blade",
+        "early": "Phase Boots, Bracer, Magic Wand, Vanguard",
+        "mid": "Blink Dagger, Blade Mail, Lotus Orb, Heaven's Halberd",
+        "late": "Heart of Tarrasque, Shiva's Guard, Pipe of Insight, Crimson Guard"
       }
     ]
   },
@@ -1340,24 +1431,24 @@
     "builds": [
       {
         "name": "Pos 1 Carry",
-        "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-        "early": "Power Treads, Echo Sabre or Harpoon, Mask of Madness",
-        "mid": "Black King Bar, Blink Dagger, Aghanim's Scepter or Daedalus",
-        "late": "Satanic, Refresher Orb, Swift Blink, Nullifier"
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+        "early": "Power Treads, Magic Wand, Mask of Madness, Echo Sabre",
+        "mid": "Blink Dagger, Harpoon, Black King Bar, Daedalus",
+        "late": "Satanic, Aghanim's Scepter, Swift Blink, Nullifier"
       },
       {
         "name": "Pos 3 Offlane",
-        "starting": "Tango, Quelling Blade, Iron Branch, Gauntlets of Strength, Circlet",
-        "early": "Power Treads, Bracer, Blink Dagger",
-        "mid": "Harpoon or Force Staff, Black King Bar, Aghanim's Shard",
-        "late": "Shiva's Guard, Refresher Orb, Overwhelming Blink, Octarine Core"
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+        "early": "Power Treads, Wraith Band or Bracer, Magic Wand, Blink Dagger",
+        "mid": "Harpoon, Force Staff, Aghanim's Scepter, Black King Bar",
+        "late": "Refresher Orb, Shiva's Guard, Overwhelming Blink, Octarine Core"
       },
       {
         "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-        "early": "Bottle, Power Treads, Blink Dagger",
+        "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Circlet",
+        "early": "Bottle, Power Treads, Magic Wand, Blink Dagger",
         "mid": "Harpoon, Black King Bar, Aghanim's Scepter",
-        "late": "Refresher Orb, Shiva's Guard, Swift Blink, Scythe of Vyse"
+        "late": "Refresher Orb, Shiva's Guard, Scythe of Vyse, Overwhelming Blink"
       }
     ]
   },
@@ -1365,11 +1456,11 @@
     "hero_name": "Timbersaw",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Circlet, Quelling Blade",
-        "early": "Phase Boots, Soul Ring, Bracer, Bottle",
-        "mid": "Kaya and Sange, Lotus Orb, Aghanim's Shard, Consecrated Wraps",
-        "late": "Shiva's Guard, Heart of Tarrasque, Black King Bar, Overwhelming Blink, Octarine Core"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Magic Stick",
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Kaya and Sange, Blink Dagger, Black King Bar, Lotus Orb",
+        "late": "Shiva's Guard, Aghanim's Scepter, Heart of Tarrasque, Scythe of Vyse"
       }
     ]
   },
@@ -1377,11 +1468,11 @@
     "hero_name": "Bristleback",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Circlet, Magic Stick",
-        "early": "Power Treads, Bracer, Soul Ring, Null Talisman",
-        "mid": "Aghanim's Shard, Lotus Orb, Consecrated Wraps, Blade Mail",
-        "late": "Heart of Tarrasque, Sange and Yasha, Black King Bar, Assault Cuirass, Linken's Sphere"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Gauntlets of Strength, Tango, Magic Stick, Circlet",
+        "early": "Power Treads, Magic Wand, Bracer, Soul Ring",
+        "mid": "Lotus Orb, Consecrated Wraps, Aghanim's Scepter, Sange and Yasha",
+        "late": "Heart of Tarrasque, Black King Bar, Assault Cuirass, Crimson Guard"
       }
     ]
   },
@@ -1389,11 +1480,11 @@
     "hero_name": "Tusk",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Faerie Fire",
-        "early": "Tranquil Boots, Urn of Shadows, Bracer",
-        "mid": "Aghanim's Shard, Ghost Scepter, Drum of Endurance, Meteor Hammer",
-        "late": "Eul's Scepter of Divinity, Black King Bar, Force Staff, Aghanim's Scepter, Blink Dagger"
+        "name": "Pos 4/5 Support",
+        "starting": "Blood Grenade, Tango, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Eul's Scepter of Divinity, Force Staff, Spirit Vessel",
+        "late": "Aghanim's Scepter, Lotus Orb, Black King Bar, Glimmer Cape"
       }
     ]
   },
@@ -1401,11 +1492,11 @@
     "hero_name": "Skywrath Mage",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Circlet, Blood Grenade, Mantle of Intelligence",
-        "early": "Arcane Boots, Null Talisman, Bottle",
-        "mid": "Rod of Atos, Aghanim's Shard, Ghost Scepter, Essence Distiller",
-        "late": "Blink Dagger, Force Staff, Scythe of Vyse, Glimmer Cape, Shadow Blade"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Mantle of Intelligence, Blood Grenade, Sentry Ward, Circlet",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Ghost Scepter",
+        "mid": "Rod of Atos, Blink Dagger, Glimmer Cape, Force Staff",
+        "late": "Aghanim's Scepter, Scythe of Vyse, Eul's Scepter of Divinity, Kaya and Sange"
       }
     ]
   },
@@ -1413,11 +1504,18 @@
     "hero_name": "Abaddon",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Magic Stick, Quelling Blade, Circlet",
-        "early": "Phase Boots, Null Talisman, Bracer, Bottle",
-        "mid": "Radiance, Blink Dagger, Harpoon, Holy Locket",
-        "late": "Bloodthorn, Aghanim's Scepter, Manta Style, Abyssal Blade, Guardian Greaves"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Circlet, Quelling Blade, Magic Stick",
+        "early": "Phase Boots, Magic Wand, Null Talisman, Orb of Corrosion",
+        "mid": "Aghanim's Scepter, Blink Dagger, Vladmir's Offering, Radiance",
+        "late": "Octarine Core, Eye of Skadi, Harpoon, Shiva's Guard"
+      },
+      {
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Iron Branch, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Pavise, Urn of Shadows",
+        "mid": "Holy Locket, Mekansm, Vladmir's Offering, Solar Crest",
+        "late": "Aghanim's Scepter, Blink Dagger, Force Staff, Glimmer Cape"
       }
     ]
   },
@@ -1425,11 +1523,25 @@
     "hero_name": "Elder Titan",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Smoke of Deceit",
-        "early": "Tranquil Boots, Bracer, Bottle, Wraith Band",
-        "mid": "Drum of Endurance, Aghanim's Shard, Mask of Madness, Crystalys",
-        "late": "Force Staff, Solar Crest, Aghanim's Scepter, Eul's Scepter of Divinity, Glimmer Cape"
+        "name": "Pos 3 Offlane",
+        "starting": "Tango, Iron Branch, Quelling Blade, Gauntlets of Strength, Circlet",
+        "early": "Phase Boots, Mask of Madness, Magic Wand, Bracer",
+        "mid": "Aghanim's Scepter, Aghanim's Shard, Blade Mail",
+        "late": "Daedalus, Harpoon, Monkey King Bar, Nullifier"
+      },
+      {
+        "name": "Pos 5 Support",
+        "starting": "Blood Grenade, Tango, Sentry Ward, Iron Branch, Wind Lace",
+        "early": "Tranquil Boots, Magic Wand, Aghanim's Shard, Pavise",
+        "mid": "Drum of Endurance, Eul's Scepter of Divinity, Meteor Hammer",
+        "late": "Aghanim's Scepter, Force Staff, Solar Crest, Gleipnir"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Sentry Ward, Wind Lace, Iron Branch",
+        "early": "Tranquil Boots, Magic Wand, Aghanim's Shard, Soul Ring",
+        "mid": "Aghanim's Scepter, Drum of Endurance, Echo Sabre, Eul's Scepter of Divinity",
+        "late": "Meteor Hammer, Blade Mail, Gleipnir"
       }
     ]
   },
@@ -1437,11 +1549,11 @@
     "hero_name": "Legion Commander",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Quelling Blade, Circlet",
-        "early": "Phase Boots, Bracer, Soul Ring, Wraith Band",
-        "mid": "Blink Dagger, Blade Mail, Aghanim's Shard, Aghanim's Scepter",
-        "late": "Black King Bar, Assault Cuirass, Nullifier, Silver Edge, Daedalus"
+        "name": "Pos 3 Offlane",
+        "starting": "Iron Branch, Tango, Quelling Blade, Gauntlets of Strength, Circlet",
+        "early": "Phase Boots, Blink Dagger, Bracer, Magic Wand",
+        "mid": "Blade Mail, Black King Bar, Armlet of Mordiggian",
+        "late": "Assault Cuirass, Aghanim's Scepter, Harpoon, Daedalus"
       }
     ]
   },
@@ -1449,11 +1561,11 @@
     "hero_name": "Techies",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Smoke of Deceit",
-        "early": "Tranquil Boots, Bracer, Null Talisman",
-        "mid": "Glimmer Cape, Essence Distiller, Aether Lens, Guardian Greaves",
-        "late": "Force Staff, Consecrated Wraps, Octarine Core, Solar Crest, Scythe of Vyse"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Magic Wand, Soul Ring, Urn of Shadows",
+        "mid": "Aether Lens, Eul's Scepter of Divinity, Force Staff, Glimmer Cape",
+        "late": "Aghanim's Scepter, Octarine Core, Scythe of Vyse, Consecrated Wraps"
       }
     ]
   },
@@ -1461,18 +1573,18 @@
     "hero_name": "Ember Spirit",
     "builds": [
       {
-        "name": "Physical / Battle Fury & Daedalus Build",
-        "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Bottle",
-        "early": "Phase Boots, Bottle, Battle Fury",
-        "mid": "Desolator, Black King Bar, Daedalus",
-        "late": "Refresher Orb, Eye of Skadi, Linken's Sphere, Divine Rapier"
+        "name": "Mage Slayer",
+        "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Circlet",
+        "early": "Bottle, Phase Boots, Magic Wand, Mage Slayer",
+        "mid": "Maelstrom, Kaya and Sange, Black King Bar, Aghanim's Scepter",
+        "late": "Shiva's Guard, Gleipnir, Octarine Core, Refresher Orb"
       },
       {
-        "name": "Magic / Mage Slayer & Radiance Build",
-        "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Bottle",
-        "early": "Phase Boots, Bottle, Mage Slayer",
-        "mid": "Maelstrom, Eul's Scepter or Black King Bar, Aghanim's Scepter",
-        "late": "Shiva's Guard, Gleipnir, Refresher Orb, Wind Waker"
+        "name": "Battle Fury",
+        "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Circlet",
+        "early": "Bottle, Phase Boots, Magic Wand, Battle Fury",
+        "mid": "Desolator, Black King Bar, Daedalus",
+        "late": "Eye of Skadi, Satanic, Linken's Sphere, Swift Blink"
       }
     ]
   },
@@ -1480,11 +1592,18 @@
     "hero_name": "Earth Spirit",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Gauntlets of Strength, Circlet",
-        "early": "Power Treads, Bottle, Bracer, Soul Ring",
-        "mid": "Spirit Vessel, Eul's Scepter of Divinity, Blink Dagger, Radiance",
-        "late": "Shiva's Guard, Kaya and Sange, Octarine Core, Black King Bar, Bloodstone"
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Circlet, Sentry Ward",
+        "early": "Tranquil Boots, Urn of Shadows, Magic Wand, Aghanim's Shard",
+        "mid": "Spirit Vessel, Aether Lens, Blink Dagger, Eul's Scepter of Divinity",
+        "late": "Aghanim's Scepter, Black King Bar, Lotus Orb, Blade Mail"
+      },
+      {
+        "name": "Pos 2 Mid",
+        "starting": "Tango, Iron Branch, Faerie Fire",
+        "early": "Bottle, Power Treads, Spirit Vessel",
+        "mid": "Black King Bar, Kaya and Sange, Meteor Hammer",
+        "late": "Shiva's Guard, Octarine Core, Aghanim's Scepter, Bloodstone"
       }
     ]
   },
@@ -1492,11 +1611,11 @@
     "hero_name": "Underlord",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Gauntlets of Strength, Iron Branch, Tango, Magic Stick, Enchanted Mango",
-        "early": "Phase Boots, Soul Ring, Bracer",
-        "mid": "Aghanim's Shard, Aghanim's Scepter, Pipe of Insight, Crimson Guard",
-        "late": "Shiva's Guard, Black King Bar, Crella's Crozier, Octarine Core, Lotus Orb"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Tango, Iron Branch, Quelling Blade, Magic Stick",
+        "early": "Arcane Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Aghanim's Scepter, Mekansm, Pipe of Insight",
+        "late": "Shiva's Guard, Gleipnir, Black King Bar, Lotus Orb"
       }
     ]
   },
@@ -1504,11 +1623,11 @@
     "hero_name": "Terrorblade",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Quelling Blade",
-        "early": "Power Treads, Wraith Band, Null Talisman",
-        "mid": "Manta Style, Aghanim's Shard, Falcon Blade, Orchid Malevolence",
-        "late": "Black King Bar, Eye of Skadi, Butterfly, Daedalus, Hurricane Pike"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Quelling Blade, Circlet, Faerie Fire",
+        "early": "Power Treads, Falcon Blade, Magic Wand, Wraith Band",
+        "mid": "Manta Style, Hurricane Pike, Monkey King Bar",
+        "late": "Eye of Skadi, Black King Bar, Butterfly, Daedalus"
       }
     ]
   },
@@ -1516,11 +1635,11 @@
     "hero_name": "Phoenix",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Blood Grenade, Sentry Ward",
-        "early": "Tranquil Boots, Bracer, Bottle",
-        "mid": "Aghanim's Shard, Spirit Vessel, Solar Crest, Eul's Scepter of Divinity",
-        "late": "Refresher Orb, Shiva's Guard, Aeon Disk, Scythe of Vyse, Force Staff"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Urn of Shadows, Magic Wand, Aghanim's Shard",
+        "mid": "Spirit Vessel, Eul's Scepter of Divinity, Meteor Hammer, Essence Distiller",
+        "late": "Shiva's Guard, Aghanim's Scepter, Refresher Orb, Scythe of Vyse"
       }
     ]
   },
@@ -1528,11 +1647,11 @@
     "hero_name": "Oracle",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Magic Stick, Smoke of Deceit",
-        "early": "Arcane Boots, Bottle, Soul Ring",
-        "mid": "Ghost Scepter, Essence Distiller, Force Staff, Holy Locket",
-        "late": "Blink Dagger, Aether Lens, Glimmer Cape, Guardian Greaves, Aeon Disk"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Magic Stick, Sentry Ward, Iron Branch",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Blink Dagger, Aether Lens, Glimmer Cape, Force Staff",
+        "late": "Holy Locket, Eul's Scepter of Divinity, Aeon Disk, Phylactery"
       }
     ]
   },
@@ -1540,11 +1659,18 @@
     "hero_name": "Winter Wyvern",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Blood Grenade, Smoke of Deceit",
-        "early": "Power Treads, Null Talisman",
-        "mid": "Force Staff",
-        "late": "Glimmer Cape, Blink Dagger, Aeon Disk, Shadow Blade, Consecrated Wraps"
+        "name": "Pos 5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Holy Locket",
+        "late": "Aether Lens, Eul's Scepter of Divinity, Aeon Disk, Lotus Orb"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Glimmer Cape, Witch Blade",
+        "late": "Aether Lens, Hurricane Pike, Eul's Scepter of Divinity, Aghanim's Scepter"
       }
     ]
   },
@@ -1552,11 +1678,11 @@
     "hero_name": "Arc Warden",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Faerie Fire, Tango, Gloves of Haste",
-        "early": "Power Treads, Hand of Midas, Bottle, Wraith Band",
-        "mid": "Mjollnir, Aghanim's Shard, Blink Dagger, Monkey King Bar",
-        "late": "Bloodthorn, Hurricane Pike, Scythe of Vyse, Black King Bar, Manta Style"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Circlet, Faerie Fire, Tango, Magic Stick",
+        "early": "Bottle, Boots of Travel, Hand of Midas, Magic Wand",
+        "mid": "Manta Style, Scythe of Vyse, Blink Dagger",
+        "late": "Mjollnir, Bloodthorn, Eye of Skadi, Hurricane Pike"
       }
     ]
   },
@@ -1564,11 +1690,25 @@
     "hero_name": "Monkey King",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Tango, Faerie Fire, Quelling Blade",
-        "early": "Power Treads, Wraith Band, Orb of Corrosion, Diffusal Blade",
-        "mid": "Desolator, Aghanim's Shard, Battle Fury, Manta Style",
-        "late": "Black King Bar, Eye of Skadi, Harpoon, Monkey King Bar, Nullifier"
+        "name": "Pos 1 Battle Fury",
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Faerie Fire",
+        "early": "Power Treads, Orb of Corrosion, Magic Wand, Battle Fury",
+        "mid": "Manta Style, Black King Bar, Aghanim's Scepter, Eye of Skadi",
+        "late": "Abyssal Blade, Butterfly, Satanic, Nullifier"
+      },
+      {
+        "name": "Pos 1/2 Harpoon",
+        "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Faerie Fire",
+        "early": "Power Treads, Magic Wand, Diffusal Blade, Echo Sabre",
+        "mid": "Harpoon, Black King Bar, Disperser, Aghanim's Scepter",
+        "late": "Eye of Skadi, Abyssal Blade, Nullifier, Monkey King Bar"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Orb of Venom, Iron Branch, Sentry Ward",
+        "early": "Tranquil Boots, Magic Wand, Orb of Corrosion",
+        "mid": "Solar Crest, Rod of Atos, Blink Dagger, Force Staff",
+        "late": "Gleipnir, Black King Bar, Lotus Orb, Scythe of Vyse"
       }
     ]
   },
@@ -1576,11 +1716,11 @@
     "hero_name": "Dark Willow",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Tranquil Boots, Bracer, Null Talisman",
-        "mid": "Essence Distiller, Eul's Scepter of Divinity, Aghanim's Shard, Spirit Vessel",
-        "late": "Blink Dagger, Consecrated Wraps, Force Staff, Aeon Disk, Scythe of Vyse"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Tranquil Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Eul's Scepter of Divinity, Blink Dagger, Essence Distiller, Force Staff",
+        "late": "Glimmer Cape, Consecrated Wraps, Aghanim's Scepter, Spirit Vessel"
       }
     ]
   },
@@ -1588,11 +1728,11 @@
     "hero_name": "Pangolier",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Magic Stick",
-        "early": "Power Treads, Bottle, Falcon Blade, Bracer",
-        "mid": "Blink Dagger, Aghanim's Shard, Aghanim's Scepter, Mage Slayer",
-        "late": "Octarine Core, Disperser, Refresher Orb, Linken's Sphere, Shiva's Guard"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Quelling Blade",
+        "early": "Bottle, Power Treads, Diffusal Blade, Magic Wand",
+        "mid": "Blink Dagger, Aghanim's Scepter, Aghanim's Shard, Mage Slayer",
+        "late": "Octarine Core, Disperser, Abyssal Blade, Shiva's Guard"
       }
     ]
   },
@@ -1600,11 +1740,11 @@
     "hero_name": "Grimstroke",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Sentry Ward",
-        "early": "Arcane Boots, Null Talisman, Urn of Shadows, Bottle",
-        "mid": "Blink Dagger, Aghanim's Shard, Ghost Scepter, Aghanim's Scepter",
-        "late": "Scythe of Vyse, Aeon Disk, Glimmer Cape, Aether Lens, Force Staff"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Blink Dagger, Glimmer Cape, Force Staff, Aether Lens",
+        "late": "Aghanim's Scepter, Scythe of Vyse, Eul's Scepter of Divinity, Aeon Disk"
       }
     ]
   },
@@ -1612,11 +1752,11 @@
     "hero_name": "Hoodwink",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Faerie Fire, Circlet",
-        "early": "Arcane Boots, Wraith Band",
-        "mid": "Essence Distiller, Aghanim's Shard, Force Staff, Solar Crest",
-        "late": "Blink Dagger, Scythe of Vyse, Glimmer Cape, Aeon Disk, Consecrated Wraps"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Magic Stick",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Essence Distiller, Blink Dagger, Eul's Scepter of Divinity",
+        "late": "Force Staff, Glimmer Cape, Aether Lens, Gleipnir"
       }
     ]
   },
@@ -1624,11 +1764,11 @@
     "hero_name": "Void Spirit",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Faerie Fire, Circlet, Quelling Blade",
-        "early": "Power Treads, Bottle, Bracer, Null Talisman",
-        "mid": "Spirit Vessel, Aghanim's Shard, Eul's Scepter of Divinity, Aghanim's Scepter",
-        "late": "Black King Bar, Yasha and Kaya, Octarine Core, Shiva's Guard, Parasma"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire, Quelling Blade, Circlet",
+        "early": "Bottle, Power Treads, Magic Wand, Urn of Shadows",
+        "mid": "Aghanim's Scepter, Spirit Vessel, Manta Style, Mage Slayer",
+        "late": "Black King Bar, Eye of Skadi, Parasma, Octarine Core"
       }
     ]
   },
@@ -1636,18 +1776,18 @@
     "hero_name": "Snapfire",
     "builds": [
       {
-        "name": "Pos 2 Mid",
-        "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-        "early": "Bottle, Power Treads, Dragon Lance",
-        "mid": "Black King Bar, Daedalus, Hurricane Pike, Maelstrom or Gleipnir",
-        "late": "Eye of Skadi, Satanic, Swift Blink, Scythe of Vyse"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Aghanim's Shard, Urn of Shadows",
+        "mid": "Blink Dagger, Force Staff, Glimmer Cape, Mekansm",
+        "late": "Eul's Scepter of Divinity, Aghanim's Scepter, Yasha and Kaya, Scythe of Vyse"
       },
       {
-        "name": "Pos 4/5 Support",
-        "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-        "early": "Arcane or Tranquil Boots, Magic Wand, Pavise",
-        "mid": "Solar Crest, Force Staff, Glimmer Cape, Aghanim's Shard",
-        "late": "Lotus Orb, Guardian Greaves, Scythe of Vyse, Wind Waker"
+        "name": "Pos 2 Mid",
+        "starting": "Iron Branch, Tango, Faerie Fire",
+        "early": "Bottle, Boots of Travel, Magic Wand, Soul Ring",
+        "mid": "Blink Dagger, Black King Bar, Yasha and Kaya",
+        "late": "Daedalus, Shiva's Guard, Monkey King Bar, Hydra's Breath"
       }
     ]
   },
@@ -1655,11 +1795,11 @@
     "hero_name": "Mars",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Quelling Blade, Circlet",
-        "early": "Phase Boots, Bracer, Soul Ring, Bottle",
-        "mid": "Aghanim's Shard, Eul's Scepter of Divinity, Desolator, Vladmir's Offering",
-        "late": "Black King Bar, Scythe of Vyse, Refresher Orb, Shiva's Guard, Overwhelming Blink"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Circlet",
+        "early": "Phase Boots, Soul Ring, Bracer, Magic Wand",
+        "mid": "Blink Dagger, Black King Bar, Eul's Scepter of Divinity, Desolator",
+        "late": "Aghanim's Scepter, Scythe of Vyse, Refresher Orb, Shiva's Guard"
       }
     ]
   },
@@ -1667,11 +1807,11 @@
     "hero_name": "Ring Master",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Faerie Fire, Tango, Blood Grenade, Sentry Ward",
-        "early": "Arcane Boots",
-        "mid": "Essence Distiller, Eul's Scepter of Divinity, Rod of Atos, Solar Crest",
-        "late": "Blink Dagger, Aether Lens, Force Staff, Aeon Disk, Glimmer Cape"
+        "name": "Pos 4/5 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Blink Dagger, Glimmer Cape, Aether Lens, Eul's Scepter of Divinity",
+        "late": "Force Staff, Rod of Atos, Aghanim's Scepter, Aeon Disk"
       }
     ]
   },
@@ -1679,11 +1819,11 @@
     "hero_name": "Dawnbreaker",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Circlet, Quelling Blade",
-        "early": "Phase Boots, Soul Ring, Bracer, Bottle",
-        "mid": "Aghanim's Shard, Orchid Malevolence, Blade Mail, Blink Dagger",
-        "late": "Assault Cuirass, Black King Bar, Abyssal Blade, Nullifier, Harpoon"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Magic Stick",
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Harpoon, Black King Bar, Blink Dagger",
+        "late": "Assault Cuirass, Desolator, Aghanim's Scepter, Abyssal Blade"
       }
     ]
   },
@@ -1691,11 +1831,18 @@
     "hero_name": "Marci",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Tango, Blood Grenade, Sentry Ward, Circlet",
-        "early": "Phase Boots, Bracer, Bottle, Wraith Band",
-        "mid": "Blink Dagger, Aghanim's Scepter, Aghanim's Shard, Helm of the Dominator",
-        "late": "Black King Bar, Abyssal Blade, Nullifier, Solar Crest, Glimmer Cape"
+        "name": "Pos 2 Mid",
+        "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Circlet",
+        "early": "Bottle, Phase Boots, Magic Wand, Bracer",
+        "mid": "Black King Bar, Blink Dagger, Aghanim's Scepter",
+        "late": "Daedalus, Abyssal Blade, Nullifier, Monkey King Bar"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Blood Grenade, Tango, Iron Branch, Magic Stick, Sentry Ward",
+        "early": "Phase Boots, Magic Wand, Pavise, Urn of Shadows",
+        "mid": "Black King Bar, Blink Dagger, Solar Crest, Aghanim's Shard",
+        "late": "Skull Basher, Aghanim's Scepter, Eul's Scepter of Divinity, Consecrated Wraps"
       }
     ]
   },
@@ -1703,11 +1850,11 @@
     "hero_name": "Primal Beast",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Magic Stick, Quelling Blade",
-        "early": "Phase Boots, Soul Ring, Bottle, Bracer",
-        "mid": "Blink Dagger, Aghanim's Shard, Consecrated Wraps, Drum of Endurance",
-        "late": "Shiva's Guard, Black King Bar, Heart of Tarrasque, Linken's Sphere, Aghanim's Blessing"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Quelling Blade, Magic Stick",
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Black King Bar, Aghanim's Scepter, Blink Dagger, Aghanim's Shard",
+        "late": "Heart of Tarrasque, Shiva's Guard, Crella's Crozier, Bloodstone"
       }
     ]
   },
@@ -1715,11 +1862,18 @@
     "hero_name": "Muerta",
     "builds": [
       {
-        "name": "Standard",
+        "name": "Pos 1 Carry",
         "starting": "Iron Branch, Faerie Fire, Tango, Circlet, Magic Stick",
-        "early": "Power Treads, Falcon Blade, Null Talisman, Bottle",
-        "mid": "Mask of Madness, Rod of Atos, Silver Edge, Essence Distiller",
-        "late": "Black King Bar, Daedalus, Hurricane Pike, Mjollnir, Swift Blink"
+        "early": "Power Treads, Maelstrom, Falcon Blade, Magic Wand",
+        "mid": "Black King Bar, Mask of Madness, Monkey King Bar",
+        "late": "Mjollnir, Hurricane Pike, Daedalus, Swift Blink"
+      },
+      {
+        "name": "Pos 4 Support",
+        "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
+        "early": "Arcane Boots, Magic Wand, Urn of Shadows, Aghanim's Shard",
+        "mid": "Aghanim's Scepter, Essence Distiller, Maelstrom",
+        "late": "Gleipnir, Blink Dagger, Black King Bar, Hurricane Pike"
       }
     ]
   },
@@ -1727,11 +1881,11 @@
     "hero_name": "Kez",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Circlet, Faerie Fire, Tango, Quelling Blade",
-        "early": "Power Treads, Wraith Band, Bracer",
-        "mid": "Mage Slayer, Desolator, Manta Style, Linken's Sphere",
-        "late": "Daedalus, Black King Bar, Aghanim's Blessing, Swift Blink, Monkey King Bar"
+        "name": "Pos 1 Carry",
+        "starting": "Iron Branch, Tango, Faerie Fire, Quelling Blade, Circlet",
+        "early": "Power Treads, Magic Wand, Falcon Blade, Mage Slayer",
+        "mid": "Desolator, Black King Bar, Manta Style",
+        "late": "Daedalus, Aghanim's Blessing, Monkey King Bar, Satanic"
       }
     ]
   },
@@ -1739,11 +1893,11 @@
     "hero_name": "Largo",
     "builds": [
       {
-        "name": "Standard",
-        "starting": "Iron Branch, Gauntlets of Strength, Tango, Magic Stick, Faerie Fire",
-        "early": "Phase Boots, Soul Ring, Bracer, Bottle",
-        "mid": "Aghanim's Shard, Lotus Orb, Meteor Hammer, Octarine Core",
-        "late": "Black King Bar, Linken's Sphere, Shiva's Guard, Kaya and Sange, Crella's Crozier"
+        "name": "Pos 3 Offlane",
+        "starting": "Gauntlets of Strength, Iron Branch, Tango, Magic Stick, Quelling Blade",
+        "early": "Phase Boots, Soul Ring, Magic Wand, Bracer",
+        "mid": "Meteor Hammer, Lotus Orb, Kaya and Sange, Aghanim's Shard",
+        "late": "Aghanim's Scepter, Black King Bar, Shiva's Guard, Linken's Sphere"
       }
     ]
   }

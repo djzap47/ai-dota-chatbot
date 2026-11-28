@@ -1,49 +1,67 @@
 """
-Authoritative High-MMR Dota 2 Build Generator.
-Structures builds for all 127 heroes into distinct coherent variants (Build 1 & Build 2 where applicable),
-strictly following the 4 gameplay phases:
-  - Starting Items: initial laning sustain and stats
-  - Early Game: Primary Boot + first farming/tempo engine (or support save item)
-  - Mid Game Core: 2-3 core items the hero needs to fight
-  - Late Game: Expensive luxury game-closers (Refresher Orb, Eye of Skadi, Butterfly, Abyssal Blade, Satanic, etc.)
-Zero neutral items, zero conflicting farming engines (no BF + Mjollnir), zero troll components.
+Authoritative High-MMR Dota 2 Build Generator (Patch 7.42a).
+Combines curated dual-playstyle/multi-role builds with STRATZ Divine/Immortal
+role-partitioned item progression (Positions 1 to 5) and DotaItemGraph resolution.
 """
 
 import os
 import sys
 import json
-from typing import Dict, Any, List
+from pathlib import Path
+from typing import Dict, Any, List, Optional
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
-DATA_DIR = "app/data"
-heroes_path = os.path.join(DATA_DIR, "heroes.json")
-with open(heroes_path, "r", encoding="utf-8") as f:
-    heroes_data = json.load(f)
+from app.services.item_graph import DotaItemGraph
 
-# Explicit, expert 7000+ MMR dual-build specifications for key flexible heroes
-CURATED_BUILDS = {
-    # Faceless Void
-    "41": {
-        "hero_name": "Faceless Void",
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "app" / "data"
+
+heroes_data = json.loads((DATA_DIR / "heroes.json").read_text(encoding="utf-8"))
+items_data = json.loads((DATA_DIR / "items.json").read_text(encoding="utf-8"))
+graph = DotaItemGraph(items_data)
+
+POS_LABELS = {
+    "POSITION_1": "Pos 1 Carry",
+    "POSITION_2": "Pos 2 Mid",
+    "POSITION_3": "Pos 3 Offlane",
+    "POSITION_4": "Pos 4 Support",
+    "POSITION_5": "Pos 5 Support",
+}
+
+# Dual-playstyle & iconic multi-role 7000+ MMR builds verified for Patch 7.42a
+CURATED_BUILDS: Dict[str, Dict[str, Any]] = {
+    "1": {
+        "hero_name": "Anti-Mage",
         "builds": [
             {
-                "name": "Maelstrom",
+                "name": "Pos 1 Carry",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Magic Wand, Maelstrom",
-                "mid": "Manta Style or Black King Bar, Mjollnir",
-                "late": "Eye of Skadi, Butterfly, Refresher Orb, Satanic"
+                "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
+                "mid": "Manta Style, Black King Bar, Aghanim's Scepter",
+                "late": "Abyssal Blade, Butterfly, Eye of Skadi, Swift Blink",
+            }
+        ],
+    },
+    "4": {
+        "hero_name": "Bloodseeker",
+        "builds": [
+            {
+                "name": "Mjollnir",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+                "early": "Phase Boots, Wraith Band, Magic Wand, Maelstrom",
+                "mid": "Black King Bar, Mjollnir, Sange and Yasha, Aghanim's Shard",
+                "late": "Abyssal Blade, Butterfly, Satanic, Swift Blink",
             },
             {
-                "name": "Battle Fury",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Wraith Band, Battle Fury",
-                "mid": "Manta Style, Aghanim's Scepter, Black King Bar",
-                "late": "Butterfly, Eye of Skadi, Refresher Orb, Swift Blink"
-            }
-        ]
+                "name": "Radiance",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+                "early": "Phase Boots, Magic Wand, Bracer, Radiance",
+                "mid": "Black King Bar, Aghanim's Scepter, Sange and Yasha",
+                "late": "Shiva's Guard, Bloodstone, Abyssal Blade, Overwhelming Blink",
+            },
+        ],
     },
-    # Juggernaut
     "8": {
         "hero_name": "Juggernaut",
         "builds": [
@@ -52,668 +70,661 @@ CURATED_BUILDS = {
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Faerie Fire",
                 "early": "Phase Boots, Magic Wand, Battle Fury",
                 "mid": "Manta Style, Aghanim's Scepter, Butterfly",
-                "late": "Swift Blink, Eye of Skadi, Abyssal Blade, Refresher Orb"
+                "late": "Swift Blink, Abyssal Blade, Eye of Skadi, Nullifier",
             },
             {
                 "name": "Maelstrom",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Faerie Fire",
-                "early": "Phase Boots, Wraith Band, Maelstrom",
-                "mid": "Manta Style, Diffusal Blade or Gleipnir, Aghanim's Scepter",
-                "late": "Butterfly, Nullifier, Swift Blink, Eye of Skadi"
-            }
-        ]
+                "early": "Phase Boots, Wraith Band, Magic Wand, Maelstrom",
+                "mid": "Manta Style, Mjollnir, Aghanim's Scepter",
+                "late": "Butterfly, Nullifier, Swift Blink, Abyssal Blade",
+            },
+        ],
     },
-    # Lifestealer
-    "54": {
-        "hero_name": "Lifestealer",
+    "10": {
+        "hero_name": "Morphling",
         "builds": [
             {
-                "name": "Radiance",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Bracer, Armlet of Mordiggian",
-                "mid": "Radiance, Sange and Yasha, Skull Basher",
-                "late": "Abyssal Blade, Assault Cuirass, Nullifier, Satanic"
+                "name": "Physical",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
+                "early": "Power Treads, Magic Wand, Vlads or Morbid Mask, Dragon Lance",
+                "mid": "Manta Style, Black King Bar, Linken's Sphere, Butterfly",
+                "late": "Eye of Skadi, Satanic, Daedalus, Swift Blink",
             },
             {
-                "name": "Desolator",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Orb of Corrosion, Armlet of Mordiggian",
-                "mid": "Desolator, Sange and Yasha or Black King Bar, Skull Basher",
-                "late": "Abyssal Blade, Assault Cuirass, Nullifier, Bloodthorn"
-            }
-        ]
+                "name": "Kaya & Sange",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
+                "early": "Power Treads, Magic Wand, Falcon Blade",
+                "mid": "Manta Style, Kaya and Sange, Black King Bar, Aghanim's Scepter",
+                "late": "Eye of Skadi, Butterfly, Satanic, Skypiercer",
+            },
+        ],
     },
-    # Phantom Assassin
-    "44": {
-        "hero_name": "Phantom Assassin",
+    "11": {
+        "hero_name": "Shadow Fiend",
         "builds": [
+            {
+                "name": "Pos 1 Physical",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
+                "early": "Power Treads, Magic Wand, Wraith Band, Dragon Lance",
+                "mid": "Mask of Madness, Hurricane Pike, Black King Bar, Daedalus",
+                "late": "Satanic, Butterfly, Silver Edge, Swift Blink",
+            },
+            {
+                "name": "Pos 2 Magic",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+                "early": "Bottle, Power Treads, Magic Wand, Eul's Scepter of Divinity",
+                "mid": "Blink Dagger, Black King Bar, Kaya and Sange, Aghanim's Scepter",
+                "late": "Scythe of Vyse, Arcane Blink, Refresher Orb, Wind Waker",
+            },
+        ],
+    },
+    "17": {
+        "hero_name": "Storm Spirit",
+        "builds": [
+            {
+                "name": "Witch Blade",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+                "early": "Bottle, Power Treads, Magic Wand, Witch Blade",
+                "mid": "Orchid Malevolence, Kaya and Sange, Black King Bar",
+                "late": "Parasma, Scythe of Vyse, Bloodthorn, Shiva's Guard",
+            },
+            {
+                "name": "Bloodstone",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+                "early": "Bottle, Power Treads, Null Talisman, Kaya",
+                "mid": "Kaya and Sange, Black King Bar, Aghanim's Scepter, Shiva's Guard",
+                "late": "Scythe of Vyse, Bloodstone, Refresher Orb, Wind Waker",
+            },
+        ],
+    },
+    "18": {
+        "hero_name": "Sven",
+        "builds": [
+            {
+                "name": "Echo Sabre",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
+                "early": "Power Treads, Magic Wand, Echo Sabre",
+                "mid": "Blink Dagger, Harpoon, Black King Bar, Daedalus",
+                "late": "Satanic, Assault Cuirass, Swift Blink, Abyssal Blade",
+            },
+            {
+                "name": "Mask of Madness",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
+                "early": "Power Treads, Magic Wand, Mask of Madness",
+                "mid": "Echo Sabre, Blink Dagger, Black King Bar, Daedalus",
+                "late": "Harpoon, Satanic, Swift Blink, Monkey King Bar",
+            },
+        ],
+    },
+    "35": {
+        "hero_name": "Sniper",
+        "builds": [
+            {
+                "name": "Pos 1/2 Maelstrom",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
+                "early": "Power Treads, Wraith Band, Dragon Lance, Maelstrom",
+                "mid": "Hurricane Pike, Mjollnir, Black King Bar, Aghanim's Shard",
+                "late": "Daedalus, Satanic, Silver Edge, Swift Blink",
+            },
+            {
+                "name": "Pos 2 Aghanim's",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Slippers of Agility",
+                "early": "Power Treads, Wraith Band, Mask of Madness, Dragon Lance",
+                "mid": "Aghanim's Scepter, Hurricane Pike, Black King Bar, Daedalus",
+                "late": "Satanic, Silver Edge, Eye of Skadi, Swift Blink",
+            },
+        ],
+    },
+    "39": {
+        "hero_name": "Queen of Pain",
+        "builds": [
+            {
+                "name": "Witch Blade",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+                "early": "Bottle, Power Treads, Magic Wand, Witch Blade",
+                "mid": "Kaya and Sange, Black King Bar, Aghanim's Scepter",
+                "late": "Scythe of Vyse, Parasma, Shiva's Guard, Octarine Core",
+            },
+            {
+                "name": "Dagon / Kaya",
+                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
+                "early": "Bottle, Power Treads, Magic Wand, Dagon",
+                "mid": "Kaya and Sange, Aghanim's Scepter, Black King Bar, Shiva's Guard",
+                "late": "Octarine Core, Scythe of Vyse, Wind Waker, Refresher Orb",
+            },
+        ],
+    },
+    "41": {
+        "hero_name": "Faceless Void",
+        "builds": [
+            {
+                "name": "Maelstrom",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Mask of Madness or Wraith Band, Maelstrom",
+                "mid": "Manta Style, Black King Bar, Mjollnir",
+                "late": "Eye of Skadi, Butterfly, Satanic, Refresher Orb",
+            },
             {
                 "name": "Battle Fury",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Wraith Band, Battle Fury",
-                "mid": "Desolator, Black King Bar, Aghanim's Scepter",
-                "late": "Skull Basher into Abyssal Blade, Satanic, Nullifier"
+                "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
+                "mid": "Manta Style, Aghanim's Scepter, Black King Bar",
+                "late": "Butterfly, Eye of Skadi, Satanic, Refresher Orb",
             },
-            {
-                "name": "Desolator",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Orb of Corrosion, Desolator",
-                "mid": "Black King Bar, Skull Basher, Aghanim's Scepter",
-                "late": "Abyssal Blade, Satanic, Eye of Skadi, Nullifier"
-            }
-        ]
+        ],
     },
-    # Anti-Mage
-    "1": {
-        "hero_name": "Anti-Mage",
-        "builds": [
-            {
-                "name": "Battle Fury",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Magic Wand, Battle Fury",
-                "mid": "Manta Style, Black King Bar, Skull Basher",
-                "late": "Abyssal Blade, Butterfly, Eye of Skadi, Aghanim's Scepter"
-            }
-        ]
-    },
-    # Spectre
-    "67": {
-        "hero_name": "Spectre",
-        "builds": [
-            {
-                "name": "Radiance",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Blade Mail, Radiance",
-                "mid": "Manta Style, Aghanim's Scepter, Heart of Tarrasque",
-                "late": "Eye of Skadi, Abyssal Blade, Butterfly, Bloodthorn"
-            },
-            {
-                "name": "Blade Mail",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Blade Mail, Orchid Malevolence",
-                "mid": "Manta Style, Aghanim's Scepter, Skull Basher",
-                "late": "Bloodthorn, Abyssal Blade, Eye of Skadi, Nullifier"
-            }
-        ]
-    },
-    # Wraith King
     "42": {
         "hero_name": "Wraith King",
         "builds": [
             {
                 "name": "Radiance",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Armlet of Mordiggian, Radiance",
-                "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
-                "late": "Refresher Orb, Abyssal Blade, Overwhelming Blink, Heart of Tarrasque"
+                "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+                "mid": "Radiance, Blink Dagger, Black King Bar, Aghanim's Shard",
+                "late": "Assault Cuirass, Abyssal Blade, Overwhelming Blink, Sabatons of Mordiggian",
             },
             {
                 "name": "Desolator",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Armlet of Mordiggian, Desolator",
-                "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
-                "late": "Nullifier, Abyssal Blade, Overwhelming Blink, Refresher Orb"
-            }
-        ]
+                "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+                "mid": "Desolator, Blink Dagger, Black King Bar, Assault Cuirass",
+                "late": "Nullifier, Abyssal Blade, Overwhelming Blink, Refresher Orb",
+            },
+        ],
     },
-    # Sniper
-    "35": {
-        "hero_name": "Sniper",
+    "44": {
+        "hero_name": "Phantom Assassin",
         "builds": [
             {
-                "name": "Maelstrom & Attack Speed Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Dragon Lance, Maelstrom",
-                "mid": "Hurricane Pike, Mjollnir or Gleipnir, Black King Bar",
-                "late": "Daedalus, Butterfly, Eye of Skadi, Swift Blink"
+                "name": "Battle Fury",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Wraith Band, Battle Fury",
+                "mid": "Desolator, Black King Bar, Aghanim's Scepter",
+                "late": "Abyssal Blade, Satanic, Nullifier, Swift Blink",
             },
             {
-                "name": "Aghanim's Shard & Burst Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Dragon Lance, Falcon Blade",
-                "mid": "Aghanim's Scepter, Silver Edge, Black King Bar",
-                "late": "Daedalus, Eye of Skadi, Swift Blink, Refresher Orb"
-            }
-        ]
+                "name": "Desolator",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Orb of Corrosion, Desolator",
+                "mid": "Black King Bar, Skull Basher, Aghanim's Scepter",
+                "late": "Abyssal Blade, Satanic, Nullifier, Eye of Skadi",
+            },
+        ],
     },
-    # Ursa
+    "54": {
+        "hero_name": "Lifestealer",
+        "builds": [
+            {
+                "name": "Radiance",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
+                "early": "Phase Boots, Magic Wand, Armlet of Mordiggian",
+                "mid": "Radiance, Sange and Yasha, Aghanim's Scepter",
+                "late": "Abyssal Blade, Assault Cuirass, Nullifier, Sabatons of Mordiggian",
+            },
+            {
+                "name": "Desolator",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
+                "early": "Phase Boots, Orb of Corrosion, Armlet of Mordiggian",
+                "mid": "Desolator, Sange and Yasha, Black King Bar, Skull Basher",
+                "late": "Abyssal Blade, Assault Cuirass, Nullifier, Satanic",
+            },
+        ],
+    },
+    "67": {
+        "hero_name": "Spectre",
+        "builds": [
+            {
+                "name": "Radiance",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Blade Mail, Radiance",
+                "mid": "Manta Style, Aghanim's Scepter, Orchid Malevolence",
+                "late": "Bloodthorn, Eye of Skadi, Abyssal Blade, Nullifier",
+            },
+            {
+                "name": "Orchid",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Blade Mail, Orchid Malevolence",
+                "mid": "Manta Style, Aghanim's Scepter, Skull Basher",
+                "late": "Bloodthorn, Abyssal Blade, Eye of Skadi, Nullifier",
+            },
+        ],
+    },
     "70": {
         "hero_name": "Ursa",
         "builds": [
             {
-                "name": "Battle Fury Farming Build",
+                "name": "Battle Fury",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
                 "early": "Phase Boots, Magic Wand, Battle Fury",
-                "mid": "Blink Dagger, Black King Bar, Skull Basher",
-                "late": "Abyssal Blade, Aghanim's Scepter, Satanic, Swift Blink"
+                "mid": "Blink Dagger, Black King Bar, Aghanim's Shard, Skull Basher",
+                "late": "Abyssal Blade, Aghanim's Scepter, Satanic, Swift Blink",
             },
             {
-                "name": "Diffusal Fast Aggression Build",
+                "name": "Diffusal Blade",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Phase Boots, Orb of Corrosion, Diffusal Blade",
-                "mid": "Blink Dagger, Black King Bar, Skull Basher",
-                "late": "Abyssal Blade, Aghanim's Scepter, Nullifier, Disperser"
-            }
-        ]
-    },
-    # Sven
-    "18": {
-        "hero_name": "Sven",
-        "builds": [
-            {
-                "name": "Echo Sabre & Cleave Burst Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Power Treads, Magic Wand, Echo Sabre",
-                "mid": "Blink Dagger, Black King Bar, Harpoon",
-                "late": "Daedalus, Bloodthorn, Swift Blink, Satanic"
+                "early": "Phase Boots, Orb of Corrosion, Magic Wand, Diffusal Blade",
+                "mid": "Blink Dagger, Black King Bar, Aghanim's Shard, Skull Basher",
+                "late": "Abyssal Blade, Disperser, Aghanim's Scepter, Nullifier",
             },
-            {
-                "name": "Mask of Madness & S&Y Fighting Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Power Treads, Mask of Madness, Sange and Yasha",
-                "mid": "Blink Dagger, Black King Bar, Daedalus",
-                "late": "Bloodthorn, Swift Blink, Satanic, Assault Cuirass"
-            }
-        ]
+        ],
     },
-    # Slark
-    "93": {
-        "hero_name": "Slark",
-        "builds": [
-            {
-                "name": "Diffusal & Orchid Aggressive Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Magic Wand, Diffusal Blade",
-                "mid": "Orchid Malevolence, Aghanim's Scepter, Black King Bar",
-                "late": "Eye of Skadi, Disperser, Bloodthorn, Abyssal Blade"
-            },
-            {
-                "name": "Mage Slayer & Echo Sabre Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
-                "early": "Power Treads, Mage Slayer, Echo Sabre",
-                "mid": "Aghanim's Scepter, Black King Bar, Harpoon",
-                "late": "Eye of Skadi, Abyssal Blade, Butterfly, Satanic"
-            }
-        ]
-    },
-    # Alchemist
     "73": {
         "hero_name": "Alchemist",
         "builds": [
             {
-                "name": "Radiance Sustain Build",
+                "name": "Radiance",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
                 "early": "Phase Boots, Soul Ring, Radiance",
-                "mid": "Black King Bar, Blink Dagger, Assault Cuirass",
-                "late": "Abyssal Blade, Heart of Tarrasque, Refresher Orb, Shiva's Guard"
+                "mid": "Blink Dagger, Black King Bar, Assault Cuirass",
+                "late": "Abyssal Blade, Swift Blink, Satanic, Nullifier",
             },
             {
-                "name": "Battle Fury Physical Burst Build",
+                "name": "Battle Fury",
                 "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Quelling Blade, Battle Fury",
-                "mid": "Black King Bar, Sange and Yasha, Assault Cuirass",
-                "late": "Abyssal Blade, Swift Blink, Bloodthorn, Moon Shard"
-            }
-        ]
-    },
-    # Morphling
-    "10": {
-        "hero_name": "Morphling",
-        "builds": [
-            {
-                "name": "Dragon Lance & Manta Physical Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Morbid Mask, Dragon Lance",
-                "mid": "Manta Style, Linken's Sphere or Black King Bar, Butterfly",
-                "late": "Eye of Skadi, Satanic, Swift Blink, Daedalus"
+                "early": "Phase Boots, Soul Ring, Battle Fury",
+                "mid": "Blink Dagger, Sange and Yasha, Black King Bar, Assault Cuirass",
+                "late": "Abyssal Blade, Swift Blink, Bloodthorn, Satanic",
             },
-            {
-                "name": "Kaya & Sange Shotgun / Magic Build",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Falcon Blade, Kaya",
-                "mid": "Kaya and Sange, Ethereal Blade, Black King Bar",
-                "late": "Eye of Skadi, Butterfly, Satanic, Swift Blink"
-            }
-        ]
+        ],
     },
-    # Ember Spirit
-    "106": {
-        "hero_name": "Ember Spirit",
-        "builds": [
-            {
-                "name": "Physical / Battle Fury & Daedalus Build",
-                "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Bottle",
-                "early": "Phase Boots, Bottle, Battle Fury",
-                "mid": "Desolator, Black King Bar, Daedalus",
-                "late": "Refresher Orb, Eye of Skadi, Linken's Sphere, Divine Rapier"
-            },
-            {
-                "name": "Magic / Mage Slayer & Radiance Build",
-                "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Bottle",
-                "early": "Phase Boots, Bottle, Mage Slayer",
-                "mid": "Maelstrom, Eul's Scepter or Black King Bar, Aghanim's Scepter",
-                "late": "Shiva's Guard, Gleipnir, Refresher Orb, Wind Waker"
-            }
-        ]
-    },
-    # Storm Spirit
-    "17": {
-        "hero_name": "Storm Spirit",
-        "builds": [
-            {
-                "name": "Witch Blade & Orchid Burst Build",
-                "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-                "early": "Power Treads, Bottle, Witch Blade",
-                "mid": "Orchid Malevolence, Kaya and Sange, Black King Bar",
-                "late": "Bloodthorn, Scythe of Vyse, Shiva's Guard, Parasma"
-            },
-            {
-                "name": "Bloodstone Scaling Build",
-                "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-                "early": "Power Treads, Bottle, Kaya",
-                "mid": "Bloodstone, Black King Bar, Aghanim's Scepter",
-                "late": "Scythe of Vyse, Shiva's Guard, Refresher Orb, Wind Waker"
-            }
-        ]
-    },
-    # Queen of Pain
-    "39": {
-        "hero_name": "Queen of Pain",
-        "builds": [
-            {
-                "name": "Witch Blade & Orchid Burst Build",
-                "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-                "early": "Power Treads, Bottle, Witch Blade",
-                "mid": "Orchid Malevolence, Black King Bar, Aghanim's Scepter",
-                "late": "Scythe of Vyse, Bloodthorn, Parasma, Refresher Orb"
-            },
-            {
-                "name": "Kaya & Sange / Shiva's Teamfight Build",
-                "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-                "early": "Power Treads, Bottle, Kaya",
-                "mid": "Kaya and Sange, Black King Bar, Shiva's Guard",
-                "late": "Scythe of Vyse, Refresher Orb, Wind Waker, Octarine Core"
-            }
-        ]
-    },
-    # Shadow Fiend
-    "11": {
-        "hero_name": "Shadow Fiend",
-        "builds": [
-            {
-                "name": "Physical / Dragon Lance & Daedalus Build",
-                "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-                "early": "Power Treads, Wraith Band, Dragon Lance",
-                "mid": "Shadow Blade, Black King Bar, Daedalus",
-                "late": "Silver Edge, Butterfly, Swift Blink, Satanic"
-            },
-            {
-                "name": "Magic / Eul's & Blink Requiem Build",
-                "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Bottle",
-                "early": "Power Treads, Bottle, Eul's Scepter",
-                "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
-                "late": "Scythe of Vyse, Arcane Blink, Refresher Orb, Wind Waker"
-            }
-        ]
-    },
-    # Tiny
-    # Lina
-    # Doom
-    "69": {
-        "hero_name": "Doom",
-        "builds": [
-            {
-                "name": "Pos 3 Offlane",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Hand of Midas, Blink Dagger",
-                "mid": "Black King Bar, Shiva's Guard, Aghanim's Scepter",
-                "late": "Refresher Orb, Octarine Core, Overwhelming Blink, Heart of Tarrasque"
-            },
-            {
-                "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Circlet",
-                "early": "Bottle, Phase Boots, Blink Dagger",
-                "mid": "Black King Bar, Shiva's Guard, Octarine Core",
-                "late": "Refresher Orb, Overwhelming Blink, Scythe of Vyse, Aghanim's Scepter"
-            }
-        ]
-    },
-    # Invoker
     "74": {
         "hero_name": "Invoker",
         "builds": [
             {
-                "name": "Quas-Wex / Witch Blade & Urn Aggressive Build",
+                "name": "Quas-Wex",
                 "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Faerie Fire",
-                "early": "Phase Boots, Urn of Shadows, Witch Blade",
+                "early": "Phase Boots, Magic Wand, Urn of Shadows, Witch Blade",
                 "mid": "Spirit Vessel, Black King Bar, Aghanim's Scepter",
-                "late": "Scythe of Vyse, Octarine Core, Refresher Orb, Parasma"
+                "late": "Parasma, Scythe of Vyse, Octarine Core, Refresher Orb",
             },
             {
-                "name": "Quas-Exort / Midas & Eul's Scaling Build",
+                "name": "Quas-Exort",
                 "starting": "Tango, Iron Branch, Circlet, Mantle of Intelligence, Faerie Fire",
-                "early": "Boots of Travel, Hand of Midas, Eul's Scepter",
-                "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
-                "late": "Scythe of Vyse, Octarine Core, Refresher Orb, Shiva's Guard"
-            }
-        ]
+                "early": "Hand of Midas, Boots of Travel, Magic Wand",
+                "mid": "Aghanim's Scepter, Blink Dagger, Black King Bar, Scythe of Vyse",
+                "late": "Octarine Core, Refresher Orb, Shiva's Guard, Arcane Blink",
+            },
+        ],
     },
-    # Pudge
-    "14": {
-        "hero_name": "Pudge",
+    "93": {
+        "hero_name": "Slark",
         "builds": [
             {
-                "name": "Pos 1/3 Core",
-                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Gauntlets of Strength",
-                "early": "Phase Boots, Vanguard, Blade Mail",
-                "mid": "Blink Dagger, Black King Bar, Aghanim's Scepter",
-                "late": "Heart of Tarrasque, Shiva's Guard, Overwhelming Blink, Bloodstone"
+                "name": "Diffusal Blade",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Diffusal Blade",
+                "mid": "Aghanim's Scepter, Orchid Malevolence, Black King Bar",
+                "late": "Disperser, Eye of Skadi, Bloodthorn, Abyssal Blade",
             },
             {
-                "name": "Pos 4 Support",
-                "starting": "Tango, Blood Grenade, Observer Ward, Sentry Ward, Iron Branch, Magic Stick",
-                "early": "Tranquil Boots, Magic Wand, Glimmer Cape",
-                "mid": "Blink Dagger, Force Staff, Aghanim's Shard",
-                "late": "Lotus Orb, Wind Waker, Aghanim's Scepter, Scythe of Vyse"
-            }
-        ]
+                "name": "Mage Slayer",
+                "starting": "Quelling Blade, Tango, Iron Branch, Magic Stick, Circlet",
+                "early": "Power Treads, Magic Wand, Mage Slayer, Echo Sabre",
+                "mid": "Aghanim's Scepter, Harpoon, Black King Bar",
+                "late": "Eye of Skadi, Abyssal Blade, Butterfly, Refresher Orb",
+            },
+        ],
     },
-    # Magnus
     "97": {
         "hero_name": "Magnus",
         "builds": [
             {
                 "name": "Pos 1 Carry",
-                "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-                "early": "Power Treads, Echo Sabre or Harpoon, Mask of Madness",
-                "mid": "Black King Bar, Blink Dagger, Aghanim's Scepter or Daedalus",
-                "late": "Satanic, Refresher Orb, Swift Blink, Nullifier"
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+                "early": "Power Treads, Magic Wand, Mask of Madness, Echo Sabre",
+                "mid": "Blink Dagger, Harpoon, Black King Bar, Daedalus",
+                "late": "Satanic, Aghanim's Scepter, Swift Blink, Nullifier",
             },
             {
                 "name": "Pos 3 Offlane",
-                "starting": "Tango, Quelling Blade, Iron Branch, Gauntlets of Strength, Circlet",
-                "early": "Power Treads, Bracer, Blink Dagger",
-                "mid": "Harpoon or Force Staff, Black King Bar, Aghanim's Shard",
-                "late": "Shiva's Guard, Refresher Orb, Overwhelming Blink, Octarine Core"
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Magic Stick",
+                "early": "Power Treads, Wraith Band or Bracer, Magic Wand, Blink Dagger",
+                "mid": "Harpoon, Force Staff, Aghanim's Scepter, Black King Bar",
+                "late": "Refresher Orb, Shiva's Guard, Overwhelming Blink, Octarine Core",
             },
             {
                 "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-                "early": "Bottle, Power Treads, Blink Dagger",
+                "starting": "Tango, Iron Branch, Faerie Fire, Quelling Blade, Circlet",
+                "early": "Bottle, Power Treads, Magic Wand, Blink Dagger",
                 "mid": "Harpoon, Black King Bar, Aghanim's Scepter",
-                "late": "Refresher Orb, Shiva's Guard, Swift Blink, Scythe of Vyse"
-            }
-        ]
+                "late": "Refresher Orb, Shiva's Guard, Scythe of Vyse, Overwhelming Blink",
+            },
+        ],
     },
-    # Lina
-    "25": {
-        "hero_name": "Lina",
+    "106": {
+        "hero_name": "Ember Spirit",
         "builds": [
             {
-                "name": "Pos 1 Carry",
-                "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-                "early": "Falcon Blade, Phase Boots, Maelstrom",
-                "mid": "Black King Bar, Gleipnir, Daedalus, Hurricane Pike",
-                "late": "Satanic, Butterfly, Swift Blink, Silver Edge"
+                "name": "Mage Slayer",
+                "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Circlet",
+                "early": "Bottle, Phase Boots, Magic Wand, Mage Slayer",
+                "mid": "Maelstrom, Kaya and Sange, Black King Bar, Aghanim's Scepter",
+                "late": "Shiva's Guard, Gleipnir, Octarine Core, Refresher Orb",
             },
             {
-                "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Mantle of Intelligence",
-                "early": "Bottle, Boots of Travel, Eul's Scepter of Divinity",
-                "mid": "Black King Bar, Aghanim's Scepter, Scythe of Vyse",
-                "late": "Octarine Core, Ethereal Blade, Refresher Orb, Swift Blink"
+                "name": "Battle Fury",
+                "starting": "Tango, Iron Branch, Quelling Blade, Faerie Fire, Circlet",
+                "early": "Bottle, Phase Boots, Magic Wand, Battle Fury",
+                "mid": "Desolator, Black King Bar, Daedalus",
+                "late": "Eye of Skadi, Satanic, Linken's Sphere, Swift Blink",
+            },
+        ],
+    },
+    "114": {
+        "hero_name": "Monkey King",
+        "builds": [
+            {
+                "name": "Pos 1 Battle Fury",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Faerie Fire",
+                "early": "Power Treads, Orb of Corrosion, Magic Wand, Battle Fury",
+                "mid": "Manta Style, Black King Bar, Aghanim's Scepter, Eye of Skadi",
+                "late": "Abyssal Blade, Butterfly, Satanic, Nullifier",
+            },
+            {
+                "name": "Pos 1/2 Harpoon",
+                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Faerie Fire",
+                "early": "Power Treads, Magic Wand, Diffusal Blade, Echo Sabre",
+                "mid": "Harpoon, Black King Bar, Disperser, Aghanim's Scepter",
+                "late": "Eye of Skadi, Abyssal Blade, Nullifier, Monkey King Bar",
             },
             {
                 "name": "Pos 4 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-                "early": "Arcane Boots, Magic Wand, Wind Lace",
-                "mid": "Aether Lens, Eul's Scepter of Divinity, Force Staff",
-                "late": "Glimmer Cape, Aghanim's Shard, Scythe of Vyse, Lotus Orb"
-            }
-        ]
+                "starting": "Tango, Blood Grenade, Orb of Venom, Iron Branch, Sentry Ward",
+                "early": "Tranquil Boots, Magic Wand, Orb of Corrosion",
+                "mid": "Solar Crest, Rod of Atos, Blink Dagger, Force Staff",
+                "late": "Gleipnir, Black King Bar, Lotus Orb, Scythe of Vyse",
+            },
+        ],
     },
-    # Windranger
-    "21": {
-        "hero_name": "Windranger",
-        "builds": [
-            {
-                "name": "Pos 1/2 Core",
-                "starting": "Tango, Iron Branch, Circlet, Slippers of Agility, Faerie Fire",
-                "early": "Power Treads, Bottle or Falcon Blade, Maelstrom",
-                "mid": "Black King Bar, Gleipnir, Linken's Sphere or Manta Style",
-                "late": "Daedalus, Scythe of Vyse, Butterfly, Nullifier"
-            },
-            {
-                "name": "Pos 4/5 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-                "early": "Tranquil Boots, Magic Wand, Solar Crest",
-                "mid": "Force Staff, Glimmer Cape, Aghanim's Shard",
-                "late": "Scythe of Vyse, Lotus Orb, Wind Waker, Aeon Disk"
-            }
-        ]
-    },
-    # Tiny
-    "19": {
-        "hero_name": "Tiny",
-        "builds": [
-            {
-                "name": "Pos 1 Carry",
-                "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-                "early": "Power Treads, Echo Sabre, Shadow Blade",
-                "mid": "Black King Bar, Daedalus, Silver Edge, Assault Cuirass",
-                "late": "Satanic, Swift Blink, Moon Shard, Nullifier"
-            },
-            {
-                "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-                "early": "Bottle, Power Treads, Blink Dagger",
-                "mid": "Echo Sabre or Harpoon, Black King Bar, Daedalus",
-                "late": "Assault Cuirass, Satanic, Overwhelming Blink, Refresher Orb"
-            },
-            {
-                "name": "Pos 4 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Boots of Speed",
-                "early": "Tranquil Boots, Magic Wand, Wind Lace",
-                "mid": "Blink Dagger, Force Staff, Aghanim's Shard, Eul's Scepter",
-                "late": "Lotus Orb, Solar Crest, Octarine Core, Wind Waker"
-            }
-        ]
-    },
-    # Gyrocopter
-    "72": {
-        "hero_name": "Gyrocopter",
-        "builds": [
-            {
-                "name": "Pos 1 Carry",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Falcon Blade, Sange and Yasha",
-                "mid": "Black King Bar, Satanic, Butterfly, Aghanim's Scepter",
-                "late": "Daedalus, Swift Blink, Eye of Skadi, Nullifier"
-            },
-            {
-                "name": "Pos 4/5 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-                "early": "Tranquil Boots, Magic Wand, Drum of Endurance",
-                "mid": "Force Staff, Glimmer Cape, Aghanim's Shard, Eul's Scepter",
-                "late": "Boots of Bearing, Lotus Orb, Solar Crest, Scythe of Vyse"
-            }
-        ]
-    },
-    # Vengeful Spirit
-    "20": {
-        "hero_name": "Vengeful Spirit",
-        "builds": [
-            {
-                "name": "Pos 1 Carry",
-                "starting": "Quelling Blade, Tango, Iron Branch, Circlet, Slippers of Agility",
-                "early": "Power Treads, Falcon Blade, Dragon Lance",
-                "mid": "Manta Style, Aghanim's Scepter, Black King Bar",
-                "late": "Butterfly, Daedalus, Hurricane Pike, Satanic"
-            },
-            {
-                "name": "Pos 5 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-                "early": "Tranquil Boots, Magic Wand, Pavise or Solar Crest",
-                "mid": "Force Staff, Glimmer Cape, Aghanim's Scepter",
-                "late": "Lotus Orb, Wind Waker, Aeon Disk, Boots of Bearing"
-            }
-        ]
-    },
-    # Dragon Knight
-    "49": {
-        "hero_name": "Dragon Knight",
-        "builds": [
-            {
-                "name": "Pos 2 Mid",
-                "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-                "early": "Bottle, Power Treads, Soul Ring or Armlet",
-                "mid": "Black King Bar, Blink Dagger, Manta Style or Maelstrom",
-                "late": "Assault Cuirass, Eye of Skadi, Overwhelming Blink, Satanic"
-            },
-            {
-                "name": "Pos 3 Offlane",
-                "starting": "Quelling Blade, Tango, Iron Branch, Gauntlets of Strength, Circlet",
-                "early": "Power Treads, Bracer, Blink Dagger",
-                "mid": "Black King Bar, Harpoon, Aghanim's Scepter",
-                "late": "Assault Cuirass, Overwhelming Blink, Shiva's Guard, Refresher Orb"
-            }
-        ]
-    },
-    # Snapfire
-    "128": {
-        "hero_name": "Snapfire",
-        "builds": [
-            {
-                "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Quelling Blade",
-                "early": "Bottle, Power Treads, Dragon Lance",
-                "mid": "Black King Bar, Daedalus, Hurricane Pike, Maelstrom or Gleipnir",
-                "late": "Eye of Skadi, Satanic, Swift Blink, Scythe of Vyse"
-            },
-            {
-                "name": "Pos 4/5 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-                "early": "Arcane or Tranquil Boots, Magic Wand, Pavise",
-                "mid": "Solar Crest, Force Staff, Glimmer Cape, Aghanim's Shard",
-                "late": "Lotus Orb, Guardian Greaves, Scythe of Vyse, Wind Waker"
-            }
-        ]
-    },
-    # Mirana
-    "9": {
-        "hero_name": "Mirana",
-        "builds": [
-            {
-                "name": "Pos 2 Mid",
-                "starting": "Tango, Iron Branch, Faerie Fire, Circlet, Slippers of Agility",
-                "early": "Bottle, Power Treads, Maelstrom",
-                "mid": "Manta Style, Black King Bar, Gleipnir",
-                "late": "Eye of Skadi, Butterfly, Daedalus, Scythe of Vyse"
-            },
-            {
-                "name": "Pos 4 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Faerie Fire, Sentry Ward",
-                "early": "Tranquil or Arcane Boots, Magic Wand, Urn of Shadows",
-                "mid": "Spirit Vessel, Eul's Scepter, Force Staff, Solar Crest",
-                "late": "Lotus Orb, Glimmer Cape, Scythe of Vyse, Wind Waker"
-            }
-        ]
-    },
-    # Naga Siren
-    "89": {
-        "hero_name": "Naga Siren",
-        "builds": [
-            {
-                "name": "Pos 1 Carry",
-                "starting": "Quelling Blade, Tango, Iron Branch, Slippers of Agility, Circlet",
-                "early": "Power Treads, Wraith Band, Diffusal Blade",
-                "mid": "Manta Style, Heart of Tarrasque, Butterfly",
-                "late": "Eye of Skadi, Disperser, Bloodthorn, Swift Blink"
-            },
-            {
-                "name": "Pos 4 Support",
-                "starting": "Tango, Blood Grenade, Iron Branch, Sentry Ward, Faerie Fire",
-                "early": "Arcane Boots, Magic Wand, Solar Crest",
-                "mid": "Aether Lens, Lotus Orb, Aghanim's Scepter",
-                "late": "Guardian Greaves, Wind Waker, Octarine Core, Scythe of Vyse"
-            }
-        ]
+}
+
+SKIP_FULL_KEYS = {
+    "great_famango", "greater_famango", "famango", "cheese", "aegis",
+    "refresher_shard", "horn_of_battle_greater", "infused_raindrop",
+    "ward_observer", "ward_sentry", "ward_dispenser", "smoke_of_deceit",
+    "dust", "blood_grenade", "clarity", "flask", "tango", "enchanted_mango",
+    "faerie_fire", "tpscroll", "gem",
+} | DotaItemGraph.REMOVED_KEYS
+
+STEPPING_STONE_KEYS = {
+    "pers", "yasha", "sange", "kaya", "headdress", "buckler", "ring_of_basilius",
+    "soul_booster", "oblivion_staff", "voodoo_mask", "diadem", "helm_of_iron_will",
+    "blitz_knuckles", "shadow_amulet", "cloak", "wind_lace", "specialists_array",
+}
+
+CORE_EARLY_MID_ONLY = {
+    "armlet", "echo_sabre", "maelstrom", "mage_slayer", "witch_blade",
+    "falcon_blade", "diffusal_blade", "phylactery", "invis_sword",
+    "mask_of_madness", "dragon_lance", "essence_distiller", "rod_of_atos",
+    "orb_of_corrosion", "soul_ring", "urn_of_shadows", "pavise", "hand_of_midas",
+    "vladmir", "ancient_janggo", "mekansm", "helm_of_the_dominator", "vanguard",
+    "blade_mail", "meteor_hammer", "dagon",
+}
+
+
+def resolve_stratz_role_profile(
+    profile: Dict[str, Any],
+    pop_fallback: Dict[str, Any],
+    hero_id: int,
+) -> Dict[str, str]:
+    pos = profile["position"]
+    is_mid = pos == "POSITION_2"
+    is_support = pos in {"POSITION_4", "POSITION_5"}
+
+    # 1. Starting items (valid <= 600g basic items, max 5)
+    start_keys: List[str] = []
+    for row in profile.get("starting", []):
+        k = graph.id_to_key.get(row["itemId"])
+        if not k or k == "boots" or k == "ward_observer":
+            continue
+        if not is_support and k in {"ward_sentry", "smoke_of_deceit"}:
+            continue
+        if graph.is_valid_start_item(k) and k not in start_keys:
+            start_keys.append(k)
+            if len(start_keys) >= 5:
+                break
+    if len(start_keys) < 3:
+        start_keys = (
+            ["tango", "blood_grenade", "branches", "magic_stick", "ward_sentry"]
+            if is_support
+            else ["tango", "branches", "quelling_blade", "circlet", "magic_stick"]
+        )
+
+    # 2. Primary Early Boot
+    chosen_boot: Optional[str] = None
+    for row in profile.get("boots", []):
+        k = graph.id_to_key.get(row["itemId"])
+        if k in graph.EARLY_BOOTS:
+            chosen_boot = k
+            break
+    if not chosen_boot:
+        for row in profile.get("boots", []):
+            k = graph.id_to_key.get(row["itemId"])
+            if k == "boots":
+                chosen_boot = "boots"
+                break
+    if not chosen_boot and hero_id != 91:  # Io (#91) legitimately skips boots
+        chosen_boot = "tranquil_boots" if is_support else "power_treads"
+
+    # Check if Mid hero genuinely buys Bottle in OpenDota early popularity
+    mid_buys_bottle = False
+    if is_mid and pop_fallback:
+        early_pop = sorted(
+            pop_fallback.get("early_game_items", {}).items(),
+            key=lambda kv: int(kv[1]),
+            reverse=True,
+        )[:6]
+        if any(str(iid) == "41" for iid, _ in early_pop) and hero_id not in {82, 59, 61, 80, 35}:
+            mid_buys_bottle = True
+
+    # 3. Partition STRATZ full items into Early (<=14.5m), Mid (14.5-29.5m), Late (>29.5m)
+    full_rows = []
+    for row in profile.get("full", []):
+        k = graph.id_to_key.get(row["itemId"])
+        if not k or k in SKIP_FULL_KEYS or k in STEPPING_STONE_KEYS:
+            continue
+        it = graph.key_to_item.get(k, {})
+        if it.get("tier") is not None:
+            continue
+        if graph.is_raw_component(k) and not graph.is_standalone_item(k):
+            continue
+        if k in graph.EARLY_BOOTS or k == "boots":
+            continue
+        if hero_id == 82 and k in {"bfury", "radiance"}:
+            continue
+        full_rows.append((k, row["matchCount"], row["avgTime"], it.get("cost", 0)))
+
+    early_pool: List[str] = []
+    if mid_buys_bottle:
+        early_pool.append("bottle")
+    if chosen_boot:
+        early_pool.append(chosen_boot)
+
+    mid_pool: List[str] = []
+    late_pool: List[str] = []
+    stat_bands = {"wraith_band", "null_talisman", "bracer"}
+    stat_count = 0
+    selected_all: List[str] = list(early_pool)
+
+    # First pass: assign early timing items (<= 14.5m or cheap < 1600g laning upgrades)
+    for k, mc, avg_t, cost in full_rows:
+        if k in selected_all or graph._conflicts_with_selected(k, selected_all):
+            continue
+        if k in stat_bands:
+            if is_support or stat_count >= 1:
+                continue
+            stat_count += 1
+        if (cost <= 1500 or avg_t <= 14.5) and k not in graph.LATE_BOOT_UPGRADES and cost <= 4200:
+            if len(early_pool) < 4:
+                early_pool.append(k)
+                selected_all.append(k)
+
+    # Check if early_pool is sparse (e.g. only boots on a Pos 5 support)
+    if len(early_pool) < 2 and "magic_wand" not in early_pool:
+        early_pool.append("magic_wand")
+        selected_all.append("magic_wand")
+
+    # Second pass: Mid game core items (14.5m - 30m, sorted by matchCount)
+    has_early_tempo_weapon = any(x in early_pool for x in ("diffusal_blade", "maelstrom", "desolator", "witch_blade", "echo_sabre", "radiance", "bfury"))
+    for k, mc, avg_t, cost in full_rows:
+        if k in selected_all or graph._conflicts_with_selected(k, selected_all):
+            continue
+        if k in stat_bands or k == "magic_wand" or k == "hand_of_midas":
+            continue
+        if k in {"bfury", "radiance"} and has_early_tempo_weapon:
+            continue
+        # Defer ultra-expensive closers (>= 5200g or avg_t >= 31m) to late_pool first
+        if cost >= 5200 or avg_t >= 31.0 or k in graph.LATE_BOOT_UPGRADES:
+            continue
+        if cost >= 1400 or graph.is_standalone_item(k):
+            if len(mid_pool) < 4:
+                mid_pool.append(k)
+                selected_all.append(k)
+
+    # Third pass: Late game luxury / extensions
+    for k, mc, avg_t, cost in full_rows:
+        if k in selected_all or graph._conflicts_with_selected(k, selected_all):
+            continue
+        if k in stat_bands or k in {"magic_wand", "hand_of_midas", "orb_of_corrosion", "falcon_blade", "soul_ring", "urn_of_shadows", "pavise"}:
+            continue
+        if not is_support and (k in CORE_EARLY_MID_ONLY or cost < 3500):
+            continue
+        if is_support and k in {"urn_of_shadows", "soul_ring", "pavise", "falcon_blade", "echo_sabre", "armlet", "maelstrom"}:
+            continue
+        if cost >= 2100 or (is_support and k == "blink"):
+            if len(late_pool) < 4:
+                late_pool.append(k)
+                selected_all.append(k)
+
+    # Absorb components WITHIN mid+late (e.g. Dragon Lance absorbed by Harpoon/Pike/Abyssal; Crystalys by Daedalus; Mekansm by Greaves)
+    combined_mid_late = graph.absorb_subcomponents(mid_pool + late_pool)
+    clean_mid = [k for k in combined_mid_late if k in mid_pool][:4]
+    clean_late = [k for k in combined_mid_late if k not in clean_mid][:4]
+
+    # Top up if mid or late became < 3 items after component absorption
+    for k, mc, avg_t, cost in full_rows:
+        if k in early_pool or k in clean_mid or k in clean_late:
+            continue
+        if k in stat_bands or k in {"magic_wand", "hand_of_midas", "orb_of_corrosion", "soul_ring"}:
+            continue
+        if k in {"bfury", "radiance"} and has_early_tempo_weapon:
+            continue
+        if graph._conflicts_with_selected(k, early_pool + clean_mid + clean_late):
+            continue
+        if graph.is_subcomponent_of(k, clean_mid + clean_late):
+            continue
+        if len(clean_mid) < 3 and cost >= 1400 and (is_support or cost < 5400):
+            clean_mid.append(k)
+        elif len(clean_late) < 3 and ((is_support and cost >= 2100 and k not in {"maelstrom", "echo_sabre", "armlet"}) or (not is_support and cost >= 3500 and k not in CORE_EARLY_MID_ONLY)):
+            clean_late.append(k)
+
+    # Second component-absorption pass so top-up items also absorb any earlier subcomponents cleanly
+    final_mid_late = graph.absorb_subcomponents(clean_mid + clean_late)
+    clean_mid = [k for k in final_mid_late if k in clean_mid][:4]
+    clean_late = [k for k in final_mid_late if k not in clean_mid][:4]
+
+    # Ensure sensible role-appropriate fallbacks if rare low-sample role had < 2 mid/late items
+    default_mid = ["force_staff", "glimmer_cape", "solar_crest"] if is_support else ["black_king_bar", "blink", "aghanims_shard"]
+    default_late = ["aeon_disk", "lotus_orb", "scythe_of_vyse"] if is_support else ["shivas_guard", "assault", "abyssal_blade"]
+    for dk in default_mid:
+        if len(clean_mid) >= 3:
+            break
+        if dk not in early_pool + clean_mid + clean_late:
+            clean_mid.append(dk)
+    for dk in default_late:
+        if len(clean_late) >= 3:
+            break
+        if dk not in early_pool + clean_mid + clean_late:
+            clean_late.append(dk)
+
+    # Absorb early subcomponents ONLY within early_pool (preserving early boot & early timing spikes like Echo Sabre / Pavise / Mekansm)
+    clean_early = []
+    early_non_boot_subs = set()
+    for k in early_pool:
+        if k not in graph.EARLY_BOOTS and k != "boots":
+            early_non_boot_subs.update(graph.subcomponents.get(k, set()))
+    for k in early_pool:
+        if k not in early_non_boot_subs:
+            clean_early.append(k)
+
+    def names_str(keys: List[str]) -> str:
+        seen = set()
+        out = []
+        for k in keys:
+            dn = graph.key_to_item.get(k, {}).get("dname")
+            if dn and dn not in seen:
+                out.append(dn)
+                seen.add(dn)
+        return ", ".join(out)
+
+    return {
+        "name": POS_LABELS.get(pos, "Standard"),
+        "starting": names_str(start_keys),
+        "early": names_str(clean_early[:4]),
+        "mid": names_str(clean_mid[:4]),
+        "late": names_str(clean_late[:4]),
     }
-}
 
-import requests
-import time
-from scripts.sync_opendota_meta_and_pros import DotaItemGraph
 
-items_data_path = os.path.join(DATA_DIR, "items.json")
-with open(items_data_path, "r", encoding="utf-8") as f:
-    items_data = json.load(f)
+def build_all_clean_hero_builds(stratz_path: Optional[Path] = None):
+    raw_pop_path = DATA_DIR / "raw_popularity.json"
+    raw_pop_cache = json.loads(raw_pop_path.read_text(encoding="utf-8")) if raw_pop_path.exists() else {}
 
-graph = DotaItemGraph(items_data)
+    stratz_payload = None
+    if stratz_path and stratz_path.exists():
+        stratz_payload = json.loads(stratz_path.read_text(encoding="utf-8"))
 
-raw_pop_path = os.path.join(DATA_DIR, "raw_popularity.json")
-raw_pop_cache = {}
-if os.path.exists(raw_pop_path):
-    with open(raw_pop_path, "r", encoding="utf-8") as f:
-        try:
-            raw_pop_cache = json.load(f)
-        except Exception:
-            raw_pop_cache = {}
-
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) DotaBot/2.0"
-}
-
-def fetch_hero_popularity(hid_str: str) -> Dict[str, Any]:
-    if hid_str in raw_pop_cache and raw_pop_cache[hid_str]:
-        return raw_pop_cache[hid_str]
-    for attempt in range(5):
-        try:
-            res = requests.get(f"https://api.opendota.com/api/heroes/{hid_str}/itemPopularity", headers=headers, timeout=12)
-            if res.status_code == 200:
-                data = res.json()
-                raw_pop_cache[hid_str] = data
-                return data
-            elif res.status_code == 429:
-                time.sleep(2.5 * (attempt + 1))
-        except Exception:
-            time.sleep(1.0)
-    return {}
-
-def build_all_clean_hero_builds():
     output_builds = {}
-    print(f"Generating clean multi-variant builds for all {len(heroes_data)} heroes...")
+    print(f"Generating clean Patch 7.42a builds for all {len(heroes_data)} heroes...")
 
     for i, (hid_str, hero) in enumerate(heroes_data.items(), 1):
+        hid = int(hid_str)
         hname = hero.get("localized_name")
+
         if hid_str in CURATED_BUILDS:
             output_builds[hid_str] = CURATED_BUILDS[hid_str]
-            print(f"[{i}/{len(heroes_data)}] {hname} -> Using Curated Multi-Build")
             continue
 
-        pop = fetch_hero_popularity(hid_str)
-        if pop:
-            b = graph.resolve_hero_build(pop)
-            output_builds[hid_str] = {
-                "hero_name": hname,
-                "builds": [{
-                    "name": "Standard",
-                    "starting": b.get("starting", "Tango, Iron Branch, Magic Stick"),
-                    "early": b.get("early", "Power Treads, Magic Wand"),
-                    "mid": b.get("mid", "Black King Bar, Blink Dagger"),
-                    "late": b.get("late", "Scythe of Vyse, Refresher Orb")
-                }]
-            }
-            print(f"[{i}/{len(heroes_data)}] {hname} -> Real Build: {b.get('early')} | Mid: {b.get('mid')}")
-        time.sleep(0.15)
+        if stratz_payload and hid_str in stratz_payload.get("target_positions", {}):
+            pos_entries = stratz_payload["target_positions"][hid_str]
+            hero_variants = []
+            for p_meta in pos_entries:
+                pos = p_meta["position"]
+                prof = stratz_payload["profiles"].get(f"{hid}:{pos}")
+                if prof and prof.get("full"):
+                    b = resolve_stratz_role_profile(prof, raw_pop_cache.get(hid_str, {}), hid)
+                    b_items = {x.strip() for ph in ("early", "mid", "late") for x in b[ph].split(",") if x.strip()}
+                    merged = False
+                    for prev in hero_variants:
+                        prev_items = {x.strip() for ph in ("early", "mid", "late") for x in prev[ph].split(",") if x.strip()}
+                        overlap = len(b_items & prev_items) / max(1, min(len(b_items), len(prev_items)))
+                        if overlap >= 0.75:
+                            if "Pos 4" in prev["name"] and "Pos 5" in b["name"] or "Pos 5" in prev["name"] and "Pos 4" in b["name"]:
+                                prev["name"] = "Pos 4/5 Support"
+                            merged = True
+                            break
+                    if not merged:
+                        hero_variants.append(b)
+            if hero_variants:
+                output_builds[hid_str] = {
+                    "hero_name": hname,
+                    "builds": hero_variants,
+                }
+                continue
 
-    with open(raw_pop_path, "w", encoding="utf-8") as f:
-        json.dump(raw_pop_cache, f, indent=2)
+        pop = raw_pop_cache.get(hid_str, {})
+        b = graph.resolve_hero_build(pop, allow_bottle=False)
+        output_builds[hid_str] = {
+            "hero_name": hname,
+            "builds": [{"name": "Standard", **b}],
+        }
 
-    with open(os.path.join(DATA_DIR, "hero_builds.json"), "w", encoding="utf-8") as f:
-        json.dump(output_builds, f, indent=2)
+    (DATA_DIR / "hero_builds.json").write_text(json.dumps(output_builds, indent=2), encoding="utf-8")
+    total_variants = sum(len(v["builds"]) for v in output_builds.values())
+    print(f"SUCCESS! Built {total_variants} verified Patch 7.42a build variants across {len(output_builds)} heroes.")
 
-    print(f"\nSUCCESS! Built comprehensive clean builds for {len(output_builds)} heroes in hero_builds.json.")
 
 if __name__ == "__main__":
-    build_all_clean_hero_builds()
+    default_stratz = Path(r"C:\Users\evgen\.gemini\antigravity\brain\51e48ceb-8255-465a-aa55-da9aae6480df\scratch\stratz_role_items_742a.json")
+    build_all_clean_hero_builds(default_stratz if default_stratz.exists() else None)

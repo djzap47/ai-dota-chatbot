@@ -1,13 +1,23 @@
 from pydantic import BaseModel, Field, ConfigDict
-from typing import Optional, List
+from typing import Optional, List, Dict, Any, Literal
 from datetime import datetime
+
+
+class ChatTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=4000)
+
 
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
+    history: List[ChatTurn] = Field(default_factory=list, max_length=12)
+
 
 class ChatResponse(BaseModel):
     reply: str
     status: str = "success"
+    card: Optional[Dict[str, Any]] = None
+
 
 class HeroStatItem(BaseModel):
     hero_id: int
@@ -19,10 +29,12 @@ class HeroStatItem(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+
 class ScraperResponse(BaseModel):
     status: str
     message: str
     updated_count: int
+
 
 class HealthResponse(BaseModel):
     status: str

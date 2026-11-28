@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="AI Dota 2 Tracker — builds, matchups, and Immortal bracket stats" width="100%">
+  <img src="docs/assets/banner.svg" alt="AI Dota 2 Tracker — live Immortal builds, draft counters, and meta analytics" width="100%">
 </p>
 
 <h1 align="center">AI Dota 2 Tracker</h1>
 
 <p align="center">
-  A Dota 2 assistant that brings hero builds, game knowledge, and Immortal bracket statistics into one chat.
+  A live Dota 2 assistant and Immortal meta tracker powered by Gemini tool-calling, real-time STRATZ Divine/Immortal telemetry, official Valve patch feeds, and hybrid pgvector retrieval.
 </p>
 
 <p align="center">
@@ -26,14 +26,14 @@
 
 ## What it does
 
-- **Builds by role and game phase.** Ask for starting items, early game, mid game, and late game, with separate paths for heroes that have multiple playstyles.
-- **Hero and item knowledge.** Retrieve ability details, Aghanim's upgrades, talents, item recipes, and matchups from the bundled datasets.
-- **Immortal bracket statistics.** Sync the latest available daily STRATZ snapshot and query hero win rates and match counts.
-- **Hybrid retrieval.** Combine keyword matching with 768-dimensional vector search in PostgreSQL. Keyword search remains available when embeddings fail.
-- **Three ways to use it.** A browser chat interface, a documented REST API, and a terminal chatbot share the same response pipeline.
-- **Vercel deployment configuration.** The repository includes serverless routing and a daily stats-sync schedule.
+- **Zero-touch live Immortal builds & auto-patch detection.** `LiveDotaEngine` (`app/services/live_dota.py`) polls Valve's official patch feed every 30 minutes, hot-reloads hero/item catalogs when new patches release, and clusters real-time STRATZ Divine/Immortal role-specific item paths (Positions 1–5) with purchase minute timings and automatic multi-build splits (e.g. `Battle Fury` vs `Mjollnir`).
+- **Multi-turn memory & situational draft counter-itemizer.** Follow-up questions retain conversation context across turns and dynamically inspect enemy heroes' abilities (evasion, breakable passives, BKB-piercing lockdown, dispellable silences, high sustain, illusions) plus live STRATZ matchup win rates to recommend counter-items.
+- **Visual Pro-Tracker Web UI.** Renders inline visual build cards with official Valve hero/item icons, `~Xm` timing badges, multi-variant tabs, situational enemy counter strips, and a live Position 1–5 Immortal Meta Tier List sidebar.
+- **Live Valve hero, item, and patch intelligence.** Fetches up-to-date abilities, cooldowns, Aghanim's Scepter/Shard upgrades, exact numeric Talent Trees, item crafting recipes, removed-item notices, and official patch notes, backed by offline bundled datasets.
+- **Hybrid Dota mechanics retrieval.** Combines keyword matching with 768-dimensional pgvector semantic search in PostgreSQL for lane economy, dispel/BKB interactions, and high-MMR itemization theory. Keyword search remains available when embeddings fail.
+- **Three ways to use it.** A browser interface, a documented REST API, and a multi-turn terminal client (`bot.py`) share the same agent pipeline.
 
-The checked-in knowledge snapshot contains **127 heroes**, **159 build variants**, **190 item documents**, and **6 mechanics guides**. The bulk loader compiles these into **450 documents**. These are repository snapshot counts, not a claim that every game patch is already covered.
+The checked-in Patch 7.42a offline fallback snapshot contains **127 heroes**, **181 build variants**, **166 item documents**, and **8 mechanics and patch guides** (**428 indexed documents** in total).
 
 ## Try it
 
@@ -41,38 +41,35 @@ Open the [live demo](https://ai-dota-chatbot.vercel.app/) and try:
 
 | Ask | Explore |
 | --- | --- |
-| “What should I buy on Faceless Void?” | Alternative build paths |
-| “Give me a position 4 Pudge build.” | Role-specific item progression |
-| “What does Aghanim's Scepter do on Anti-Mage?” | Hero upgrade knowledge |
-| “How do I build Battle Fury?” | Item costs and components |
-| “What is Pudge's win rate and match count?” | The latest stored STRATZ statistics |
+| “What should I buy on Faceless Void?” | Multi-variant Immortal builds (`Battle Fury` vs `Mjollnir`) with visual item cards |
+| “What if I'm playing against Axe, Silencer, and Phantom Assassin?” | Multi-turn follow-up draft adaptation & counter-itemization |
+| “Pos 5 Abaddon build” | Role-locked support economy and realistic item timings |
+| “What does Aghanim's Scepter do on Anti-Mage?” | Live Valve ability, Scepter/Shard, and numeric talent lookup |
+| “What changed in Patch 7.42a and what replaced Khanda?” | Official live patch notes and removed/new item tracking |
 
-Chat requests are independent: the browser displays the conversation, but the API sends only the current question to the model. Include the hero and role in each question.
+Both the web chat and terminal client maintain rolling session history so follow-up questions remember your hero and role; click **Clear Memory** (or type `clear` in `bot.py`) to start a fresh draft context.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    UI[Web chat / REST client] --> API[FastAPI]
-    CLI[Terminal chatbot] --> Coach[Chat service]
-    API --> Coach
-    Coach --> Stats[Cached hero stats]
-    Coach --> RAG[Keyword + vector retrieval]
-    Stats --> DB[(Supabase / pgvector)]
-    RAG --> DB
-    RAG --> Embeddings[Gemini embeddings]
-    Coach --> Gemini[Gemini chat model]
-    STRATZ[STRATZ daily snapshot] --> Sync[Stats sync]
-    Sync --> DB
-    Data[Bundled JSON datasets] --> Ingest[Bulk ingestion]
+    UI["Web UI + Tier List / REST / CLI"] --> API["FastAPI"]
+    API --> Agent["Gemini Tool-Calling Agent"]
+    Agent --> Live["LiveDotaEngine (TTL Cache)"]
+    Live --> Valve["Valve Datafeed (Auto-Patch, Heroes, Notes)"]
+    Live --> STRATZ_Live["STRATZ GraphQL (Immortal Builds, Matchups, Tiers)"]
+    Agent --> RAG["Hybrid Mechanics RAG + Stats Cache"]
+    RAG --> DB[("Supabase PostgreSQL + pgvector")]
+    STRATZ_Cron["Daily Cron (/api/cron)"] --> DB
+    Data["Bundled JSON Snapshot"] --> Ingest["Bulk Ingestion"]
     Ingest --> DB
 ```
 
-FastAPI serves the browser interface and API. The chat service retrieves game knowledge from PostgreSQL, adds stored statistics, and makes one Gemini chat call through LangChain's Google integration. There is no frontend build step. If statistics or retrieval are unavailable, the model may answer with less context.
+FastAPI serves the single-page web interface, `/chat`, and `/meta/tier-list` with zero frontend build step. During chat generation, Gemini invokes live tools backed by `LiveDotaEngine` (STRATZ Divine/Immortal role telemetry + official Valve patch feeds) alongside hybrid PostgreSQL mechanics retrieval and cached hero win rates. If external APIs are unreachable or unconfigured, `LiveDotaEngine` falls back cleanly to the bundled datasets in `app/data/`.
 
 ## Quick start
 
-You need **Python 3.12+**, a **Supabase PostgreSQL database**, a **Google Gemini API key**, and a **STRATZ API token** for statistics sync. Run the commands below from the repository root.
+You need **Python 3.12+**, a **Supabase PostgreSQL database**, a **Google Gemini API key**, and a **STRATZ API token**. Run the commands below from the repository root.
 
 ### 1. Clone and install
 
@@ -110,33 +107,31 @@ Edit `.env` using [.env.example](.env.example) as the reference:
 
 | Variable | Purpose |
 | --- | --- |
-| `SUPABASE_DB_URL` | PostgreSQL connection URI. The template selects `postgresql+psycopg://` for psycopg 3. |
-| `GOOGLE_API_KEY` | Gemini chat and embedding requests. |
-| `STRATZ_API_KEY` | Fetching hero definitions and Immortal bracket statistics. |
+| `SUPABASE_DB_URL` | PostgreSQL connection URI. The template uses `postgresql+psycopg://` for psycopg 3. |
+| `GOOGLE_API_KEY` | Gemini chat, tool-calling, and embedding requests. |
+| `STRATZ_API_KEY` | Live Divine/Immortal role builds, matchups, meta tier lists, and daily stats sync. |
 | `CRON_SECRET` | Shared secret for scraper and ingestion routes. **Set this before deploying.** |
 | `GEMINI_MODEL` | Chat model; defaults to `gemini-3.5-flash-lite` in [config.py](app/config.py). Choose a model available to your API key. |
-| `CHATBOT_TEMPERATURE` | Sampling temperature, where supported by the model; defaults to `0.7`. |
+| `CHATBOT_TEMPERATURE` | Sampling temperature; defaults to `0.3`. |
 | `EMBEDDING_MODEL` | Vector model; defaults to `gemini-embedding-2`. Use the same setting for ingestion and queries. |
 | `CHAT_REQUESTS_PER_MINUTE` | Shared chat budget across all instances and visitors; defaults to `30`. |
 | `CHAT_MAX_CONCURRENT` | Concurrent chat workers per process; defaults to `4`. |
 | `UPSTREAM_TIMEOUT_SECONDS` | Timeout per Gemini request; defaults to `20` seconds. |
 
-The last four settings are optional; omitting them uses these defaults. Set `CRON_SECRET` to a random value to enable maintenance endpoints. Keep `.env` local—Vercel reads its own project environment variables.
-
-Copy the transaction pooler connection string from your Supabase project and keep its actual host and username. URL-encode special characters in the password. The application adds `sslmode=require` unless the URI already specifies an SSL mode.
+Keep `.env` local—Vercel reads its own project environment variables. Copy the transaction pooler connection string from your Supabase project and URL-encode special characters in the password. The application adds `sslmode=require` unless the URI already specifies an SSL mode.
 
 ### 3. Initialize and populate the database
 
-Run [schema.sql](schema.sql) in the Supabase SQL Editor. It enables pgvector, creates `heroes`, `hero_stats`, `hero_documents`, and `chat_request_limits`, adds the vector index, and restricts browser-role access to these backend tables.
+Run [schema.sql](schema.sql) in the Supabase SQL Editor. It enables pgvector, creates `heroes`, `hero_stats`, `hero_documents`, and `chat_request_limits`, adds the vector index, and enables Row-Level Security on backend tables.
 
-Then load the bundled knowledge and fetch statistics:
+Then load the bundled Dota mechanics/fallback index and initial hero stats snapshot:
 
 ```bash
 python scripts/bulk_ingest_all_dota_knowledge.py
 python scripts/run_scraper.py
 ```
 
-**The bulk loader replaces all rows in `hero_documents` in one transaction after validating the datasets.** If insertion fails, the previous index stays intact. It then generates embeddings using your Gemini quota. Use a development database when experimenting. You do not need to download the datasets again for the initial setup.
+**The bulk loader validates local datasets and replaces `hero_documents` in one transaction.** If insertion fails, the previous index stays intact. Once initialized, live patch detection, role builds, abilities, matchups, and tier lists update automatically in memory without manual re-ingestion.
 
 ### 4. Start the app
 
@@ -144,59 +139,72 @@ python scripts/run_scraper.py
 python -m uvicorn api.index:app --reload --port 8000
 ```
 
-- Web chat: [localhost:8000](http://localhost:8000/)
+- Web Pro-Tracker & Chat: [localhost:8000](http://localhost:8000/)
 - Interactive API docs: [localhost:8000/docs](http://localhost:8000/docs)
 - Database connectivity check: [localhost:8000/health](http://localhost:8000/health)
 
-For terminal chat, run `python bot.py` in a separate terminal with the environment activated. The terminal client does not require Uvicorn.
+For terminal chat, run `python bot.py` in a separate terminal with the environment activated (`clear` resets conversation memory; `exit` quits).
 
 ## API at a glance
 
 | Method | Path | Purpose |
 | --- | --- | --- |
-| `GET` | `/` | Browser chat interface |
-| `GET` | `/api/info` | API metadata |
+| `GET` | `/` | Interactive web chat, visual build cards, and Immortal Meta Tier List |
+| `GET` | `/api/info` | API metadata and available routes |
 | `GET` | `/health` | Database connectivity status |
-| `POST` | `/chat` | Ask a question with `{"message": "..."}` |
-| `GET` | `/heroes/top?limit=10` | Highest win rates on the latest stored sync date; limit 1–100 |
-| `POST` | `/scraper/run` | Fetch and store STRATZ statistics |
-| `GET` | `/api/cron` | Scheduled STRATZ sync |
-| `POST` | `/scraper/sync-meta` | Replace the knowledge index from local datasets |
+| `POST` | `/chat` | Multi-turn chat (`message` + optional `history`); returns `reply`, `status`, and optional visual `card` |
+| `GET` | `/meta/tier-list?position=ALL&limit=12` | Live Divine/Immortal S/A/B meta tier list (`ALL`, `POSITION_1`..`POSITION_5`, or role names) |
+| `GET` | `/heroes/top?limit=10` | Highest stored hero win rates on the latest sync date; limit 1–100 |
+| `POST` | `/scraper/run` | Fetch and store daily STRATZ hero statistics |
+| `GET` | `/api/cron` | Scheduled daily STRATZ statistics sync |
+| `POST` | `/scraper/sync-meta` | Rebuild `hero_documents` from bundled `app/data/` datasets |
 
-The three scraper routes require `Authorization: Bearer <CRON_SECRET>`. Missing or blank `CRON_SECRET` disables them with HTTP 503; invalid tokens return HTTP 401. Query-string secrets are not accepted. `/scraper/sync-meta` does not download fresh game data.
+Maintenance routes (`/scraper/run`, `/api/cron`, `/scraper/sync-meta`) require `Authorization: Bearer <CRON_SECRET>`. Missing or blank `CRON_SECRET` disables them with HTTP 503; invalid tokens return HTTP 401.
 
-Example chat request using Python, on any supported shell:
+Example multi-turn Python request:
 
 ```python
 import requests
 
-response = requests.post(
+# Turn 1: Live Divine/Immortal build
+r1 = requests.post(
     "http://localhost:8000/chat",
-    json={"message": "Give me a position 4 Pudge build."},
+    json={"message": "What should I buy on Carry Faceless Void?"},
     timeout=60,
-)
-response.raise_for_status()
-print(response.json()["reply"])
+).json()
+print(r1["reply"])
+
+# Turn 2: Situational follow-up using conversation history
+r2 = requests.post(
+    "http://localhost:8000/chat",
+    json={
+        "message": "What if I'm playing against Axe, Silencer, and Phantom Assassin?",
+        "history": [
+            {"role": "user", "content": "What should I buy on Carry Faceless Void?"},
+            {"role": "assistant", "content": r1["reply"]},
+        ],
+    },
+    timeout=60,
+).json()
+print(r2["reply"])
 ```
 
-Successful responses contain `reply` and `status` fields. Chat accepts up to 2,000 characters and a 16 KiB request body. The default deployment-wide budget is 30 requests per minute, backed by PostgreSQL, with four concurrent generation workers per process. HTTP 429 means the budget, concurrency limit, or provider quota was reached; HTTP 503 indicates an unavailable dependency. Failed generation is never returned as a successful reply. Model output varies; the example questions above are prompts to try, not recorded benchmark results.
+Chat accepts up to 2,000 characters per message, up to 12 history turns, and a 16 KiB request body. The default deployment-wide budget is 30 requests per minute backed by PostgreSQL, with 4 concurrent generation workers per process. HTTP 429 indicates rate-limit, concurrency, or upstream quota exhaustion; HTTP 503 indicates an unavailable dependency.
 
 ## Upgrade an existing installation
 
-1. Run [migrations/001_security.sql](migrations/001_security.sql) in the Supabase SQL Editor **before deploying this code**. It adds embedding model metadata, creates the shared chat-budget table, and restricts browser-role access to backend tables. Use a database-owner connection for the backend. New installations get these changes from `schema.sql`.
-2. Install the pinned dependencies with `python -m pip install -r requirements.txt`, configure the variables in `.env.example`, and redeploy.
-3. Run `python scripts/bulk_ingest_all_dota_knowledge.py` locally to rebuild the knowledge index and tag vectors with `EMBEDDING_MODEL`. Existing untagged vectors are excluded from semantic search; their text remains available to keyword search.
-
-The application does not run migrations automatically. Chat returns HTTP 503 if the budget table is missing or inaccessible. Changing `EMBEDDING_MODEL` also requires rebuilding the index; vectors from different models are not compared.
+1. Run [migrations/001_security.sql](migrations/001_security.sql) in the Supabase SQL Editor **before deploying** if upgrading an older schema. New installations already include these definitions in [schema.sql](schema.sql).
+2. Install pinned dependencies with `python -m pip install -r requirements.txt`, verify `.env` against [.env.example](.env.example), and redeploy.
+3. Optionally run `python scripts/bulk_ingest_all_dota_knowledge.py` locally if you change `EMBEDDING_MODEL` or update `app/data/game_mechanics.json`.
 
 ## Deploy to Vercel
 
-1. Import your fork into Vercel with the repository root as the project directory.
-2. Add the variables from `.env.example`, including a random `CRON_SECRET` and a chat model your key can access.
-3. Initialize and populate Supabase using the local setup steps.
-4. Deploy with the included [vercel.json](vercel.json), then check `/`, `/docs`, and `/health`.
+1. Import the repository into Vercel with the repository root as the project directory.
+2. Add the environment variables from `.env.example`, including `SUPABASE_DB_URL`, `GOOGLE_API_KEY`, `STRATZ_API_KEY`, and a strong random `CRON_SECRET`.
+3. Initialize Supabase using the quick-start steps above.
+4. Deploy with the included [vercel.json](vercel.json), then verify `/`, `/docs`, `/meta/tier-list`, and `/health`.
 
-The configuration routes requests to `api/index.py` and schedules `/api/cron` with `0 0 * * *` (daily at 00:00 UTC). Vercel sends the configured cron secret in the authorization header; see [Vercel's cron documentation](https://vercel.com/docs/cron-jobs/manage-cron-jobs). The cron refreshes **statistics only**. Run bulk ingestion locally because embedding the complete dataset may exceed a function's execution limit.
+Vercel routes requests to `api/index.py` and runs `/api/cron` daily at `00:00 UTC` (`0 0 * * *`) to refresh stored `hero_stats`.
 
 ## Working on the project
 
@@ -206,9 +214,9 @@ python -m compileall -q api app scripts bot.py
 git diff --check
 ```
 
-Offline tests use local datasets and mocked services, requiring no API keys. GitHub Actions runs them on Python 3.12 and 3.14, audits the dependency lock, and runs PostgreSQL/pgvector integration tests for rollback, concurrent rate limiting, model isolation, and RLS. Those integration tests are skipped locally unless `TEST_DATABASE_URL` points to a disposable database named `dota_test`.
+Offline regression and security tests use local datasets and mocked services, requiring no API keys or network access. GitHub Actions runs them on Python 3.12 and 3.14, audits `requirements.txt` with `pip-audit`, and runs PostgreSQL/pgvector integration tests (`TEST_DATABASE_URL` pointing to `dota_test`).
 
-For dependency updates, edit `requirements.in`, regenerate the pinned `requirements.txt` with uv, then reinstall and run the checks above:
+For dependency updates, edit `requirements.in`, compile `requirements.txt` with `uv`, reinstall, and run the checks above:
 
 ```bash
 uv pip compile requirements.in --universal --python-version 3.12 --upgrade --output-file requirements.txt
@@ -216,18 +224,18 @@ python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Read [data maintenance](docs/data-maintenance.md) before refreshing datasets or rebuilding the index. It explains which scripts overwrite files or replace database contents. For bugs or incorrect answers, open an issue with the question, result, and steps to reproduce. Keep API keys and database credentials out of reports.
+See [docs/data-maintenance.md](docs/data-maintenance.md) for details on live caching vs. offline snapshot maintenance.
 
 ## Current limits
 
-- Statistics reflect the latest successful sync, with a 10-minute chat cache. Game knowledge and curated builds can lag behind patches.
-- Generated answers can be wrong. Build rules are prompt instructions and heuristics, not a gameplay correctness guarantee.
-- There is no player-account tracking, match-history dashboard, persistent chat memory, or user authentication. Chat has a shared request budget rather than individual user quotas.
-- The public chat endpoint uses the deployer's Gemini quota. Its request budget is shared across all visitors, so one caller can use it up. It is not a monthly spending cap; configure provider spending limits separately.
-- `/health` checks database connectivity only; it does not verify table contents or access to Gemini and STRATZ.
+- Live builds, matchups, and tier lists use TTL caches in `LiveDotaEngine` (30-minute patch checks; 2-hour STRATZ role/build/matchup caches) and fall back to the checked-in `app/data/` snapshot when `STRATZ_API_KEY` or upstream network access is unavailable.
+- Multi-turn conversation memory is session-scoped in the client (`history` payload) rather than persisted in user accounts. There is no Steam login or personal match-history dashboard.
+- Generated answers combine live statistics and ability mechanics with LLM reasoning and are not a gameplay guarantee.
+- The public chat endpoint shares a deployment-wide request budget across visitors; configure provider billing caps separately.
+- `/health` checks PostgreSQL connectivity only; it does not probe Gemini or STRATZ.
 
 ## Credits and license
 
-Game constants come from [OpenDota's dotaconstants](https://github.com/odota/dotaconstants); matchup and popularity scripts use [OpenDota](https://www.opendota.com/). Immortal bracket statistics come from [STRATZ](https://stratz.com/). Additional ingestion scripts support Valve's Dota 2 data feed and Liquipedia.
+Game constants and icons come from Valve's Dota 2 data feed, Steam CDN, and [OpenDota's dotaconstants](https://github.com/odota/dotaconstants). Divine/Immortal telemetry comes from [STRATZ](https://stratz.com/).
 
-Project code is available under the [MIT license](LICENSE). Dota 2 belongs to Valve. This is an independent community project; third-party game data and assets remain subject to their respective terms.
+Project code is available under the [MIT license](LICENSE). Dota 2 is a registered trademark of Valve Corporation. This is an independent community project; third-party game data and assets remain subject to their respective terms.

@@ -21,6 +21,8 @@ with patch.dict(os.environ, {
     from api import index
     from app import database
     from app.config import Settings
+    from app.services.live_dota import live_engine
+    from app.services.rag import extract_keywords
     from scripts.bulk_ingest_all_dota_knowledge import build_all_knowledge_chunks
 
 
@@ -101,7 +103,7 @@ class ApiTests(unittest.TestCase):
         response = self.client.get("/openapi.json")
         self.assertEqual(response.status_code, 200)
         paths = response.json()["paths"]
-        for route in ("/", "/api/info", "/health", "/chat", "/heroes/top",
+        for route in ("/", "/api/info", "/health", "/chat", "/meta/tier-list", "/heroes/top",
                       "/api/cron", "/scraper/run", "/scraper/sync-meta"):
             self.assertIn(route, paths)
 
@@ -122,6 +124,27 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), {"reply": "Example reply", "status": "success"})
         chat.assert_awaited_once_with("Pudge build?")
+
+    def test_chat_forwards_multi_turn_history_when_provided(self):
+        history = [{"role": "user", "content": "What should I buy on Faceless Void?"},
+                   {"role": "assistant", "content": "Power Treads, Maelstrom, Manta Style, Black King Bar"}]
+        with patch.object(index, "get_chat_response", new_callable=AsyncMock,
+                          return_value="Add Monkey King Bar vs PA.") as chat:
+            response = self.client.post("/chat", json={
+                "message": "What if they have Phantom Assassin?",
+                "history": history,
+            })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["reply"], "Add Monkey King Bar vs PA.")
+        chat.assert_awaited_once_with("What if they have Phantom Assassin?", history)
+
+    def test_meta_tier_list_endpoint_returns_patch_and_heroes(self):
+        sample = {"patch": "7.42a", "position": "Pos 1 Carry", "heroes": [{"hero_id": 41, "hero_name": "Faceless Void", "win_rate": 53.2, "matches": 1800, "tier": "S"}]}
+        with patch.object(live_engine, "fetch_immortal_tier_list", return_value=sample) as tier_mock:
+            response = self.client.get("/meta/tier-list?position=POSITION_1&limit=5")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), sample)
+        tier_mock.assert_called_once_with("POSITION_1", 5)
 
     def test_chat_service_exception_returns_500(self):
         with patch.object(index, "get_chat_response", new_callable=AsyncMock,
@@ -222,6 +245,48 @@ class KnowledgeTests(unittest.TestCase):
                 for build in entry["builds"]:
                     for phase in ("starting", "early", "mid", "late"):
                         self.assertIn(build[phase], content)
+
+    def test_chunks_are_free_of_raw_template_tokens_and_removed_items(self):
+        removed = ("Khanda", "Helm of the Overlord", "Javelin")
+        for category, title, content in self.chunks:
+            with self.subTest(title=title):
+                self.assertNotIn("{s:", content)
+                self.assertNotIn("CD: [", content)
+                self.assertNotIn("Mana: [", content)
+                self.assertNotIn("Situational meta items", content)
+                if not category.startswith("Patch"):
+                    for obs in removed:
+                        self.assertNotIn(obs, title)
+        for entry in self.datasets["hero_builds"].values():
+            for build in entry["builds"]:
+                joined = " | ".join(build[p] for p in ("starting", "early", "mid", "late"))
+                for obs in removed:
+                    self.assertNotIn(obs, joined)
+                self.assertNotIn("Bottle", build["starting"])
+
+    def test_keyword_extraction_handles_aliases_io_and_patch_numbers(self):
+        self.assertIn("io", extract_keywords("What should I buy on Io?"))
+        self.assertIn("queen", extract_keywords("qop build"))
+        self.assertIn("anti-mage", extract_keywords("What are Anti-Mage's talents?"))
+        self.assertIn("pudge", extract_keywords("Pudge's win rate"))
+        self.assertIn("7.42a", extract_keywords("What changed in 7.42a?"))
+        self.assertIn("black", extract_keywords("bkb cost"))
+
+    def test_live_engine_resolves_aliases_removed_items_and_draft_counters(self):
+        with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
+            live_engine, "fetch_live_matchups_by_id", return_value={"strong_against": [], "counters": [], "vs_map": {"Silencer": 48.5}}
+        ):
+            self.assertEqual(live_engine.resolve_hero("qop")["localized_name"], "Queen of Pain")
+            self.assertEqual(live_engine.resolve_hero("wisp")["localized_name"], "Io")
+            khanda = live_engine.fetch_live_item_details("Khanda")
+            self.assertEqual(khanda["status"], "REMOVED")
+            self.assertIn("Caduceus", khanda["note"])
+            counters = live_engine.compute_counter_itemization(41, "POSITION_1", ["Silencer", "Phantom Assassin"])
+            self.assertEqual(len(counters), 2)
+            silencer_items = {it["name"] for it in counters[0]["recommended_items"]}
+            pa_items = {it["name"] for it in counters[1]["recommended_items"]}
+            self.assertTrue(silencer_items & {"Manta Style", "Black King Bar", "Satanic"})
+            self.assertTrue(pa_items & {"Monkey King Bar", "Bloodthorn", "Silver Edge"})
 
 
 if __name__ == "__main__":

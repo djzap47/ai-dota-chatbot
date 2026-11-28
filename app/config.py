@@ -8,7 +8,7 @@ class Settings(BaseSettings):
     STRATZ_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     EMBEDDING_MODEL: str = "gemini-embedding-2"
-    CHATBOT_TEMPERATURE: float = 0.7
+    CHATBOT_TEMPERATURE: float = 0.3
     CHAT_REQUESTS_PER_MINUTE: int = Field(default=30, ge=1, le=10000)
     CHAT_MAX_CONCURRENT: int = Field(default=4, ge=1, le=32)
     UPSTREAM_TIMEOUT_SECONDS: int = Field(default=20, ge=1, le=60)

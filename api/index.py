@@ -27,7 +27,7 @@ from app.schemas import (
     ScraperResponse,
     HealthResponse
 )
-from app.services.chatbot import get_chat_response, invalidate_stats_cache
+from app.services.chatbot import get_chat_response, invalidate_stats_cache, reset_card_box
 from app.services.stratz import run_scraper_task
 from app.services.errors import ServiceError
 from app.services.rate_limit import consume_chat_budget
@@ -94,6 +94,7 @@ def api_info():
         "endpoints": {
             "web_ui": "GET /",
             "chat": "POST /chat",
+            "meta_tier_list": "GET /meta/tier-list",
             "top_heroes": "GET /heroes/top",
             "health": "GET /health",
             "cron": "GET /api/cron",
@@ -124,24 +125,43 @@ def health_check():
     return JSONResponse(result.model_dump(), status_code=200 if db_status == "connected" else 503)
 
 
-@app.post("/chat", response_model=ChatResponse, tags=["Chatbot"])
+@app.post("/chat", response_model=ChatResponse, response_model_exclude_none=True, tags=["Chatbot"])
 async def chat(request: ChatRequest):
     """
-    Ask any Dota 2 question or statistical query.
-    Powered by Google Gemini with retrieved game knowledge and stored STRATZ statistics.
+    Ask any Dota 2 build, matchup, draft counter, mechanic, or statistical query.
+    Supports multi-turn conversation history and returns optional visual build cards.
     """
     if not request.message.strip():
         raise HTTPException(status_code=400, detail="Message cannot be empty.")
 
     try:
         await asyncio.to_thread(consume_chat_budget)
-        reply = await get_chat_response(request.message)
-        return ChatResponse(reply=reply)
+        card_box = reset_card_box()
+        if request.history:
+            reply = await get_chat_response(
+                request.message,
+                [turn.model_dump() for turn in request.history],
+            )
+        else:
+            reply = await get_chat_response(request.message)
+        return ChatResponse(reply=reply, card=card_box.get("card"))
     except ServiceError:
         raise
     except Exception as error:
         logger.warning("Chat failed (%s)", type(error).__name__)
         raise HTTPException(status_code=500, detail="Unable to answer right now. Please try again.") from None
+
+
+@app.get("/meta/tier-list", tags=["Stats"])
+async def get_meta_tier_list(
+    position: str = Query("ALL", max_length=24, description="ALL, POSITION_1..POSITION_5, or carry/mid/offlane/pos4/pos5"),
+    limit: int = Query(12, ge=1, le=30),
+):
+    """
+    Live Divine/Immortal Position 1-5 Meta Tier List with Valve hero icons and active patch version.
+    """
+    from app.services.live_dota import live_engine
+    return await asyncio.to_thread(live_engine.fetch_immortal_tier_list, position, limit)
 
 
 @app.get("/heroes/top", response_model=List[HeroStatItem], tags=["Stats"])

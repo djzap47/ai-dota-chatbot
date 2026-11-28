@@ -3,402 +3,591 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ask about Dota 2 hero builds, items, matchups, and stored Immortal bracket statistics with a Gemini-powered assistant.">
-  <title>AI Dota 2 Tracker & Chatbot</title>
+  <title>AI Dota 2 Tracker & Immortal Coach</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0a0b10;
-      --card-bg: rgba(18, 20, 29, 0.75);
-      --card-border: rgba(255, 75, 75, 0.18);
+      --bg-dark: #090b10;
+      --panel-bg: rgba(16, 19, 28, 0.86);
+      --card-bg: rgba(22, 26, 38, 0.92);
+      --card-border: rgba(255, 85, 85, 0.18);
+      --subtle-border: rgba(255, 255, 255, 0.08);
       --dota-red: #e63946;
-      --dota-red-glow: rgba(230, 57, 70, 0.4);
+      --dota-red-glow: rgba(230, 57, 70, 0.35);
       --accent-gold: #f4a261;
+      --emerald: #2ec4b6;
       --text-main: #f1faee;
-      --text-muted: #8d99ae;
-      --user-bubble: #1f1d2b;
-      --bot-bubble: rgba(25, 28, 41, 0.85);
+      --text-muted: #94a3b8;
+      --user-bubble: #1e2235;
+      --bot-bubble: rgba(20, 24, 36, 0.92);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #1a101f 0%, var(--bg-dark) 70%);
+      background: radial-gradient(circle at 30% 0%, #1b1122 0%, var(--bg-dark) 68%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Header */
     header {
-      padding: 1rem 1.5rem;
-      background: rgba(10, 11, 16, 0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.85rem 1.5rem;
+      background: rgba(9, 11, 16, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--subtle-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
     .brand-icon {
-      width: 36px;
-      height: 36px;
+      width: 36px; height: 36px;
       background: linear-gradient(135deg, #e63946, #780000);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 15px var(--dota-red-glow);
-      font-size: 1.2rem;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 14px var(--dota-red-glow);
+      font-size: 1.15rem;
     }
-
     .brand-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
+      font-size: 1.2rem;
       font-weight: 700;
       background: linear-gradient(90deg, #fff, #f4a261);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
+    .header-actions {
+      display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+    }
+
     .status-badge {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.8rem; color: var(--text-main);
+      background: rgba(46, 196, 182, 0.1);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(46, 196, 182, 0.28);
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .ghost-btn, .docs-link {
+      font-size: 0.8rem;
       color: var(--text-muted);
       background: rgba(255, 255, 255, 0.04);
-      padding: 0.4rem 0.8rem;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: #2a9d8f;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #2a9d8f;
-    }
-
-    .docs-link {
-      color: var(--accent-gold);
+      border: 1px solid var(--subtle-border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.4rem 0.8rem;
-      border-radius: 6px;
-      border: 1px solid rgba(244, 162, 97, 0.3);
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
+    }
+    .ghost-btn:hover, .docs-link:hover {
+      color: #fff;
+      border-color: rgba(244, 162, 97, 0.45);
+      background: rgba(244, 162, 97, 0.1);
     }
 
-    .docs-link:hover {
-      background: rgba(244, 162, 97, 0.15);
-      border-color: var(--accent-gold);
-    }
-
-    /* Main Container */
-    main {
+    .workspace {
       flex: 1;
-      max-width: 900px;
+      max-width: 1360px;
       width: 100%;
       margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      padding: 1.5rem 1rem;
-      height: calc(100vh - 70px);
+      padding: 1rem 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 350px;
+      gap: 1.15rem;
+      height: calc(100vh - 66px);
     }
 
-    /* Chat Messages Box */
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    /* Chat Column */
+    .chat-column {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      gap: 0.75rem;
+    }
+
     .chat-box {
       flex: 1;
+      min-height: 440px;
       overflow-y: auto;
+      padding: 1.1rem;
+      background: var(--panel-bg);
+      border: 1px solid var(--subtle-border);
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
-      padding-right: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .chat-box::-webkit-scrollbar {
-      width: 6px;
-    }
-
-    .chat-box::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 4px;
+      gap: 1rem;
     }
 
     .message {
       display: flex;
       gap: 0.75rem;
-      max-width: 85%;
-      animation: fadeIn 0.3s ease;
+      max-width: 92%;
+      animation: fadeIn 0.2s ease;
     }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .message.user {
-      align-self: flex-end;
-      flex-direction: row-reverse;
-    }
-
-    .message.bot {
-      align-self: flex-start;
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .message.user { align-self: flex-end; flex-direction: row-reverse; }
+    .message.bot { align-self: flex-start; }
 
     .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 0.9rem;
+      width: 34px; height: 34px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0; font-size: 1rem;
     }
-
-    .message.user .avatar {
-      background: #3a384f;
-    }
-
     .message.bot .avatar {
-      background: linear-gradient(135deg, #e63946, #a81d28);
-      box-shadow: 0 0 10px var(--dota-red-glow);
+      background: linear-gradient(135deg, rgba(230, 57, 70, 0.25), rgba(244, 162, 97, 0.2));
+      border: 1px solid rgba(230, 57, 70, 0.35);
     }
+
+    .msg-stack { display: flex; flex-direction: column; gap: 0.65rem; min-width: 0; }
 
     .bubble {
-      padding: 0.85rem 1.15rem;
-      border-radius: 14px;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
       line-height: 1.55;
-      font-size: 0.95rem;
-      word-break: break-word;
+      background: var(--bot-bubble);
+      border: 1px solid var(--subtle-border);
+      word-wrap: break-word;
     }
-
     .message.user .bubble {
       background: var(--user-bubble);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-color: rgba(230, 57, 70, 0.28);
     }
 
-    .message.bot .bubble {
-      background: var(--bot-bubble);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--card-border);
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Suggestion Chips */
-    .suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
-    }
-
-    .chip {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.45rem 0.85rem;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: #e0e0e0;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .chip:hover {
-      background: rgba(230, 57, 70, 0.15);
-      border-color: var(--dota-red);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    /* Input area */
-    .input-form {
-      display: flex;
-      gap: 0.75rem;
+    /* Visual Pro-Tracker Build Card */
+    .build-card {
       background: var(--card-bg);
-      backdrop-filter: blur(12px);
-      padding: 0.5rem;
-      border-radius: 12px;
       border: 1px solid var(--card-border);
-      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+      border-radius: 12px;
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
     }
 
-    .input-field {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
+    .bc-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; flex-wrap: wrap;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--subtle-border);
+    }
+    .bc-hero { display: flex; align-items: center; gap: 0.65rem; }
+    .bc-hero img {
+      width: 48px; height: 27px; object-fit: cover;
+      border-radius: 5px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: #111;
+    }
+    .bc-hero-title { font-weight: 700; font-size: 1rem; color: #fff; }
+    .bc-badges { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .bc-pill {
+      font-size: 0.72rem; font-weight: 600;
+      padding: 0.2rem 0.5rem; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+    .bc-pill.gold { color: var(--accent-gold); background: rgba(244, 162, 97, 0.12); border: 1px solid rgba(244, 162, 97, 0.28); }
+    .bc-pill.wr { color: var(--emerald); background: rgba(46, 196, 182, 0.12); border: 1px solid rgba(46, 196, 182, 0.28); }
+
+    .bc-tabs { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .bc-tab {
+      font-size: 0.76rem; font-weight: 600;
+      padding: 0.32rem 0.65rem; border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--subtle-border);
+      color: var(--text-muted); cursor: pointer;
+    }
+    .bc-tab.active {
       color: #fff;
-      font-size: 0.95rem;
-      padding: 0.6rem 0.8rem;
+      background: rgba(230, 57, 70, 0.22);
+      border-color: rgba(230, 57, 70, 0.55);
     }
 
-    .input-field::placeholder {
-      color: #6c757d;
+    .bc-phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+    @media (max-width: 640px) { .bc-phases { grid-template-columns: 1fr; } }
+
+    .bc-phase {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem;
+    }
+    .bc-phase-label {
+      font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--accent-gold); font-weight: 700; margin-bottom: 0.45rem;
+    }
+    .bc-items { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .item-chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: rgba(12, 15, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px; padding: 0.2rem 0.45rem 0.2rem 0.25rem;
+      font-size: 0.76rem; color: #e2e8f0;
+    }
+    .item-chip img {
+      width: 28px; height: 20px; object-fit: cover; border-radius: 3px; background: #0d1017;
+    }
+    .item-min {
+      font-size: 0.67rem; font-weight: 700; color: var(--accent-gold);
+      background: rgba(244, 162, 97, 0.14); padding: 1px 4px; border-radius: 4px;
     }
 
+    .bc-counters {
+      border-top: 1px solid var(--subtle-border);
+      padding-top: 0.6rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .bc-counter-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.5rem; flex-wrap: wrap;
+      font-size: 0.76rem; background: rgba(230, 57, 70, 0.06);
+      border: 1px solid rgba(230, 57, 70, 0.18);
+      border-radius: 7px; padding: 0.4rem 0.55rem;
+    }
+    .bc-enemy { display: flex; align-items: center; gap: 0.45rem; }
+    .bc-enemy img { width: 32px; height: 18px; border-radius: 3px; object-fit: cover; }
+
+    /* Suggestions & Input */
+    .suggestions {
+      display: flex; gap: 0.45rem; flex-wrap: wrap;
+    }
+    .chip {
+      font-size: 0.78rem; color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--subtle-border);
+      padding: 0.38rem 0.7rem; border-radius: 999px;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .chip:hover {
+      color: #fff; border-color: rgba(230, 57, 70, 0.45);
+      background: rgba(230, 57, 70, 0.12);
+    }
+
+    .input-form {
+      display: flex; gap: 0.5rem; padding: 0.45rem;
+      background: var(--panel-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+    .input-field {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 0.93rem; padding: 0.55rem 0.75rem;
+    }
+    .input-field::placeholder { color: #64748b; }
     .send-btn {
       background: linear-gradient(135deg, var(--dota-red), #b71c1c);
-      color: #fff;
-      border: none;
-      outline: none;
-      padding: 0.65rem 1.25rem;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      color: #fff; border: none; padding: 0.6rem 1.15rem;
+      border-radius: 8px; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Right Side Panel: Immortal Meta Tier List */
+    .meta-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--subtle-border);
+      border-radius: 14px;
+      padding: 0.95rem;
       display: flex;
-      align-items: center;
-      gap: 0.4rem;
+      flex-direction: column;
+      gap: 0.7rem;
+      min-height: 0;
+    }
+    .meta-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .meta-title {
+      font-size: 0.9rem; font-weight: 700; color: #fff;
+      display: flex; align-items: center; gap: 0.4rem;
+    }
+    .pos-tabs {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem;
+    }
+    .pos-tab {
+      font-size: 0.72rem; font-weight: 600; text-align: center;
+      padding: 0.32rem 0.2rem; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--subtle-border);
+      color: var(--text-muted); cursor: pointer;
+    }
+    .pos-tab.active {
+      color: #fff; background: rgba(244, 162, 97, 0.18);
+      border-color: rgba(244, 162, 97, 0.5);
     }
 
-    .send-btn:hover {
-      box-shadow: 0 0 12px var(--dota-red-glow);
-      filter: brightness(1.1);
+    .tier-list {
+      flex: 1; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.38rem;
     }
-
-    .send-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
+    .tier-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.42rem 0.55rem; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      cursor: pointer; transition: all 0.15s ease;
     }
-
-    /* Typing indicator */
-    .typing-dots {
-      display: flex;
-      gap: 4px;
-      align-items: center;
-      padding: 6px 0;
+    .tier-row:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(244, 162, 97, 0.35);
     }
+    .tier-left { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+    .tier-badge {
+      width: 20px; height: 20px; border-radius: 5px;
+      font-size: 0.7rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tier-S { background: rgba(244, 162, 97, 0.22); color: #f4a261; border: 1px solid rgba(244, 162, 97, 0.5); }
+    .tier-A { background: rgba(46, 196, 182, 0.18); color: #2ec4b6; border: 1px solid rgba(46, 196, 182, 0.4); }
+    .tier-B { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
+    .tier-left img { width: 36px; height: 20px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+    .tier-hero-name { font-size: 0.8rem; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tier-hero-role { font-size: 0.67rem; color: var(--text-muted); }
+    .tier-right { text-align: right; flex-shrink: 0; }
+    .tier-wr { font-size: 0.8rem; font-weight: 700; color: var(--emerald); }
+    .tier-matches { font-size: 0.66rem; color: var(--text-muted); }
 
+    .typing-dots { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
     .typing-dots span {
-      width: 6px;
-      height: 6px;
-      background: var(--dota-red);
-      border-radius: 50%;
+      width: 6px; height: 6px; background: var(--dota-red); border-radius: 50%;
       animation: bounce 1.2s infinite ease-in-out;
     }
-
     .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
-
-    @keyframes bounce {
-      0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
-      40% { transform: scale(1); opacity: 1; }
-    }
+    @keyframes bounce { 0%, 80%, 100% { transform: scale(0); opacity: 0.3; } 40% { transform: scale(1); opacity: 1; } }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <div class="brand-icon">⚔️</div>
-      <div class="brand-title">Dota 2 AI Assistant</div>
+      <div class="brand-title">Dota 2 AI Tracker</div>
     </div>
-    <div style="display: flex; align-items: center; gap: 0.75rem;">
+    <div class="header-actions">
       <div class="status-badge">
         <span class="status-dot"></span>
-        <span>Immortal Bracket Stats</span>
+        <span id="patchBadge">Immortal Live • Auto-Synced</span>
       </div>
-      <a href="/docs" target="_blank" rel="noopener noreferrer" class="docs-link">API Docs</a>
+      <button type="button" class="ghost-btn" id="clearChatBtn" title="Reset conversation memory">Clear Memory</button>
+      <a href="/docs" target="_blank" class="docs-link">API Docs</a>
     </div>
   </header>
 
-  <main>
-    <div class="chat-box" id="chatBox">
-      <div class="message bot">
-        <div class="avatar">🤖</div>
-        <div class="bubble">
-          Ask your <strong>Dota 2 AI Assistant</strong> about hero builds, game knowledge, and the latest stored Immortal bracket statistics from STRATZ.
-          <br><br>
-          Include the hero and role in each question. Try a build, matchup, item recipe, or win-rate question to get started.
+  <div class="workspace">
+    <section class="chat-column">
+      <div class="chat-box" id="chatBox">
+        <div class="message bot">
+          <div class="avatar">🤖</div>
+          <div class="msg-stack">
+            <div class="bubble">
+              Welcome! I am your <strong>7000+ MMR Immortal Coach</strong> powered by live auto-synced <strong>STRATZ Divine/Immortal</strong> match timelines and official <strong>Valve</strong> patch feeds.
+              <br><br>
+              Ask for role-specific builds with real minute timings, situational enemy draft counter-items (with multi-turn follow-ups), abilities, or latest patch changes—or click any hero in the <strong>Immortal Tier List</strong>.
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="suggestions">
-      <div class="chip" onclick="quickAsk('Top 3 carry heroes right now?')">
-        <span>🏆</span> Top 3 carry heroes right now?
+      <div class="suggestions">
+        <div class="chip" onclick="quickAsk('Carry Faceless Void vs Axe, Silencer, and Phantom Assassin')">
+          ⚔️ Carry Void vs Axe, Silencer, PA
+        </div>
+        <div class="chip" onclick="quickAsk('What should I buy on Carry Magnus?')">
+          🦏 Carry Magnus build
+        </div>
+        <div class="chip" onclick="quickAsk('Pos 5 Abaddon build')">
+          🛡️ Pos 5 Abaddon build
+        </div>
+        <div class="chip" onclick="quickAsk('What changed in the latest Dota 2 patch?')">
+          📜 Latest patch changes
+        </div>
       </div>
-      <div class="chip" onclick="quickAsk('Highest win rate heroes in Immortal bracket?')">
-        <span>📊</span> Highest win rate heroes
-      </div>
-      <div class="chip" onclick="quickAsk('What is Pudge\'s current win rate and match count?')">
-        <span>🥩</span> Pudge current stats
-      </div>
-      <div class="chip" onclick="quickAsk('What does Aghanim\'s Scepter do on Anti-Mage?')">
-        <span>🪄</span> Anti-Mage Aghanim's Scepter
-      </div>
-    </div>
 
-    <form class="input-form" id="chatForm">
-      <input
-        type="text"
-        class="input-field" maxlength="2000"
-        id="userInput"
-        aria-label="Your Dota 2 question"
-        placeholder="Ask about Dota 2 heroes, stats, lore, or items..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="send-btn" id="sendBtn">
-        <span>Send</span>
-        <span>➤</span>
-      </button>
-    </form>
-  </main>
+      <form class="input-form" id="chatForm">
+        <input
+          type="text"
+          class="input-field"
+          maxlength="2000"
+          id="userInput"
+          aria-label="Your Dota 2 question"
+          placeholder="Ask builds, draft counter-items (e.g. 'what if they have Orchid?'), stats, or patch notes..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="send-btn" id="sendBtn">
+          <span>Send</span>
+          <span>➤</span>
+        </button>
+      </form>
+    </section>
+
+    <aside class="meta-panel" aria-label="Immortal Meta Tier List">
+      <div class="meta-header">
+        <div class="meta-title">🏆 Immortal Meta Tier List</div>
+        <span class="bc-pill gold" id="metaRoleLabel">All Roles</span>
+      </div>
+      <div class="pos-tabs" id="posTabs">
+        <button type="button" class="pos-tab active" data-pos="ALL">All</button>
+        <button type="button" class="pos-tab" data-pos="POSITION_1">Pos 1</button>
+        <button type="button" class="pos-tab" data-pos="POSITION_2">Pos 2</button>
+        <button type="button" class="pos-tab" data-pos="POSITION_3">Pos 3</button>
+        <button type="button" class="pos-tab" data-pos="POSITION_4">Pos 4</button>
+        <button type="button" class="pos-tab" data-pos="POSITION_5">Pos 5</button>
+      </div>
+      <div class="tier-list" id="tierList">
+        <div style="color: var(--text-muted); font-size: 0.8rem; padding: 0.5rem;">Loading live Immortal meta...</div>
+      </div>
+    </aside>
+  </div>
 
   <script>
     const chatBox = document.getElementById('chatBox');
     const chatForm = document.getElementById('chatForm');
     const userInput = document.getElementById('userInput');
     const sendBtn = document.getElementById('sendBtn');
+    const clearChatBtn = document.getElementById('clearChatBtn');
+    const patchBadge = document.getElementById('patchBadge');
+    const tierListEl = document.getElementById('tierList');
+    const metaRoleLabel = document.getElementById('metaRoleLabel');
+
+    let chatHistory = [];
+    let inFlight = false;
 
     function escapeHtml(str) {
       const div = document.createElement('div');
-      div.textContent = str;
+      div.textContent = str == null ? '' : String(str);
       return div.innerHTML;
     }
 
     function formatMarkdown(text) {
       let safe = escapeHtml(text);
-      // Format bold **text**
       safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      // Format inline code `code`
-      safe = safe.replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.1);padding:2px 4px;border-radius:3px;">$1</code>');
-      // Format line breaks
+      safe = safe.replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.1);padding:2px 5px;border-radius:4px;">$1</code>');
       safe = safe.replace(/\n/g, '<br>');
       return safe;
     }
 
-    function appendMessage(text, isUser = false) {
+    function renderPhaseItems(items) {
+      return (items || []).map(it => {
+        const iconHtml = it.icon ? `<img src="${escapeHtml(it.icon)}" alt="" loading="lazy" onerror="this.style.display='none'">` : '';
+        const minHtml = (it.min && it.cost >= 1200) ? `<span class="item-min">${escapeHtml(it.min)}m</span>` : '';
+        return `<span class="item-chip">${iconHtml}<span>${escapeHtml(it.name)}</span>${minHtml}</span>`;
+      }).join('');
+    }
+
+    function createBuildCardElement(card) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'build-card';
+      if (card.patch) {
+        patchBadge.textContent = `Patch ${card.patch} • Immortal Live`;
+      }
+
+      const wrBadge = card.win_rate != null
+        ? `<span class="bc-pill wr">${escapeHtml(card.win_rate)}% WR (${Number(card.matches || 0).toLocaleString()})</span>`
+        : '';
+      const patchPill = card.patch ? `<span class="bc-pill gold">Patch ${escapeHtml(card.patch)}</span>` : '';
+      const heroImg = card.hero_icon ? `<img src="${escapeHtml(card.hero_icon)}" alt="">` : '';
+
+      const variants = card.variants || [];
+      let tabsHtml = '';
+      if (variants.length > 1) {
+        tabsHtml = `<div class="bc-tabs">` + variants.map((v, idx) => {
+          const meta = v.win_rate ? ` • ${escapeHtml(v.win_rate)}% WR` : '';
+          return `<button type="button" class="bc-tab ${idx === 0 ? 'active' : ''}" data-vidx="${idx}">${escapeHtml(v.name)}${meta}</button>`;
+        }).join('') + `</div>`;
+      }
+
+      let countersHtml = '';
+      if (card.counter_adaptations && card.counter_adaptations.length > 0) {
+        countersHtml = `<div class="bc-counters">` + card.counter_adaptations.map(ca => {
+          const eImg = ca.enemy_icon ? `<img src="${escapeHtml(ca.enemy_icon)}" alt="">` : '';
+          const wrTxt = ca.matchup_wr != null ? ` (${escapeHtml(ca.matchup_wr)}% WR)` : '';
+          return `
+            <div class="bc-counter-row">
+              <div class="bc-enemy">
+                ${eImg}
+                <span><strong>vs ${escapeHtml(ca.enemy_name)}</strong>${wrTxt}: ${escapeHtml((ca.threats || []).join(', '))}</span>
+              </div>
+              <div class="bc-items">${renderPhaseItems(ca.recommended_items)}</div>
+            </div>`;
+        }).join('') + `</div>`;
+      }
+
+      wrapper.innerHTML = `
+        <div class="bc-header">
+          <div class="bc-hero">
+            ${heroImg}
+            <div>
+              <div class="bc-hero-title">${escapeHtml(card.hero_name)}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);" class="bc-active-role">${escapeHtml((variants[0] || {}).name || '')}</div>
+            </div>
+          </div>
+          <div class="bc-badges">${patchPill}${wrBadge}</div>
+        </div>
+        ${tabsHtml}
+        <div class="bc-phases"></div>
+        ${countersHtml}
+      `;
+
+      const phasesContainer = wrapper.querySelector('.bc-phases');
+      const activeRoleEl = wrapper.querySelector('.bc-active-role');
+
+      function showVariant(vIdx) {
+        const v = variants[vIdx] || variants[0];
+        if (!v || !v.phases) return;
+        if (activeRoleEl) activeRoleEl.textContent = v.name || '';
+        const defs = [
+          ['Starting Items', v.phases.starting],
+          ['Early Game', v.phases.early],
+          ['Mid Game', v.phases.mid],
+          ['Late Game', v.phases.late],
+        ];
+        phasesContainer.innerHTML = defs.map(([label, list]) => `
+          <div class="bc-phase">
+            <div class="bc-phase-label">${label}</div>
+            <div class="bc-items">${renderPhaseItems(list)}</div>
+          </div>
+        `).join('');
+      }
+
+      showVariant(0);
+      wrapper.querySelectorAll('.bc-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wrapper.querySelectorAll('.bc-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          showVariant(Number(btn.dataset.vidx || 0));
+        });
+      });
+
+      return wrapper;
+    }
+
+    function appendMessage(text, isUser = false, card = null) {
       const msg = document.createElement('div');
       msg.className = `message ${isUser ? 'user' : 'bot'}`;
 
@@ -406,14 +595,21 @@
       avatar.className = 'avatar';
       avatar.textContent = isUser ? '👤' : '🤖';
 
+      const stack = document.createElement('div');
+      stack.className = 'msg-stack';
+
+      if (!isUser && card && card.variants && card.variants.length > 0) {
+        stack.appendChild(createBuildCardElement(card));
+      }
+
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       bubble.innerHTML = formatMarkdown(text);
+      stack.appendChild(bubble);
 
       msg.appendChild(avatar);
-      msg.appendChild(bubble);
+      msg.appendChild(stack);
       chatBox.appendChild(msg);
-
       chatBox.scrollTop = chatBox.scrollHeight;
       return msg;
     }
@@ -422,21 +618,11 @@
       const msg = document.createElement('div');
       msg.className = 'message bot';
       msg.id = 'typingIndicator';
-
-      const avatar = document.createElement('div');
-      avatar.className = 'avatar';
-      avatar.textContent = '🤖';
-
-      const bubble = document.createElement('div');
-      bubble.className = 'bubble';
-      bubble.innerHTML = `
-        <div class="typing-dots">
-          <span></span><span></span><span></span>
-        </div>
-      `;
-
-      msg.appendChild(avatar);
-      msg.appendChild(bubble);
+      msg.innerHTML = `
+        <div class="avatar">🤖</div>
+        <div class="msg-stack">
+          <div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+        </div>`;
       chatBox.appendChild(msg);
       chatBox.scrollTop = chatBox.scrollHeight;
     }
@@ -446,51 +632,51 @@
       if (el) el.remove();
     }
 
-    let inFlight = false;
     async function sendMessage(text) {
-      if (inFlight || !text.trim() || text.length > 2000) return;
+      const trimmed = (text || '').trim();
+      if (inFlight || !trimmed || trimmed.length > 2000) return;
       inFlight = true;
 
-      appendMessage(text, true);
+      appendMessage(trimmed, true);
       userInput.value = '';
       sendBtn.disabled = true;
       appendTypingIndicator();
 
-      // Set a 50-second abort controller so it never hangs indefinitely
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 50000);
 
       try {
+        const boundedHistory = chatHistory.slice(-8).map(t => ({
+          role: t.role,
+          content: String(t.content || '').slice(0, 800)
+        }));
         const response = await fetch('/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: text }),
+          body: JSON.stringify({ message: trimmed, history: boundedHistory }),
           signal: controller.signal
         });
 
         removeTypingIndicator();
-
-        const contentType = response.headers.get("content-type") || "";
-        let data;
-
-        if (contentType.includes("application/json")) {
-          data = await response.json();
-        } else {
-          data = { detail: `Service unavailable (${response.status}). Please try again later.` };
-        }
+        const contentType = response.headers.get('content-type') || '';
+        const data = contentType.includes('application/json')
+          ? await response.json()
+          : { detail: `Service unavailable (${response.status}). Please try again later.` };
 
         if (response.ok && data.reply) {
-          appendMessage(data.reply, false);
+          appendMessage(data.reply, false, data.card || null);
+          chatHistory.push({ role: 'user', content: trimmed });
+          chatHistory.push({ role: 'assistant', content: data.reply });
+          if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+          clearChatBtn.textContent = `Clear Memory (${chatHistory.length / 2})`;
         } else {
           appendMessage(`⚠️ ${data.detail || 'Failed to receive reply.'}`, false);
         }
       } catch (err) {
         removeTypingIndicator();
-        if (err.name === 'AbortError') {
-          appendMessage(`⚠️ Request timed out after 50 seconds. Please try again.`, false);
-        } else {
-          appendMessage(`⚠️ Connection error: ${err.message}`, false);
-        }
+        appendMessage(err.name === 'AbortError'
+          ? '⚠️ Request timed out after 50 seconds. Please try again.'
+          : `⚠️ Connection error: ${err.message}`, false);
       } finally {
         clearTimeout(timeoutId);
         inFlight = false;
@@ -498,6 +684,12 @@
         userInput.focus();
       }
     }
+
+    clearChatBtn.addEventListener('click', () => {
+      chatHistory = [];
+      clearChatBtn.textContent = 'Clear Memory';
+      appendMessage('Conversation memory cleared. Ready for a fresh hero or draft!', false);
+    });
 
     chatForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -507,6 +699,57 @@
     function quickAsk(text) {
       sendMessage(text);
     }
+
+    async function loadTierList(pos = 'ALL') {
+      try {
+        const res = await fetch(`/meta/tier-list?position=${encodeURIComponent(pos)}&limit=12`);
+        if (!res.ok) throw new Error('Tier list unavailable');
+        const data = await res.json();
+        if (data.patch) {
+          patchBadge.textContent = `Patch ${data.patch} • Immortal Live`;
+        }
+        metaRoleLabel.textContent = data.position || 'All Roles';
+        const heroes = data.heroes || [];
+        if (!heroes.length) {
+          tierListEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:0.5rem;">No Immortal stats cached yet.</div>`;
+          return;
+        }
+        tierListEl.innerHTML = heroes.map(h => `
+          <div class="tier-row" data-hero="${escapeHtml(h.hero_name)}" data-role="${escapeHtml(h.role)}">
+            <div class="tier-left">
+              <span class="tier-badge tier-${escapeHtml(h.tier)}">${escapeHtml(h.tier)}</span>
+              <img src="${escapeHtml(h.hero_icon)}" alt="" loading="lazy">
+              <div style="min-width:0;">
+                <div class="tier-hero-name">${escapeHtml(h.hero_name)}</div>
+                <div class="tier-hero-role">${escapeHtml(h.role)}</div>
+              </div>
+            </div>
+            <div class="tier-right">
+              <div class="tier-wr">${escapeHtml(h.win_rate)}%</div>
+              <div class="tier-matches">${Number(h.matches || 0).toLocaleString()} games</div>
+            </div>
+          </div>
+        `).join('');
+
+        tierListEl.querySelectorAll('.tier-row').forEach(row => {
+          row.addEventListener('click', () => {
+            quickAsk(`What should I buy on ${row.dataset.hero} (${row.dataset.role})?`);
+          });
+        });
+      } catch (e) {
+        tierListEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:0.5rem;">Unable to load live tier list.</div>`;
+      }
+    }
+
+    document.querySelectorAll('.pos-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.pos-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        loadTierList(tab.dataset.pos);
+      });
+    });
+
+    loadTierList('ALL');
   </script>
 </body>
 </html>
