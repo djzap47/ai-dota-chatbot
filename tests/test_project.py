@@ -21,6 +21,7 @@ with patch.dict(os.environ, {
     from api import index
     from app import database
     from app.config import Settings
+    from app.services import api_cache
     from app.services.live_dota import live_engine
     from app.services.rag import extract_keywords
     from scripts.bulk_ingest_all_dota_knowledge import build_all_knowledge_chunks
@@ -103,7 +104,8 @@ class ApiTests(unittest.TestCase):
         response = self.client.get("/openapi.json")
         self.assertEqual(response.status_code, 200)
         paths = response.json()["paths"]
-        for route in ("/", "/api/info", "/health", "/chat", "/meta/tier-list", "/heroes/top",
+        for route in ("/", "/api/info", "/health", "/chat", "/meta/tier-list",
+                      "/heroes/catalog", "/draft/recommend", "/heroes/top",
                       "/api/cron", "/scraper/run", "/scraper/sync-meta"):
             self.assertIn(route, paths)
 
@@ -145,6 +147,18 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), sample)
         tier_mock.assert_called_once_with("POSITION_1", 5)
+
+    def test_heroes_catalog_and_draft_recommend_endpoints(self):
+        cat_resp = self.client.get("/heroes/catalog")
+        self.assertEqual(cat_resp.status_code, 200)
+        self.assertGreaterEqual(len(cat_resp.json()), 120)
+
+        fake_draft = {"card_type": "draft_recommendations", "patch": "7.42a", "role": "Pos 1 Carry", "recommendations": [{"rank": 1, "hero_name": "Sven"}]}
+        with patch.object(live_engine, "recommend_last_pick", return_value=fake_draft) as rec_mock:
+            d_resp = self.client.post("/draft/recommend", json={"role": "POSITION_1", "allies": ["Magnus"], "enemies": ["Phantom Lancer"]})
+        self.assertEqual(d_resp.status_code, 200)
+        self.assertEqual(d_resp.json(), fake_draft)
+        rec_mock.assert_called_once_with("POSITION_1", ["Magnus"], ["Phantom Lancer"], 5)
 
     def test_chat_service_exception_returns_500(self):
         with patch.object(index, "get_chat_response", new_callable=AsyncMock,
@@ -321,6 +335,94 @@ class KnowledgeTests(unittest.TestCase):
             tier_order = {"S": 0, "A": 1, "B": 2}
             ranks = [tier_order[h["tier"]] for h in tier_data["heroes"]]
             self.assertEqual(ranks, sorted(ranks))
+
+    def test_api_cache_is_safe_noop_when_database_unconfigured(self):
+        with patch.object(api_cache.settings, "SUPABASE_DB_URL", ""), patch.object(api_cache, "SessionLocal") as sl:
+            self.assertIsNone(api_cache.get_cached_payload("any_key"))
+            api_cache.set_cached_payload("any_key", {"ok": True}, 60)
+            api_cache.purge_expired_or_prefix("any")
+        sl.assert_not_called()
+
+    def test_skill_order_talents_and_neutral_tiers_attached_to_builds(self):
+        with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
+            live_engine, "get_all_role_distributions", return_value={}
+        ), patch.object(
+            live_engine, "get_active_neutral_tiers", return_value={"1": ["possessed_mask", "chipped_vest"], "2": ["imp_claw", "mana_draught"], "3": ["serrated_shiv", "ceremonial_robe"], "4": ["mind_breaker", "minotaur_horn"], "5": ["stygian_desolator", "pirate_hat"]}
+        ), patch.object(live_engine, "_build_cache", {}):
+            bld = live_engine.fetch_live_hero_build("Faceless Void", role="pos 1")
+            v0 = bld["variants"][0]
+            self.assertEqual(len(v0["skill_build"]["max_order"]), 3)
+            self.assertEqual(len(v0["skill_build"]["first_6_levels"]), 6)
+            self.assertEqual(len(v0["talents"]), 4)
+            self.assertEqual(set(v0["neutral_items"].keys()), {"1", "2", "3", "4", "5"})
+
+    def test_recommend_last_pick_ranks_candidates_and_excludes_picked(self):
+        fake_dists = {
+            97: [{"position": "POSITION_3", "label": "Pos 3 Offlane", "matches": 2000, "wins": 1020, "win_rate": 51.0, "pick_share": 80.0}],
+            12: [{"position": "POSITION_1", "label": "Pos 1 Carry", "matches": 3000, "wins": 1500, "win_rate": 50.0, "pick_share": 90.0}],
+            18: [{"position": "POSITION_1", "label": "Pos 1 Carry", "matches": 4000, "wins": 2120, "win_rate": 53.0, "pick_share": 92.0}],
+            44: [{"position": "POSITION_1", "label": "Pos 1 Carry", "matches": 3000, "wins": 1440, "win_rate": 48.0, "pick_share": 95.0}],
+        }
+        # PL (12) loses badly to Sven (18) (12 only wins 380/1000 vs 18 => Sven has 62% WR vs PL!)
+        fake_dryads = {
+            12: {"vs": {18: (1000, 380), 44: (1000, 540)}, "with": {}},
+            97: {"vs": {}, "with": {18: (1000, 560), 44: (1000, 480)}},
+        }
+        with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
+            live_engine, "get_all_role_distributions", return_value=fake_dists
+        ), patch.object(live_engine, "fetch_hero_dryads", return_value=fake_dryads):
+            res = live_engine.recommend_last_pick("Pos 1", ally_heroes=["Magnus"], enemy_heroes=["Phantom Lancer"], top_n=5)
+            self.assertEqual(res["card_type"], "draft_recommendations")
+            rec_names = [r["hero_name"] for r in res["recommendations"]]
+            self.assertEqual(rec_names[0], "Sven")
+            self.assertNotIn("Magnus", rec_names)
+            self.assertNotIn("Phantom Lancer", rec_names)
+
+    def test_analyze_match_parses_match_and_steam_ids_and_benchmarks(self):
+        fake_match = {
+            "match_id": 9111239590,
+            "duration": 2100,
+            "radiant_win": True,
+            "players": [
+                {
+                    "account_id": 12345678,
+                    "personaname": "Tester",
+                    "player_slot": 0,
+                    "hero_id": 41,
+                    "lane_role": 1,
+                    "kills": 9, "deaths": 3, "assists": 11,
+                    "gold_per_min": 650, "xp_per_min": 780, "net_worth": 22500,
+                    "hero_damage": 28000, "tower_damage": 6200, "last_hits": 290, "denies": 14,
+                    "lh_t": [0, 3, 7, 12, 18, 25, 31, 37, 44, 51, 58],
+                    "purchase_log": [{"time": 840, "key": "bfury"}, {"time": 1320, "key": "manta"}],
+                    "item_0": 63, "item_1": 145, "item_2": 147, "item_3": 0, "item_4": 0, "item_5": 0,
+                    "item_neutral": 0,
+                },
+                {"account_id": 999, "player_slot": 128, "hero_id": 75, "gold_per_min": 400},
+            ],
+        }
+        recent_resp = MagicMock(status_code=200)
+        recent_resp.json.return_value = [{"match_id": 9111239590, "hero_id": 41}]
+        with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
+            live_engine, "_fetch_opendota_match", return_value=fake_match
+        ), patch.object(
+            live_engine, "fetch_live_hero_build",
+            return_value={
+                "variants": [{"phases_rich": {"mid": [{"key": "bfury", "min": 14}, {"key": "manta", "min": 21}]}}],
+                "counter_adaptations": [{"enemy_name": "Silencer", "threats": ["Global Silence"], "recommended_items": [{"key": "black_king_bar", "name": "Black King Bar"}]}],
+            },
+        ), patch("app.services.live_dota.requests.get", return_value=recent_resp):
+            rep1 = live_engine.analyze_match("9111239590", hero_hint="Faceless Void")
+            self.assertEqual(rep1["card_type"], "match_analysis")
+            self.assertEqual(rep1["result"], "Victory")
+            self.assertEqual(rep1["stats"]["lh10"], 58)
+            self.assertEqual(rep1["item_timings"][0]["bought_min"], 14)
+            self.assertTrue(any("Black King Bar" in pt for pt in rep1["coaching_points"]))
+
+            # 64-bit Steam ID converts cleanly to account_id 12345678
+            rep2 = live_engine.analyze_match(str(76561197960265728 + 12345678))
+            self.assertEqual(rep2["match_id"], 9111239590)
+            self.assertEqual(rep2["hero_name"], "Faceless Void")
 
 
 if __name__ == "__main__":

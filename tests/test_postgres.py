@@ -10,7 +10,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import NullPool
-from app.services import knowledge_store, rate_limit, rag
+from app.services import api_cache, knowledge_store, rate_limit, rag
 from app.services.errors import ServiceError
 
 TEST_URL = os.environ.get('TEST_DATABASE_URL', '')
@@ -29,8 +29,10 @@ class PostgresTests(unittest.TestCase):
             # Send whole SQL scripts without parameters (DO blocks contain %I).
             with connection.connection.driver_connection.cursor() as cursor:
                 cursor.execute((root / 'schema.sql').read_text(encoding='utf-8'))
-                # Applying the migration twice must be safe.
+                # Applying the migrations twice must be safe.
                 cursor.execute((root / 'migrations/001_security.sql').read_text(encoding='utf-8'))
+                cursor.execute((root / 'migrations/002_live_api_cache.sql').read_text(encoding='utf-8'))
+                cursor.execute((root / 'migrations/002_live_api_cache.sql').read_text(encoding='utf-8'))
 
     @classmethod
     def tearDownClass(cls):
@@ -40,6 +42,7 @@ class PostgresTests(unittest.TestCase):
         with self.engine.begin() as connection:
             connection.execute(text('DELETE FROM hero_documents'))
             connection.execute(text('DELETE FROM chat_request_limits'))
+            connection.execute(text('DELETE FROM live_api_cache'))
 
     def test_concurrent_budget_and_window_reset(self):
         def request(_):
@@ -88,7 +91,18 @@ class PostgresTests(unittest.TestCase):
             rows = connection.execute(text("""
                 SELECT relname, relrowsecurity FROM pg_class
                 WHERE oid IN ('heroes'::regclass, 'hero_stats'::regclass,
-                              'hero_documents'::regclass, 'chat_request_limits'::regclass)
+                              'hero_documents'::regclass, 'chat_request_limits'::regclass,
+                              'live_api_cache'::regclass)
             """)).all()
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 5)
         self.assertTrue(all(enabled for _, enabled in rows))
+
+    def test_live_api_cache_roundtrip_and_expiry(self):
+        with patch.object(api_cache, 'SessionLocal', self.session), patch.object(
+            api_cache.settings, 'SUPABASE_DB_URL', TEST_URL
+        ):
+            api_cache.set_cached_payload('pg_test_key', {'hero': 'Faceless Void', 'wr': 53.5}, 120)
+            self.assertEqual(api_cache.get_cached_payload('pg_test_key'), {'hero': 'Faceless Void', 'wr': 53.5})
+            with self.engine.begin() as connection:
+                connection.execute(text("UPDATE public.live_api_cache SET expires_at = now() - INTERVAL '5 minutes' WHERE cache_key = 'pg_test_key'"))
+            self.assertIsNone(api_cache.get_cached_payload('pg_test_key'))

@@ -8,7 +8,7 @@ At runtime, `LiveDotaEngine` (`app/services/live_dota.py`) keeps hero builds, pa
 
 - **Auto-patch watcher (30m TTL):** Polls Valve's `patchnoteslist` feed. When a new patch is detected, it hot-reloads `dotaconstants`, checks Valve's `herolist` for brand-new heroes, scans official `patchnotes` for newly removed items, and flushes in-memory caches.
 - **Live STRATZ Divine/Immortal clustering (2h TTL):** Queries role-partitioned `itemStartingPurchase`, `itemBootPurchase`, `itemFullPurchase`, `stats(groupByPosition: true)`, and `matchUp` data to compute 4-phase item progressions, minute timings, competing build splits, and tier lists without manual scripts.
-- **PostgreSQL & bundled fallback (`app/data/`):** Supabase stores `hero_stats` (refreshed daily by `/api/cron`), `chat_request_limits`, and `hero_documents` (used by hybrid pgvector + keyword RAG for general Dota mechanics). The JSON files in `app/data/` also serve as the immediate startup catalog and offline fallback when upstream APIs are unreachable.
+- **PostgreSQL & bundled fallback (`app/data/`):** Supabase stores `hero_stats` (refreshed daily by `/api/cron`), `chat_request_limits`, `live_api_cache` (L2 persistent JSONB cache behind `LiveDotaEngine`'s in-memory L1 cache so Vercel cold starts stay fast), and `hero_documents` (used by hybrid pgvector + keyword RAG for general Dota mechanics). The JSON files in `app/data/` also serve as the immediate startup catalog and offline fallback when upstream APIs are unreachable.
 
 ## Bundled snapshot (`app/data/`)
 

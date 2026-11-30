@@ -1,4 +1,5 @@
-from sqlalchemy import Column, Integer, Text, Float, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, Text, Float, DateTime, ForeignKey, JSON
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from app.database import Base
@@ -31,3 +32,15 @@ class HeroStat(Base):
 
     def __repr__(self):
         return f"<HeroStat {self.hero_name} - {self.win_rate}% ({self.recorded_at})>"
+
+
+class LiveApiCache(Base):
+    __tablename__ = "live_api_cache"
+
+    cache_key = Column(Text, primary_key=True)
+    payload = Column(JSON().with_variant(JSONB(), "postgresql"), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    updated_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    def __repr__(self):
+        return f"<LiveApiCache {self.cache_key} expires={self.expires_at}>"

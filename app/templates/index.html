@@ -273,6 +273,103 @@
     .bc-enemy { display: flex; align-items: center; gap: 0.45rem; }
     .bc-enemy img { width: 32px; height: 18px; border-radius: 3px; object-fit: cover; }
 
+    /* Sub-tabs (Item Build vs Skills/Talents/Neutrals) */
+    .bc-subtabs {
+      display: flex; gap: 0.35rem; border-bottom: 1px solid var(--subtle-border); padding-bottom: 0.5rem;
+    }
+    .bc-subtab {
+      font-size: 0.74rem; font-weight: 600; padding: 0.28rem 0.6rem; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--subtle-border);
+      color: var(--text-muted); cursor: pointer;
+    }
+    .bc-subtab.active {
+      color: #fff; background: rgba(46, 196, 182, 0.16); border-color: rgba(46, 196, 182, 0.45);
+    }
+
+    .skill-panel { display: flex; flex-direction: column; gap: 0.65rem; }
+    .skill-row { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .skill-chip {
+      display: inline-flex; align-items: center; gap: 0.32rem;
+      background: rgba(12, 15, 24, 0.85); border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px; padding: 0.2rem 0.42rem; font-size: 0.73rem; color: #e2e8f0;
+    }
+    .skill-chip img { width: 22px; height: 22px; border-radius: 4px; object-fit: cover; }
+    .slot-badge {
+      font-size: 0.66rem; font-weight: 800; color: #0b0e14; background: var(--accent-gold);
+      padding: 1px 4px; border-radius: 4px;
+    }
+    .tal-grid { display: flex; flex-direction: column; gap: 0.32rem; }
+    .tal-row {
+      display: grid; grid-template-columns: 36px 1fr 1fr; gap: 0.35rem; align-items: stretch;
+    }
+    .tal-lvl {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; color: var(--accent-gold);
+      background: rgba(244, 162, 97, 0.12); border: 1px solid rgba(244, 162, 97, 0.28); border-radius: 6px;
+    }
+    .tal-opt {
+      font-size: 0.72rem; padding: 0.32rem 0.48rem; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--text-muted); display: flex; justify-content: space-between; gap: 0.35rem; align-items: center;
+    }
+    .tal-opt.rec {
+      color: #fff; background: rgba(46, 196, 182, 0.13); border-color: rgba(46, 196, 182, 0.42); font-weight: 600;
+    }
+    .tal-stat { font-size: 0.66rem; color: var(--emerald); white-space: nowrap; }
+    .neu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.4rem; }
+    .neu-tier {
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 7px; padding: 0.38rem 0.48rem;
+    }
+
+    /* Collapsible 5v5 Draft Picker */
+    .draft-bar {
+      background: var(--panel-bg); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 0.75rem 0.85rem; display: none; flex-direction: column; gap: 0.55rem;
+    }
+    .draft-bar.open { display: flex; }
+    .draft-top { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; justify-content: space-between; }
+    .draft-controls { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+    .draft-select, .draft-input {
+      background: rgba(12, 15, 24, 0.9); color: #fff; border: 1px solid var(--subtle-border);
+      border-radius: 7px; padding: 0.35rem 0.55rem; font-size: 0.78rem; outline: none;
+    }
+    .draft-btn {
+      font-size: 0.75rem; font-weight: 600; padding: 0.36rem 0.65rem; border-radius: 7px; cursor: pointer;
+      border: 1px solid var(--subtle-border); background: rgba(255, 255, 255, 0.05); color: #e2e8f0;
+    }
+    .draft-btn.ally { border-color: rgba(46, 196, 182, 0.45); color: var(--emerald); }
+    .draft-btn.enemy { border-color: rgba(230, 57, 70, 0.45); color: #f87171; }
+    .draft-btn.go { background: linear-gradient(135deg, var(--dota-red), #b71c1c); border-color: transparent; color: #fff; }
+    .draft-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    @media (max-width: 640px) { .draft-sides { grid-template-columns: 1fr; } }
+    .draft-side-box {
+      background: rgba(255, 255, 255, 0.02); border: 1px solid var(--subtle-border);
+      border-radius: 8px; padding: 0.4rem 0.55rem; min-height: 38px;
+    }
+    .draft-pick-chip {
+      display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.74rem;
+      background: rgba(15, 20, 32, 0.9); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px; padding: 2px 6px; margin: 2px;
+    }
+    .draft-pick-chip img { width: 26px; height: 15px; border-radius: 3px; object-fit: cover; }
+    .draft-rm { cursor: pointer; color: #f87171; font-weight: 700; margin-left: 2px; border: none; background: transparent; }
+
+    /* Draft Recommendation & Match Report Cards */
+    .draft-rec-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px; padding: 0.5rem 0.65rem;
+    }
+    .bench-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; }
+    @media (max-width: 640px) { .bench-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bench-box {
+      background: rgba(255, 255, 255, 0.025); border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px; padding: 0.45rem 0.55rem;
+    }
+    .bench-val { font-size: 0.95rem; font-weight: 700; color: #fff; }
+    .bench-sub { font-size: 0.68rem; color: var(--text-muted); }
+
     /* Suggestions & Input */
     .suggestions {
       display: flex; gap: 0.45rem; flex-wrap: wrap;
@@ -393,6 +490,7 @@
         <span class="status-dot"></span>
         <span id="patchBadge">Immortal Live • Auto-Synced</span>
       </div>
+      <button type="button" class="ghost-btn" id="toggleDraftBtn" title="Open 5v5 Last-Pick Draft Picker">🎯 5v5 Draft Picker</button>
       <button type="button" class="ghost-btn" id="clearChatBtn" title="Reset conversation memory">Clear Memory</button>
       <a href="/docs" target="_blank" class="docs-link">API Docs</a>
     </div>
@@ -400,6 +498,37 @@
 
   <div class="workspace">
     <section class="chat-column">
+      <div class="draft-bar" id="draftBar">
+        <div class="draft-top">
+          <div style="font-size:0.82rem;font-weight:700;color:#fff;">🎯 Interactive 5v5 Last-Pick Recommender</div>
+          <div class="draft-controls">
+            <select id="draftRole" class="draft-select" aria-label="Your role">
+              <option value="POSITION_1">Pos 1 Carry</option>
+              <option value="POSITION_2">Pos 2 Mid</option>
+              <option value="POSITION_3">Pos 3 Offlane</option>
+              <option value="POSITION_4">Pos 4 Soft Support</option>
+              <option value="POSITION_5">Pos 5 Hard Support</option>
+            </select>
+            <input id="draftHeroInput" class="draft-input" list="heroCatalogList" placeholder="Search hero..." autocomplete="off">
+            <datalist id="heroCatalogList"></datalist>
+            <button type="button" class="draft-btn ally" id="addAllyBtn">+ Ally</button>
+            <button type="button" class="draft-btn enemy" id="addEnemyBtn">+ Enemy</button>
+            <button type="button" class="draft-btn" id="clearDraftBtn">Clear</button>
+            <button type="button" class="draft-btn go" id="runDraftBtn">Recommend Pick</button>
+          </div>
+        </div>
+        <div class="draft-sides">
+          <div class="draft-side-box">
+            <div style="font-size:0.68rem;font-weight:700;color:var(--emerald);text-transform:uppercase;">Allies (<span id="allyCount">0</span>/4)</div>
+            <div id="allySlots"></div>
+          </div>
+          <div class="draft-side-box">
+            <div style="font-size:0.68rem;font-weight:700;color:#f87171;text-transform:uppercase;">Enemies (<span id="enemyCount">0</span>/5)</div>
+            <div id="enemySlots"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="chat-box" id="chatBox">
         <div class="message bot">
           <div class="avatar">🤖</div>
@@ -420,11 +549,14 @@
         <div class="chip" onclick="quickAsk('What should I buy on Carry Magnus?')">
           🦏 Carry Magnus build
         </div>
+        <div class="chip" onclick="quickAsk('Who should I last-pick Pos 1 with Magnus and Lion vs Phantom Lancer, Puck, and Timbersaw?')">
+          🎯 5v5 Last-Pick Demo
+        </div>
+        <div class="chip" onclick="quickAsk('Analyze match 9111239590')">
+          📊 Analyze Match ID
+        </div>
         <div class="chip" onclick="quickAsk('Pos 5 Abaddon build')">
           🛡️ Pos 5 Abaddon build
-        </div>
-        <div class="chip" onclick="quickAsk('What changed in the latest Dota 2 patch?')">
-          📜 Latest patch changes
         </div>
       </div>
 
@@ -500,6 +632,41 @@
       }).join('');
     }
 
+    function renderSkillTalentNeutralHtml(v) {
+      const sb = v.skill_build || {};
+      const maxOrder = sb.max_order || [];
+      const first6 = sb.first_6_levels || [];
+      const talents = v.talents || [];
+      const neutrals = v.neutral_items || {};
+
+      let html = `<div class="skill-panel">`;
+      if (maxOrder.length) {
+        html += `<div><div class="bc-phase-label">Max Priority & First 6 Levels</div><div class="skill-row" style="margin-bottom:0.4rem;">` +
+          maxOrder.map((s, idx) => `${idx > 0 ? '<span style="color:var(--text-muted)">›</span>' : ''}<span class="skill-chip"><span class="slot-badge">${escapeHtml(s.slot)}</span>${s.icon ? `<img src="${escapeHtml(s.icon)}" alt="" onerror="this.style.display='none'">` : ''}<span>${escapeHtml(s.name)}</span></span>`).join('') +
+          `</div><div class="skill-row">` +
+          first6.map(s => `<span class="skill-chip" title="Level ${escapeHtml(s.level)}: ${escapeHtml(s.name)}"><span style="font-size:0.65rem;color:var(--text-muted)">L${escapeHtml(s.level)}</span>${s.icon ? `<img src="${escapeHtml(s.icon)}" alt="" onerror="this.style.display='none'">` : ''}<span class="slot-badge">${escapeHtml(s.slot)}</span></span>`).join('') +
+          `</div></div>`;
+      }
+      if (talents.length) {
+        html += `<div><div class="bc-phase-label">Talents (Lvl 10 – 25)</div><div class="tal-grid">` +
+          talents.map(row => {
+            const opts = (row.choices || []).map(c => {
+              const stat = c.win_rate != null ? `${escapeHtml(c.win_rate)}% WR • ${escapeHtml(c.pick_pct ?? '')}%` : '';
+              return `<div class="tal-opt ${c.recommended ? 'rec' : ''}"><span>${escapeHtml(c.name)}</span><span class="tal-stat">${stat}</span></div>`;
+            }).join('');
+            return `<div class="tal-row"><div class="tal-lvl">${escapeHtml(row.level)}</div>${opts}</div>`;
+          }).join('') + `</div></div>`;
+      }
+      const neuKeys = ['1', '2', '3', '4', '5'].filter(t => (neutrals[t] || []).length > 0);
+      if (neuKeys.length) {
+        html += `<div><div class="bc-phase-label">Top Neutral Artifacts (Tier 1 – 5)</div><div class="neu-grid">` +
+          neuKeys.map(t => `<div class="neu-tier"><div style="font-size:0.65rem;color:var(--accent-gold);font-weight:700;margin-bottom:0.25rem;">TIER ${escapeHtml(t)}</div><div class="bc-items">${renderPhaseItems(neutrals[t])}</div></div>`).join('') +
+          `</div></div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
     function createBuildCardElement(card) {
       const wrapper = document.createElement('div');
       wrapper.className = 'build-card';
@@ -550,14 +717,22 @@
           <div class="bc-badges">${patchPill}${wrBadge}</div>
         </div>
         ${tabsHtml}
+        <div class="bc-subtabs">
+          <button type="button" class="bc-subtab active" data-mode="items">🛒 Item Build</button>
+          <button type="button" class="bc-subtab" data-mode="skills">⚡ Skills, Talents &amp; Neutrals</button>
+        </div>
         <div class="bc-phases"></div>
+        <div class="bc-skill-wrap" style="display:none;"></div>
         ${countersHtml}
       `;
 
       const phasesContainer = wrapper.querySelector('.bc-phases');
+      const skillWrap = wrapper.querySelector('.bc-skill-wrap');
       const activeRoleEl = wrapper.querySelector('.bc-active-role');
+      let currentVIdx = 0;
 
       function showVariant(vIdx) {
+        currentVIdx = vIdx;
         const v = variants[vIdx] || variants[0];
         if (!v || !v.phases) return;
         if (activeRoleEl) activeRoleEl.textContent = v.name || '';
@@ -573,6 +748,7 @@
             <div class="bc-items">${renderPhaseItems(list)}</div>
           </div>
         `).join('');
+        skillWrap.innerHTML = renderSkillTalentNeutralHtml(v);
       }
 
       showVariant(0);
@@ -583,7 +759,102 @@
           showVariant(Number(btn.dataset.vidx || 0));
         });
       });
+      wrapper.querySelectorAll('.bc-subtab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          wrapper.querySelectorAll('.bc-subtab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.dataset.mode;
+          phasesContainer.style.display = mode === 'items' ? 'grid' : 'none';
+          skillWrap.style.display = mode === 'skills' ? 'block' : 'none';
+        });
+      });
 
+      return wrapper;
+    }
+
+    function createDraftCardElement(card) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'build-card';
+      const alliesHtml = (card.allies || []).map(a => `<span class="draft-pick-chip"><img src="${escapeHtml(a.hero_icon)}" alt="">${escapeHtml(a.hero_name)}</span>`).join('') || '<span style="font-size:0.74rem;color:var(--text-muted)">None</span>';
+      const enemiesHtml = (card.enemies || []).map(e => `<span class="draft-pick-chip"><img src="${escapeHtml(e.hero_icon)}" alt="">${escapeHtml(e.hero_name)}</span>`).join('') || '<span style="font-size:0.74rem;color:var(--text-muted)">None</span>';
+      const enemyNames = (card.enemies || []).map(e => e.hero_name);
+
+      const recsHtml = (card.recommendations || []).map(rec => `
+        <div class="draft-rec-row">
+          <div class="bc-hero">
+            <span class="tier-badge tier-S">#${escapeHtml(rec.rank)}</span>
+            <img src="${escapeHtml(rec.hero_icon)}" alt="">
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;color:#fff;">${escapeHtml(rec.hero_name)} <span style="font-size:0.74rem;color:var(--emerald);">${escapeHtml(rec.base_wr)}% WR</span></div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">${escapeHtml((rec.reasons || []).join(' • '))}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+            <span class="bc-pill gold">Score ${escapeHtml(rec.draft_score)}</span>
+            <span class="bc-pill">Vs ${rec.counter_delta >= 0 ? '+' : ''}${escapeHtml(rec.counter_delta)}%</span>
+            <span class="bc-pill">With ${rec.synergy_delta >= 0 ? '+' : ''}${escapeHtml(rec.synergy_delta)}%</span>
+            <button type="button" class="draft-btn go draft-build-btn" data-hero="${escapeHtml(rec.hero_name)}">Counter Build →</button>
+          </div>
+        </div>
+      `).join('');
+
+      wrapper.innerHTML = `
+        <div class="bc-header">
+          <div class="bc-hero-title">🎯 Top Last-Pick Recommendations — ${escapeHtml(card.role || '')}</div>
+          <span class="bc-pill gold">Patch ${escapeHtml(card.patch || '')}</span>
+        </div>
+        <div class="draft-sides">
+          <div class="draft-side-box"><div style="font-size:0.66rem;color:var(--emerald);font-weight:700;">ALLIES</div>${alliesHtml}</div>
+          <div class="draft-side-box"><div style="font-size:0.66rem;color:#f87171;font-weight:700;">ENEMIES</div>${enemiesHtml}</div>
+        </div>
+        ${recsHtml}
+      `;
+      wrapper.querySelectorAll('.draft-build-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const vsPart = enemyNames.length ? ` against ${enemyNames.join(', ')}` : '';
+          quickAsk(`What should I buy on ${btn.dataset.hero} (${card.role})${vsPart}?`);
+        });
+      });
+      return wrapper;
+    }
+
+    function createMatchCardElement(card) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'build-card';
+      const st = card.stats || {};
+      const isWin = card.result === 'Victory';
+      const lh10Html = st.lh10 != null ? `${escapeHtml(st.lh10)} CS@10m (Imm ${escapeHtml(st.lh10_bench)})` : `${escapeHtml(st.last_hits)}/${escapeHtml(st.denies)} LH/DN`;
+      const timings = card.item_timings || [];
+      const itemsHtml = timings.length
+        ? timings.map(it => {
+            const deltaTxt = it.delta_min != null ? ` (${it.delta_min >= 0 ? '+' : ''}${escapeHtml(it.delta_min)}m vs Imm)` : '';
+            return `<span class="item-chip">${it.icon ? `<img src="${escapeHtml(it.icon)}" alt="">` : ''}<span>${escapeHtml(it.name)}</span><span class="item-min">${escapeHtml(it.bought_min)}m${deltaTxt}</span></span>`;
+          }).join('')
+        : renderPhaseItems(card.final_items || []);
+      const pointsHtml = (card.coaching_points || []).map(pt => `<div style="font-size:0.78rem;color:#e2e8f0;">• ${escapeHtml(pt)}</div>`).join('');
+
+      wrapper.innerHTML = `
+        <div class="bc-header">
+          <div class="bc-hero">
+            ${card.hero_icon ? `<img src="${escapeHtml(card.hero_icon)}" alt="">` : ''}
+            <div>
+              <div class="bc-hero-title">${escapeHtml(card.hero_name)} (${escapeHtml(card.role || '')}) — ${escapeHtml(st.kda || '')}</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);">Match ${escapeHtml(card.match_id)} • ${escapeHtml(card.duration || '')}</div>
+            </div>
+          </div>
+          <div class="bc-badges">
+            <span class="bc-pill ${isWin ? 'wr' : 'gold'}">${escapeHtml(card.result || '')}</span>
+          </div>
+        </div>
+        <div class="bench-grid">
+          <div class="bench-box"><div class="bench-sub">GPM vs Imm</div><div class="bench-val">${escapeHtml(st.gpm)}</div><div class="bench-sub">Imm avg ${escapeHtml(st.gpm_bench)}</div></div>
+          <div class="bench-box"><div class="bench-sub">XPM vs Imm</div><div class="bench-val">${escapeHtml(st.xpm)}</div><div class="bench-sub">Imm avg ${escapeHtml(st.xpm_bench)}</div></div>
+          <div class="bench-box"><div class="bench-sub">Lane / Farm</div><div class="bench-val">${Number(st.net_worth || 0).toLocaleString()}</div><div class="bench-sub">${lh10Html}</div></div>
+          <div class="bench-box"><div class="bench-sub">Damage</div><div class="bench-val">${Number(st.hero_damage || 0).toLocaleString()}</div><div class="bench-sub">Tower ${Number(st.tower_damage || 0).toLocaleString()}</div></div>
+        </div>
+        <div><div class="bc-phase-label">${timings.length ? 'Item Timings vs Immortal Benchmark' : 'Final Inventory'}</div><div class="bc-items">${itemsHtml}</div></div>
+        <div class="bc-phase">${pointsHtml}</div>
+      `;
       return wrapper;
     }
 
@@ -598,8 +869,14 @@
       const stack = document.createElement('div');
       stack.className = 'msg-stack';
 
-      if (!isUser && card && card.variants && card.variants.length > 0) {
-        stack.appendChild(createBuildCardElement(card));
+      if (!isUser && card) {
+        if (card.card_type === 'draft_recommendations') {
+          stack.appendChild(createDraftCardElement(card));
+        } else if (card.card_type === 'match_analysis') {
+          stack.appendChild(createMatchCardElement(card));
+        } else if (card.variants && card.variants.length > 0) {
+          stack.appendChild(createBuildCardElement(card));
+        }
       }
 
       const bubble = document.createElement('div');
@@ -752,6 +1029,102 @@
     });
 
     loadTierList('ALL');
+
+    // Interactive 5v5 Draft Picker state & handlers
+    const toggleDraftBtn = document.getElementById('toggleDraftBtn');
+    const draftBar = document.getElementById('draftBar');
+    const draftRole = document.getElementById('draftRole');
+    const draftHeroInput = document.getElementById('draftHeroInput');
+    const heroCatalogList = document.getElementById('heroCatalogList');
+    const allySlots = document.getElementById('allySlots');
+    const enemySlots = document.getElementById('enemySlots');
+    const allyCount = document.getElementById('allyCount');
+    const enemyCount = document.getElementById('enemyCount');
+
+    let heroCatalog = [];
+    let draftAllies = [];
+    let draftEnemies = [];
+
+    toggleDraftBtn.addEventListener('click', () => {
+      draftBar.classList.toggle('open');
+    });
+
+    async function loadHeroCatalog() {
+      try {
+        const res = await fetch('/heroes/catalog');
+        if (!res.ok) return;
+        heroCatalog = await res.json();
+        heroCatalogList.innerHTML = heroCatalog.map(h => `<option value="${escapeHtml(h.name)}">`).join('');
+      } catch (e) {}
+    }
+
+    function findCatalogHero(name) {
+      const q = (name || '').trim().toLowerCase();
+      if (!q) return null;
+      return heroCatalog.find(h => h.name.toLowerCase() === q) || heroCatalog.find(h => h.name.toLowerCase().includes(q));
+    }
+
+    function renderDraftSlots() {
+      allyCount.textContent = draftAllies.length;
+      enemyCount.textContent = draftEnemies.length;
+      allySlots.innerHTML = draftAllies.map((h, i) => `<span class="draft-pick-chip"><img src="${escapeHtml(h.icon)}" alt="">${escapeHtml(h.name)}<button type="button" class="draft-rm" data-side="ally" data-idx="${i}">×</button></span>`).join('');
+      enemySlots.innerHTML = draftEnemies.map((h, i) => `<span class="draft-pick-chip"><img src="${escapeHtml(h.icon)}" alt="">${escapeHtml(h.name)}<button type="button" class="draft-rm" data-side="enemy" data-idx="${i}">×</button></span>`).join('');
+      document.querySelectorAll('.draft-rm').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          if (btn.dataset.side === 'ally') draftAllies.splice(idx, 1);
+          else draftEnemies.splice(idx, 1);
+          renderDraftSlots();
+        });
+      });
+    }
+
+    function addHeroToSide(side) {
+      const hero = findCatalogHero(draftHeroInput.value);
+      if (!hero) return;
+      const already = draftAllies.some(x => x.id === hero.id) || draftEnemies.some(x => x.id === hero.id);
+      if (already) return;
+      if (side === 'ally' && draftAllies.length < 4) draftAllies.push(hero);
+      if (side === 'enemy' && draftEnemies.length < 5) draftEnemies.push(hero);
+      draftHeroInput.value = '';
+      renderDraftSlots();
+    }
+
+    document.getElementById('addAllyBtn').addEventListener('click', () => addHeroToSide('ally'));
+    document.getElementById('addEnemyBtn').addEventListener('click', () => addHeroToSide('enemy'));
+    document.getElementById('clearDraftBtn').addEventListener('click', () => {
+      draftAllies = [];
+      draftEnemies = [];
+      renderDraftSlots();
+    });
+
+    document.getElementById('runDraftBtn').addEventListener('click', async () => {
+      const roleLabel = draftRole.options[draftRole.selectedIndex].text;
+      const alliesNames = draftAllies.map(h => h.name);
+      const enemiesNames = draftEnemies.map(h => h.name);
+      const promptTxt = `5v5 Last-Pick (${roleLabel}): Allies [${alliesNames.join(', ') || 'None'}] vs Enemies [${enemiesNames.join(', ') || 'None'}]`;
+      appendMessage(promptTxt, true);
+      appendTypingIndicator();
+      try {
+        const res = await fetch('/draft/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ role: draftRole.value, allies: alliesNames, enemies: enemiesNames })
+        });
+        removeTypingIndicator();
+        const card = await res.json();
+        const topSummary = (card.recommendations || []).map(r => `#${r.rank} ${r.hero_name} (${r.draft_score})`).join(', ');
+        const replyTxt = `Top ${roleLabel} picks based on live STRATZ synergy & counter data: ${topSummary}. Click Counter Build on any hero for an adapted 4-phase item build.`;
+        appendMessage(replyTxt, false, card);
+        chatHistory.push({ role: 'user', content: promptTxt });
+        chatHistory.push({ role: 'assistant', content: replyTxt });
+      } catch (err) {
+        removeTypingIndicator();
+        appendMessage(`⚠️ Unable to compute draft recommendations: ${err.message}`, false);
+      }
+    });
+
+    loadHeroCatalog();
   </script>
 </body>
 </html>

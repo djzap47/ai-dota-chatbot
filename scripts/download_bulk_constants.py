@@ -12,7 +12,7 @@ import requests
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "app" / "data"
 CDN_BASE = "https://unpkg.com/dotaconstants/build"
-FILES = ("heroes.json", "items.json", "abilities.json", "hero_abilities.json", "aghs_desc.json")
+FILES = ("heroes.json", "items.json", "abilities.json", "ability_ids.json", "hero_abilities.json", "aghs_desc.json")
 
 
 def main() -> None:

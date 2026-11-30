@@ -27,11 +27,11 @@
 ## What it does
 
 - **Zero-touch live Immortal builds & auto-patch detection.** `LiveDotaEngine` (`app/services/live_dota.py`) polls Valve's official patch feed every 30 minutes, hot-reloads hero/item catalogs when new patches release, and clusters real-time STRATZ Divine/Immortal role-specific item paths (Positions 1–5) with purchase minute timings and automatic multi-build splits (e.g. `Battle Fury` vs `Mjollnir`).
-- **Multi-turn memory & situational draft counter-itemizer.** Follow-up questions retain conversation context across turns and dynamically inspect enemy heroes' abilities (evasion, breakable passives, BKB-piercing lockdown, dispellable silences, high sustain, illusions) plus live STRATZ matchup win rates to recommend counter-items.
-- **Visual Pro-Tracker Web UI.** Renders inline visual build cards with official Valve hero/item icons, `~Xm` timing badges, multi-variant tabs, situational enemy counter strips, and a live Position 1–5 Immortal Meta Tier List sidebar.
-- **Live Valve hero, item, and patch intelligence.** Fetches up-to-date abilities, cooldowns, Aghanim's Scepter/Shard upgrades, exact numeric Talent Trees, item crafting recipes, removed-item notices, and official patch notes, backed by offline bundled datasets.
-- **Hybrid Dota mechanics retrieval.** Combines keyword matching with 768-dimensional pgvector semantic search in PostgreSQL for lane economy, dispel/BKB interactions, and high-MMR itemization theory. Keyword search remains available when embeddings fail.
-- **Three ways to use it.** A browser interface, a documented REST API, and a multi-turn terminal client (`bot.py`) share the same agent pipeline.
+- **Complete build cards: Skill Orders, Talents & Tier 1–5 Neutrals.** Every hero build card includes live Divine/Immortal ability max priority, Level 1–6 leveling order with Valve icons, Level 10–25 Talent pick & win rates, and role-scored Tier 1–5 Neutral artifacts.
+- **Interactive 5v5 Draft Picker & Last-Pick Recommender.** Pick up to 4 allies, 5 enemies, and your role (`Pos 1`–`Pos 5`) in the collapsible Draft Bar (or ask in chat) to rank the Top 5 last-pick heroes using live STRATZ `with` synergy + `vs` counter matrices and draft mechanics.
+- **Personal Match ID & Steam Friend ID Post-Game Coach.** Paste any Match ID or Steam Friend ID (e.g. `"Analyze match 9111239590"`) to compare GPM, XPM, 10-minute CS, item purchase timings, and enemy counter-items directly against Immortal benchmarks on a visual Post-Game Report Card.
+- **Multi-turn memory & Supabase serverless L2 cache.** Follow-up questions retain conversation context across turns, while `live_api_cache` in PostgreSQL caches STRATZ/Valve/OpenDota payloads across serverless cold starts.
+- **Hybrid Dota mechanics retrieval & Pro-Tracker Web UI.** Combines keyword search with 768-dimensional pgvector retrieval alongside a live pure-Immortal Ranked (`~48–60h`) Position 1–5 Meta Tier List sidebar, REST API, and CLI (`bot.py`).
 
 The checked-in Patch 7.42a offline fallback snapshot contains **127 heroes**, **181 build variants**, **166 item documents**, and **8 mechanics and patch guides** (**428 indexed documents** in total).
 
@@ -41,11 +41,11 @@ Open the [live demo](https://ai-dota-chatbot.vercel.app/) and try:
 
 | Ask | Explore |
 | --- | --- |
-| “What should I buy on Faceless Void?” | Multi-variant Immortal builds (`Battle Fury` vs `Mjollnir`) with visual item cards |
+| “What should I buy on Faceless Void?” | Multi-variant Immortal builds, Skill Order, Talents & Neutrals |
 | “What if I'm playing against Axe, Silencer, and Phantom Assassin?” | Multi-turn follow-up draft adaptation & counter-itemization |
-| “Pos 5 Abaddon build” | Role-locked support economy and realistic item timings |
-| “What does Aghanim's Scepter do on Anti-Mage?” | Live Valve ability, Scepter/Shard, and numeric talent lookup |
-| “What changed in Patch 7.42a and what replaced Khanda?” | Official live patch notes and removed/new item tracking |
+| “Who should I last-pick Pos 1 with Magnus and Lion vs PL, Puck, and Timber?” | Live 5v5 synergy & counter Last-Pick Recommender |
+| “Analyze match 9111239590” | Post-Game Coaching Report vs Immortal timings & GPM/XPM |
+| “Pos 5 Abaddon build” | Role-locked support economy, skills, and neutral artifacts |
 
 Both the web chat and terminal client maintain rolling session history so follow-up questions remember your hero and role; click **Clear Memory** (or type `clear` in `bot.py`) to start a fresh draft context.
 
@@ -152,8 +152,10 @@ For terminal chat, run `python bot.py` in a separate terminal with the environme
 | `GET` | `/` | Interactive web chat, visual build cards, and Immortal Meta Tier List |
 | `GET` | `/api/info` | API metadata and available routes |
 | `GET` | `/health` | Database connectivity status |
-| `POST` | `/chat` | Multi-turn chat (`message` + optional `history`); returns `reply`, `status`, and optional visual `card` |
-| `GET` | `/meta/tier-list?position=ALL&limit=12` | Live Divine/Immortal S/A/B meta tier list (`ALL`, `POSITION_1`..`POSITION_5`, or role names) |
+| `POST` | `/chat` | Multi-turn chat (`message` + optional `history`); returns `reply`, `status`, and optional visual `card` (`hero_build`, `draft_recommendations`, `match_analysis`) |
+| `GET` | `/heroes/catalog` | Hero list (`id`, `name`, `icon`) for the 5v5 Draft Picker |
+| `POST` | `/draft/recommend` | Rank Top 5 last-pick heroes for `role`, `allies`, and `enemies` |
+| `GET` | `/meta/tier-list?position=ALL&limit=12` | Live pure-Immortal Ranked S/A/B meta tier list (`ALL`, `POSITION_1`..`POSITION_5`, or role names) |
 | `GET` | `/heroes/top?limit=10` | Highest stored hero win rates on the latest sync date; limit 1–100 |
 | `POST` | `/scraper/run` | Fetch and store daily STRATZ hero statistics |
 | `GET` | `/api/cron` | Scheduled daily STRATZ statistics sync |
@@ -193,7 +195,7 @@ Chat accepts up to 2,000 characters per message, up to 12 history turns, and a 1
 
 ## Upgrade an existing installation
 
-1. Run [migrations/001_security.sql](migrations/001_security.sql) in the Supabase SQL Editor **before deploying** if upgrading an older schema. New installations already include these definitions in [schema.sql](schema.sql).
+1. Run [migrations/001_security.sql](migrations/001_security.sql) and [migrations/002_live_api_cache.sql](migrations/002_live_api_cache.sql) in the Supabase SQL Editor **before deploying** if upgrading an older schema. New installations already include these definitions in [schema.sql](schema.sql).
 2. Install pinned dependencies with `python -m pip install -r requirements.txt`, verify `.env` against [.env.example](.env.example), and redeploy.
 3. Optionally run `python scripts/bulk_ingest_all_dota_knowledge.py` locally if you change `EMBEDDING_MODEL` or update `app/data/game_mechanics.json`.
 

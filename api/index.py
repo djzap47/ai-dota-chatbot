@@ -23,6 +23,7 @@ from app.models import HeroStat
 from app.schemas import (
     ChatRequest,
     ChatResponse,
+    DraftRecommendRequest,
     HeroStatItem,
     ScraperResponse,
     HealthResponse
@@ -94,6 +95,8 @@ def api_info():
         "endpoints": {
             "web_ui": "GET /",
             "chat": "POST /chat",
+            "draft_recommend": "POST /draft/recommend",
+            "heroes_catalog": "GET /heroes/catalog",
             "meta_tier_list": "GET /meta/tier-list",
             "top_heroes": "GET /heroes/top",
             "health": "GET /health",
@@ -162,6 +165,31 @@ async def get_meta_tier_list(
     """
     from app.services.live_dota import live_engine
     return await asyncio.to_thread(live_engine.fetch_immortal_tier_list, position, limit)
+
+
+@app.get("/heroes/catalog", tags=["Draft"])
+def get_heroes_catalog():
+    """Lightweight hero catalog (id, localized name, portrait URL) for draft pickers."""
+    from app.services.live_dota import live_engine
+    heroes = [
+        {"id": hid, "name": h["localized_name"], "icon": live_engine.hero_icon_url(hid)}
+        for hid, h in live_engine.hero_by_id.items()
+    ]
+    heroes.sort(key=lambda x: x["name"])
+    return heroes
+
+
+@app.post("/draft/recommend", tags=["Draft"])
+async def draft_recommend(request: DraftRecommendRequest):
+    """Rank Top 5 last-pick hero recommendations for a 5v5 draft using live STRATZ synergy & counter matrices."""
+    from app.services.live_dota import live_engine
+    return await asyncio.to_thread(
+        live_engine.recommend_last_pick,
+        request.role,
+        request.allies,
+        request.enemies,
+        5,
+    )
 
 
 @app.get("/heroes/top", response_model=List[HeroStatItem], tags=["Stats"])

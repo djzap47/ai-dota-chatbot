@@ -50,17 +50,25 @@ CREATE TABLE IF NOT EXISTS public.chat_request_limits (
     window_start TIMESTAMPTZ NOT NULL,
     request_count INTEGER NOT NULL CHECK (request_count > 0)
 );
+CREATE TABLE IF NOT EXISTS public.live_api_cache (
+    cache_key TEXT PRIMARY KEY,
+    payload JSONB NOT NULL,
+    expires_at TIMESTAMPTZ NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX IF NOT EXISTS live_api_cache_expires_idx ON public.live_api_cache (expires_at);
 ALTER TABLE public.heroes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.hero_stats ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.hero_documents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.chat_request_limits ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.live_api_cache ENABLE ROW LEVEL SECURITY;
 -- The backend connects as the database owner. Browser roles need no table access.
 DO $$
 DECLARE client_role TEXT;
 BEGIN
     FOREACH client_role IN ARRAY ARRAY['anon', 'authenticated'] LOOP
         IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = client_role) THEN
-            EXECUTE format('REVOKE ALL ON TABLE public.heroes, public.hero_stats, public.hero_documents, public.chat_request_limits FROM %I', client_role);
+            EXECUTE format('REVOKE ALL ON TABLE public.heroes, public.hero_stats, public.hero_documents, public.chat_request_limits, public.live_api_cache FROM %I', client_role);
         END IF;
     END LOOP;
 END $$;

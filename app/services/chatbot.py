@@ -85,9 +85,9 @@ def get_live_hero_build(
 ) -> str:
     """
     Fetch real-time Divine/Immortal role-specific item builds, purchase minute timings,
-    build path clusters (e.g. Mjollnir vs Battle Fury), and situational counter-items
-    against enemy_heroes for any Dota 2 hero on the current patch.
-    Always call this tool whenever the user asks what items to buy/build on a hero or how to itemize against enemies.
+    skill leveling priority (Lvl 1-6 + max order), Level 10-25 talent win/pick rates,
+    Tier 1-5 neutral items, and situational counter-items against enemy_heroes.
+    Always call this tool whenever the user asks what items, skills, talents, or neutrals to take on a hero.
     """
     from app.services.live_dota import live_engine
     data = live_engine.fetch_live_hero_build(hero_name, role=role or None, enemy_heroes=enemy_heroes or None)
@@ -97,6 +97,7 @@ def get_live_hero_build(
     box = _card_box.get()
     if isinstance(box, dict):
         box["card"] = {
+            "card_type": "hero_build",
             "hero_name": data["hero_name"],
             "hero_icon": data["hero_icon"],
             "patch": data["patch"],
@@ -108,6 +109,9 @@ def get_live_hero_build(
                     "win_rate": v.get("win_rate"),
                     "pick_share": v.get("pick_share"),
                     "phases": v["phases_rich"],
+                    "skill_build": v.get("skill_build") or {},
+                    "talents": v.get("talents") or [],
+                    "neutral_items": v.get("neutral_items") or {},
                 }
                 for v in data["variants"]
             ],
@@ -129,6 +133,25 @@ def get_live_hero_build(
             f"• Mid Game: {v['mid']}\n"
             f"• Late Game: {v['late']}"
         )
+    v0 = data["variants"][0] if data["variants"] else {}
+    sb = v0.get("skill_build") or {}
+    if sb.get("max_order"):
+        max_str = " > ".join(f"{x['slot']} ({x['name']})" for x in sb["max_order"])
+        lvl6_str = " -> ".join(f"L{x['level']}:{x['slot']}" for x in sb.get("first_6_levels", []))
+        lines.append(f"\nSkill Build ({v0.get('name', 'Primary')}): Max Priority: {max_str}" + (f" | Lvl 1-6: {lvl6_str}" if lvl6_str else ""))
+    if v0.get("talents"):
+        tal_parts = []
+        for row in v0["talents"]:
+            rec = next((c for c in row["choices"] if c.get("recommended")), row["choices"][0] if row["choices"] else None)
+            if rec:
+                wr_s = f" ({rec['win_rate']}% WR, {rec['pick_pct']}% pick)" if rec.get("win_rate") else ""
+                tal_parts.append(f"Lvl {row['level']}: {rec['name']}{wr_s}")
+        if tal_parts:
+            lines.append("Recommended Talents: " + " | ".join(tal_parts))
+    if v0.get("neutral_items"):
+        neu_parts = [f"T{t}: {', '.join(x['name'] for x in v0['neutral_items'][t])}" for t in ("1", "2", "3", "4", "5") if v0["neutral_items"].get(t)]
+        if neu_parts:
+            lines.append("Neutral Items: " + " | ".join(neu_parts))
     if data.get("counter_adaptations"):
         lines.append("\nSITUATIONAL ENEMY DRAFT COUNTER-ITEMIZATION:")
         for ca in data["counter_adaptations"]:
@@ -220,6 +243,65 @@ def get_latest_patch_notes(version: str = "", hero_name: str = "") -> str:
     return "\n\n".join(parts)
 
 
+@tool
+def recommend_last_pick(
+    role: str = "Pos 1",
+    ally_heroes: Optional[List[str]] = None,
+    enemy_heroes: Optional[List[str]] = None,
+) -> str:
+    """
+    Recommend the Top 5 heroes to pick in a specific role (Pos 1-5) given allied and enemy heroes,
+    combining live STRATZ synergy/counter win rates and draft mechanics (catch, AoE clear, saves, Break).
+    """
+    from app.services.live_dota import live_engine
+    data = live_engine.recommend_last_pick(role=role, ally_heroes=ally_heroes, enemy_heroes=enemy_heroes, top_n=5)
+    box = _card_box.get()
+    if isinstance(box, dict):
+        box["card"] = data
+
+    allies_str = ", ".join(a["hero_name"] for a in data.get("allies", [])) or "None"
+    enemies_str = ", ".join(e["hero_name"] for e in data.get("enemies", [])) or "None"
+    lines = [f"5v5 DRAFT LAST-PICK RECOMMENDATIONS — {data['role']} (Patch {data['patch']})", f"Allies: {allies_str} | Enemies: {enemies_str}"]
+    for rec in data.get("recommendations", []):
+        lines.append(
+            f"#{rec['rank']} {rec['hero_name']} — Draft Score: {rec['draft_score']} "
+            f"(Base {rec['base_wr']}% WR, Counters {rec['counter_delta']:+.1f}%, Synergy {rec['synergy_delta']:+.1f}%) | "
+            + "; ".join(rec.get("reasons", []))
+        )
+    return "\n".join(lines)
+
+
+@tool
+def analyze_player_match(match_or_player_id: str, hero_name: str = "") -> str:
+    """
+    Analyze a finished Dota 2 match by Match ID (e.g. '9111239590') or Steam Friend/Account ID,
+    comparing KDA, GPM/XPM, 10-minute CS, item timings, and enemy counter-items against Immortal benchmarks.
+    """
+    from app.services.live_dota import live_engine
+    data = live_engine.analyze_match(match_or_player_id, hero_hint=hero_name or None)
+    if "error" in data:
+        return data["error"]
+
+    box = _card_box.get()
+    if isinstance(box, dict):
+        box["card"] = data
+
+    st = data["stats"]
+    timings_txt = ", ".join(
+        f"{t['name']} @ {t['bought_min']}m" + (f" (Imm avg ~{t['immortal_avg_min']}m)" if t.get("immortal_avg_min") else "")
+        for t in data.get("item_timings", [])
+    ) or ", ".join(it["name"] for it in data.get("final_items", []))
+    enemies_txt = ", ".join(e["hero_name"] for e in data.get("enemies", []))
+    return (
+        f"POST-GAME COACHING REPORT — Match {data['match_id']} ({data['result']}, {data['duration']})\n"
+        f"Hero: {data['hero_name']} ({data['role']}) | KDA: {st['kda']} | GPM: {st['gpm']} (Imm {st['gpm_bench']}) | "
+        f"XPM: {st['xpm']} (Imm {st['xpm_bench']}) | Net Worth: {st['net_worth']:,} | LH/DN: {st['last_hits']}/{st['denies']}"
+        + (f" | 10m CS: {st['lh10']} (Imm {st['lh10_bench']})" if st.get("lh10") is not None else "")
+        + f"\nEnemies: {enemies_txt}\nItems/Timings: {timings_txt}\nCoaching Takeaways:\n"
+        + "\n".join(f"• {pt}" for pt in data.get("coaching_points", []))
+    )
+
+
 DOTA_TOOLS = [
     get_live_hero_build,
     get_hero_abilities_and_patch_info,
@@ -227,6 +309,8 @@ DOTA_TOOLS = [
     get_item_recipe_and_mechanics,
     get_immortal_meta_tier_list,
     get_latest_patch_notes,
+    recommend_last_pick,
+    analyze_player_match,
 ]
 TOOL_MAP = {t.name: t for t in DOTA_TOOLS}
 
@@ -239,11 +323,12 @@ def build_system_prompt() -> str:
     return f"""You are a 7000+ MMR Immortal Dota 2 player and analyst (Active Patch: {patch}). Give simple, accurate, direct answers with zero fluff.
 
 LIVE TOOLS & GROUNDING:
-- Always call the appropriate live tool (`get_live_hero_build`, `get_hero_abilities_and_patch_info`, `get_hero_counters_and_matchups`, `get_item_recipe_and_mechanics`, `get_immortal_meta_tier_list`, `get_latest_patch_notes`) to ground answers in real-time Divine/Immortal match data and official Valve patch feeds.
+- Always call the appropriate live tool (`get_live_hero_build`, `recommend_last_pick`, `analyze_player_match`, `get_hero_abilities_and_patch_info`, `get_hero_counters_and_matchups`, `get_item_recipe_and_mechanics`, `get_immortal_meta_tier_list`, `get_latest_patch_notes`) to ground answers in real-time Divine/Immortal match data and official Valve patch feeds.
 - Use conversation history to resolve follow-up questions (e.g. if the user previously asked about Faceless Void and follows up with "what if they have Silencer and PA?", call `get_live_hero_build` for Faceless Void with `enemy_heroes=["Silencer", "Phantom Assassin"]`).
+- Use `recommend_last_pick` when the user asks who to pick in a draft; use `analyze_player_match` when the user shares a Match ID or Steam Friend/Account ID.
 - Apply high-MMR understanding of lane economy, farm priority (Positions 1 to 5), purchase timings, dispels, and power spikes.
 - Never mention hero facets (removed mechanic).
-- Only cite win rates or match counts when asked about stats/meta or when summarizing matchup threats.
+- Only cite win rates or match counts when asked about stats/meta, drafts, match reviews, or talents.
 
 RESPONSE FORMAT FOR HERO BUILDS:
 - Structure every build strictly into the 4 game phases using full official item names (do not append `(~Xm)` minute tags in the text bullets):
@@ -253,7 +338,7 @@ RESPONSE FORMAT FOR HERO BUILDS:
   • Late Game: [items]
 - Single Build or Role-Specific Query: When one role/build applies or a specific role was requested, output ONLY the 4 bulleted phases directly with no title header.
 - Multi-Build / Multi-Role Heroes: When no role was specified and the tool returned multiple distinct paths, label each concisely (e.g. `Build 1 (Pos 1 Carry — Mjollnir)` / `Build 2 (Pos 1 Carry — Battle Fury)`).
-- Situational Matchup / Counter-Item Queries: When `enemy_heroes` or draft threats are part of the question, adapt the 4 phases to that draft and add a concise `Situational Adjustments:` bullet list explaining which item counters each enemy threat. For standard build queries without enemies, output ONLY the clean bullet points with zero extra commentary.
+- Skill Order, Talents, Neutrals & Counters: Include `Skill Order:` / `Talents:` / `Neutrals:` text bullets ONLY when the user asks about skills, talents, neutrals, or a full hero guide. Include `Situational Adjustments:` ONLY when `enemy_heroes` or draft threats are part of the question. For standard item build queries, output ONLY the clean 4 item-phase bullets with zero extra commentary.
 
 CURRENT IMMORTAL BRACKET STATS SNAPSHOT:
 {stats_data}

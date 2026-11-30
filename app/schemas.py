@@ -19,6 +19,12 @@ class ChatResponse(BaseModel):
     card: Optional[Dict[str, Any]] = None
 
 
+class DraftRecommendRequest(BaseModel):
+    role: str = Field(default="POSITION_1", max_length=32)
+    allies: List[str] = Field(default_factory=list, max_length=4)
+    enemies: List[str] = Field(default_factory=list, max_length=5)
+
+
 class HeroStatItem(BaseModel):
     hero_id: int
     hero_name: Optional[str] = None
