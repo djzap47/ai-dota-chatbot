@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="AI Dota 2 Tracker API",
-    description="Dota 2 web chat and analytics API powered by Google Gemini, hybrid knowledge retrieval, and STRATZ statistics.",
+    description="Live Dota 2 AI coach, 5v5 draft recommender, match analyzer, and Immortal meta API powered by Google Gemini, STRATZ, Valve, OpenDota, and PostgreSQL/pgvector.",
     version="2.0.0"
 )
 
@@ -101,7 +101,8 @@ def api_info():
             "top_heroes": "GET /heroes/top",
             "health": "GET /health",
             "cron": "GET /api/cron",
-            "manual_scraper": "POST /scraper/run"
+            "manual_scraper": "POST /scraper/run",
+            "sync_meta": "POST /scraper/sync-meta"
         }
     }
 
@@ -280,7 +281,7 @@ async def sync_opendota_meta(
     authorization: Optional[str] = Header(None, description="Bearer <CRON_SECRET>")
 ):
     """
-    Trigger full Bulk Dota 2 Knowledge Ingestion (All Heroes, Abilities, Facets, Talents, Items, Builds).
+    Trigger full Bulk Dota 2 Knowledge Ingestion (Heroes, Abilities, Talents, Items, Builds, Mechanics).
     Can be executed directly from Swagger UI (/docs).
     """
     verify_auth(authorization=authorization)

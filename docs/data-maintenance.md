@@ -6,8 +6,8 @@
 
 At runtime, `LiveDotaEngine` (`app/services/live_dota.py`) keeps hero builds, patch awareness, abilities, matchups, and the Position 1–5 Immortal Meta Tier List up to date automatically:
 
-- **Auto-patch watcher (30m TTL):** Polls Valve's `patchnoteslist` feed. When a new patch is detected, it hot-reloads `dotaconstants`, checks Valve's `herolist` for brand-new heroes, scans official `patchnotes` for newly removed items, and flushes in-memory caches.
-- **Live STRATZ Divine/Immortal clustering (2h TTL):** Queries role-partitioned `itemStartingPurchase`, `itemBootPurchase`, `itemFullPurchase`, `stats(groupByPosition: true)`, and `matchUp` data to compute 4-phase item progressions, minute timings, competing build splits, and tier lists without manual scripts.
+- **Auto-patch watcher (30m TTL):** Polls Valve's `patchnoteslist` feed (`patch_number` + `patch_timestamp`). When a new patch is detected, it hot-reloads `dotaconstants`, checks Valve's `herolist` for brand-new heroes, refreshes active Tier 1–5 neutral items from Valve's `itemlist`, scans official `patchnotes` for newly removed items, and flushes caches.
+- **Live STRATZ & OpenDota intelligence (30m–2h L1+L2 TTL):** Queries pure-Immortal Ranked (`winDay` + `winHour`) role distributions over a fresh `~48–60h` post-patch window, plus role-partitioned `itemStartingPurchase`, `itemBootPurchase`, `itemFullPurchase`, `abilityMaxLevel`, `abilityMinLevel`, `talent`, and `matchUp` (`vs` + `with`) telemetry, alongside OpenDota/STRATZ post-game match analysis.
 - **PostgreSQL & bundled fallback (`app/data/`):** Supabase stores `hero_stats` (refreshed daily by `/api/cron`), `chat_request_limits`, `live_api_cache` (L2 persistent JSONB cache behind `LiveDotaEngine`'s in-memory L1 cache so Vercel cold starts stay fast), and `hero_documents` (used by hybrid pgvector + keyword RAG for general Dota mechanics). The JSON files in `app/data/` also serve as the immediate startup catalog and offline fallback when upstream APIs are unreachable.
 
 ## Bundled snapshot (`app/data/`)
@@ -17,6 +17,7 @@ At runtime, `LiveDotaEngine` (`app/services/live_dota.py`) keeps hero builds, pa
 | `heroes.json` | 127 | Hero identifiers, attributes, roles, and base stats |
 | `hero_abilities.json` | 127 | Ability keys and talent mappings by hero |
 | `abilities.json` | 3,168 | Ability and numeric talent definitions |
+| `ability_ids.json` | 3,208 | Numeric ability/talent ID to canonical key mapping |
 | `aghs_desc.json` | 127 | Aghanim's Scepter and Shard descriptions |
 | `items.json` | 522 | Item constants, components, costs, and recipes |
 | `hero_builds.json` | 127 | 181 offline fallback role and playstyle build variants (4 phases) |
@@ -86,4 +87,4 @@ These optional scripts are standalone CLI utilities and are not required for nor
 | `/meta/tier-list` shows fallback data without win rates | Verify `STRATZ_API_KEY` is set and valid. |
 | Embedding or model errors | Verify `GOOGLE_API_KEY`, `GEMINI_MODEL`, and `EMBEDDING_MODEL` quota/access. |
 | Maintenance routes return HTTP 401 / 503 | Set a non-blank `CRON_SECRET` (503 when unset) and pass `Authorization: Bearer <CRON_SECRET>` (401 on mismatch). |
-| Chat returns HTTP 503 after upgrade | Apply `migrations/001_security.sql` so `chat_request_limits` exists. |
+| Chat returns HTTP 503 after upgrade | Apply `migrations/001_security.sql` and `migrations/002_live_api_cache.sql` in Supabase. |

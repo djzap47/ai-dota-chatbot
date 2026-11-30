@@ -13,6 +13,7 @@ async def chat_loop():
     history: List[Dict[str, str]] = []
     print("=" * 60)
     print("AI Dota 2 Tracker - Interactive Immortal Coach CLI")
+    print("Ask builds, skills/talents, 5v5 draft picks, or paste a Match ID.")
     print("Commands: 'clear' to reset memory, 'exit' / 'quit' to stop.")
     print("=" * 60 + "\n")
 

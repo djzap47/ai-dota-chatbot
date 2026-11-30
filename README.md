@@ -53,19 +53,21 @@ Both the web chat and terminal client maintain rolling session history so follow
 
 ```mermaid
 flowchart LR
-    UI["Web UI + Tier List / REST / CLI"] --> API["FastAPI"]
-    API --> Agent["Gemini Tool-Calling Agent"]
-    Agent --> Live["LiveDotaEngine (TTL Cache)"]
-    Live --> Valve["Valve Datafeed (Auto-Patch, Heroes, Notes)"]
-    Live --> STRATZ_Live["STRATZ GraphQL (Immortal Builds, Matchups, Tiers)"]
+    UI["Web UI + 5v5 Draft Picker + Tier List / REST / CLI"] --> API["FastAPI"]
+    API --> Agent["Gemini Tool-Calling Agent (8 Live Tools)"]
+    API --> Draft["Direct Draft & Tier Endpoints"]
+    Agent --> Live["LiveDotaEngine (L1 + Supabase L2 Cache)"]
+    Draft --> Live
+    Live --> Valve["Valve Datafeed (Auto-Patch, Heroes, Neutrals)"]
+    Live --> STRATZ_Live["STRATZ GraphQL (Immortal Ranked Builds, Talents, Matchups)"]
+    Live --> OpenDota["OpenDota API (Match & Player Replay Analysis)"]
+    Live <--> DB[("Supabase PostgreSQL + pgvector")]
     Agent --> RAG["Hybrid Mechanics RAG + Stats Cache"]
-    RAG --> DB[("Supabase PostgreSQL + pgvector")]
+    RAG --> DB
     STRATZ_Cron["Daily Cron (/api/cron)"] --> DB
-    Data["Bundled JSON Snapshot"] --> Ingest["Bulk Ingestion"]
-    Ingest --> DB
 ```
 
-FastAPI serves the single-page web interface, `/chat`, and `/meta/tier-list` with zero frontend build step. During chat generation, Gemini invokes live tools backed by `LiveDotaEngine` (STRATZ Divine/Immortal role telemetry + official Valve patch feeds) alongside hybrid PostgreSQL mechanics retrieval and cached hero win rates. If external APIs are unreachable or unconfigured, `LiveDotaEngine` falls back cleanly to the bundled datasets in `app/data/`.
+FastAPI serves the single-page web interface, `/chat`, `/draft/recommend`, `/heroes/catalog`, and `/meta/tier-list` with zero frontend build step. During chat generation, Gemini invokes live tools backed by `LiveDotaEngine` (STRATZ Immortal telemetry, official Valve feeds, and OpenDota match logs, backed by L1 memory + `live_api_cache` in Supabase) alongside hybrid PostgreSQL mechanics retrieval. If external APIs are unreachable or unconfigured, `LiveDotaEngine` falls back cleanly to the bundled datasets in `app/data/`.
 
 ## Quick start
 
@@ -122,7 +124,7 @@ Keep `.env` local—Vercel reads its own project environment variables. Copy the
 
 ### 3. Initialize and populate the database
 
-Run [schema.sql](schema.sql) in the Supabase SQL Editor. It enables pgvector, creates `heroes`, `hero_stats`, `hero_documents`, and `chat_request_limits`, adds the vector index, and enables Row-Level Security on backend tables.
+Run [schema.sql](schema.sql) in the Supabase SQL Editor. It enables pgvector, creates `heroes`, `hero_stats`, `hero_documents`, `chat_request_limits`, and `live_api_cache`, adds the HNSW vector index, and enables Row-Level Security on all backend tables.
 
 Then load the bundled Dota mechanics/fallback index and initial hero stats snapshot:
 
@@ -230,14 +232,14 @@ See [docs/data-maintenance.md](docs/data-maintenance.md) for details on live cac
 
 ## Current limits
 
-- Live builds, matchups, and tier lists use TTL caches in `LiveDotaEngine` (30-minute patch checks; 2-hour STRATZ role/build/matchup caches) and fall back to the checked-in `app/data/` snapshot when `STRATZ_API_KEY` or upstream network access is unavailable.
-- Multi-turn conversation memory is session-scoped in the client (`history` payload) rather than persisted in user accounts. There is no Steam login or personal match-history dashboard.
+- `LiveDotaEngine` uses two-level TTL caching (L1 memory + `live_api_cache` JSONB in Supabase): 30-minute patch checks, 30-minute pure-Immortal Ranked (`~48–60h` `winDay` + `winHour`) role/tier distributions, and 2-hour build/matchup caches, falling back to `app/data/` when upstream APIs are unavailable.
+- Match ID and Steam Friend ID post-game coaching reads public match data from OpenDota (with STRATZ fallback); looking up recent games by Steam Friend ID requires `"Expose Public Match Data"` enabled in Dota 2. Multi-turn chat memory is session-scoped (`history` payload) with no Steam OAuth login.
 - Generated answers combine live statistics and ability mechanics with LLM reasoning and are not a gameplay guarantee.
 - The public chat endpoint shares a deployment-wide request budget across visitors; configure provider billing caps separately.
-- `/health` checks PostgreSQL connectivity only; it does not probe Gemini or STRATZ.
+- `/health` checks PostgreSQL connectivity only; it does not probe Gemini, STRATZ, or OpenDota.
 
 ## Credits and license
 
-Game constants and icons come from Valve's Dota 2 data feed, Steam CDN, and [OpenDota's dotaconstants](https://github.com/odota/dotaconstants). Divine/Immortal telemetry comes from [STRATZ](https://stratz.com/).
+Game constants and icons come from Valve's Dota 2 data feed, Steam CDN, and [OpenDota's dotaconstants](https://github.com/odota/dotaconstants). Live Immortal telemetry comes from [STRATZ](https://stratz.com/), and public match/replay lookups use [OpenDota](https://www.opendota.com/).
 
 Project code is available under the [MIT license](LICENSE). Dota 2 is a registered trademark of Valve Corporation. This is an independent community project; third-party game data and assets remain subject to their respective terms.

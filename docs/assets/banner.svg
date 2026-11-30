@@ -21,14 +21,16 @@
   <text x="100" y="54" fill="#e3b675" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3">DOTA 2 / AI ASSISTANT</text>
   <text x="64" y="145" fill="#f4f1ed" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700">Know your hero.</text>
   <text x="64" y="215" fill="#f4f1ed" font-family="Segoe UI, Arial, sans-serif" font-size="56" font-weight="700">Plan your next move.</text>
-  <text x="66" y="266" fill="#a6aab8" font-family="Segoe UI, Arial, sans-serif" font-size="20">Game knowledge meets Immortal bracket statistics.</text>
+  <text x="66" y="266" fill="#a6aab8" font-family="Segoe UI, Arial, sans-serif" font-size="20">Live Immortal builds, 5v5 draft picks, and post-game match coaching.</text>
   <g font-family="Segoe UI, Arial, sans-serif" font-size="13" letter-spacing="1.5" font-weight="600">
     <rect x="64" y="308" width="110" height="34" rx="6" fill="#e63946" fill-opacity="0.12" stroke="#e63946" stroke-opacity="0.4"/>
     <text x="119" y="330" text-anchor="middle" fill="#f28b92">BUILDS</text>
-    <rect x="186" y="308" width="140" height="34" rx="6" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
-    <text x="256" y="330" text-anchor="middle" fill="#c9cbd3">MATCHUPS</text>
-    <rect x="338" y="308" width="174" height="34" rx="6" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
-    <text x="425" y="330" text-anchor="middle" fill="#c9cbd3">IMMORTAL STATS</text>
+    <rect x="186" y="308" width="136" height="34" rx="6" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="254" y="330" text-anchor="middle" fill="#c9cbd3">5V5 DRAFT</text>
+    <rect x="334" y="308" width="156" height="34" rx="6" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="412" y="330" text-anchor="middle" fill="#c9cbd3">MATCH COACH</text>
+    <rect x="502" y="308" width="174" height="34" rx="6" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="589" y="330" text-anchor="middle" fill="#c9cbd3">IMMORTAL META</text>
   </g>
   <g transform="translate(1030 196)">
     <rect x="-115" y="-115" width="230" height="230" rx="12" transform="rotate(45)" fill="#13151e" stroke="#e63946" stroke-opacity="0.35"/>
