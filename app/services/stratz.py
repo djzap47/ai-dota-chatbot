@@ -34,7 +34,7 @@ def fetch_hero_stats() -> dict:
         }
       }
       heroStats {
-        winDay(bracketIds: [IMMORTAL]) {
+        winDay(bracketIds: [IMMORTAL], gameModeIds: [ALL_PICK_RANKED], take: 7) {
           heroId
           day
           winCount
@@ -69,23 +69,32 @@ def fetch_hero_stats() -> dict:
             'roles': roles_str
         }
     
-    # Identify ONLY the most recent recorded day to prevent accumulating multi-day counts
-    latest_day = max((stat['day'] for stat in stats_data if 'day' in stat), default=None)
-    
-    stats_map = {}
+    # Aggregate pure Immortal Ranked All Pick games over the post-patch / last <=7 day window
+    all_days = {stat['day'] for stat in stats_data if 'day' in stat}
+    latest_day = max(all_days, default=None)
+    cutoff_day = latest_day - 6 * 86400 if latest_day is not None else None
+    if latest_day is not None:
+        try:
+            from app.services.live_dota import live_engine
+            live_engine.ensure_fresh_patch()
+            patch_ts = live_engine.active_patch_timestamp or 0
+            if patch_ts > cutoff_day:
+                post_days = [d for d in all_days if d >= patch_ts]
+                cutoff_day = min(post_days) if post_days else max(cutoff_day, patch_ts - (patch_ts % 86400))
+        except Exception:
+            pass
+
+    agg_counts = {}
     for stat in stats_data:
-        # Take ONLY records from the latest recorded day
-        if latest_day is not None and stat.get('day') != latest_day:
+        if cutoff_day is not None and stat.get('day', 0) < cutoff_day:
             continue
-            
         hero_id = stat['heroId']
-        if hero_id in stats_map:
-            continue
-            
-        match_count = stat.get('matchCount', 0)
-        win_count = stat.get('winCount', 0)
+        prev = agg_counts.get(hero_id, (0, 0))
+        agg_counts[hero_id] = (prev[0] + stat.get('matchCount', 0), prev[1] + stat.get('winCount', 0))
+
+    stats_map = {}
+    for hero_id, (match_count, win_count) in agg_counts.items():
         win_rate = round((win_count / match_count * 100), 2) if match_count > 0 else 0.0
-        
         stats_map[hero_id] = {
             'match_count': match_count,
             'win_count': win_count,

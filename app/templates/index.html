@@ -706,9 +706,11 @@
         if (!res.ok) throw new Error('Tier list unavailable');
         const data = await res.json();
         if (data.patch) {
-          patchBadge.textContent = `Patch ${data.patch} • Immortal Live`;
+          const wDays = data.window_days ? ` • Last ${data.window_days}d` : '';
+          patchBadge.textContent = `Patch ${data.patch} • Immortal Ranked${wDays}`;
         }
-        metaRoleLabel.textContent = data.position || 'All Roles';
+        const wTag = data.window_days ? ` (${data.window_days}d)` : '';
+        metaRoleLabel.textContent = (data.position || 'All Roles') + wTag;
         const heroes = data.heroes || [];
         if (!heroes.length) {
           tierListEl.innerHTML = `<div style="color:var(--text-muted);font-size:0.8rem;padding:0.5rem;">No Immortal stats cached yet.</div>`;

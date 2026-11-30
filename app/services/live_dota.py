@@ -137,6 +137,8 @@ class LiveDotaEngine:
         self._lock = Lock()
         self.active_patch: str = "7.42a"
         self.major_patch: str = "7.42"
+        self.active_patch_timestamp: int = 1795507200
+        self.active_window_days: int = 7
         self._last_patch_check: float = 0.0
 
         self.heroes: Dict[str, Dict[str, Any]] = {}
@@ -219,14 +221,18 @@ class LiveDotaEngine:
             if res.status_code == 200:
                 patches = res.json().get("patches") or []
                 if patches:
-                    latest = str(patches[-1].get("patch_number") or self.active_patch)
+                    latest_obj = patches[-1]
+                    latest = str(latest_obj.get("patch_number") or self.active_patch)
+                    latest_ts = int(latest_obj.get("patch_timestamp") or self.active_patch_timestamp)
                     major_candidates = [p["patch_number"] for p in patches if re.match(r"^\d+\.\d+$", str(p.get("patch_number", "")))]
                     latest_major = major_candidates[-1] if major_candidates else latest.rstrip("abcdefgh")
                     if latest != self.active_patch:
                         logger.info("Detected new Dota 2 patch %s (was %s); hot-reloading catalog.", latest, self.active_patch)
+                        self.active_patch_timestamp = latest_ts
                         self._hot_reload_for_new_patch(latest, latest_major)
                     else:
                         self.major_patch = latest_major
+                        self.active_patch_timestamp = latest_ts
         except Exception as err:
             logger.debug("Patch check skipped (%s)", type(err).__name__)
         return self.active_patch
@@ -354,7 +360,11 @@ class LiveDotaEngine:
         return {}
 
     def get_all_role_distributions(self) -> Dict[int, List[Dict[str, Any]]]:
-        """Fetch and cache Divine/Immortal match & win counts across Positions 1-5 for all heroes (2h TTL)."""
+        """
+        Fetch and cache pure IMMORTAL Ranked All Pick match & win counts across Positions 1-5
+        strictly within the last <=7 days AND clipped to active_patch_timestamp so pre-patch
+        games never inflate counts or distort post-patch win rates (2h TTL).
+        """
         self.ensure_fresh_patch()
         now = time.time()
         ts, cached = self._role_dist_cache
@@ -362,36 +372,55 @@ class LiveDotaEngine:
             return cached
 
         all_ids = sorted(self.hero_by_id.keys())
-        q = f"""
-        query {{
-          heroStats {{
-            stats(heroIds: {json.dumps(all_ids)}, bracketBasicIds: [DIVINE_IMMORTAL], groupByPosition: true) {{
-              heroId position matchCount winCount networth goldPerMinute
-            }}
-          }}
-        }}
-        """
+        subqueries = "\n".join(
+            f"p{i}: winDay(heroIds: {json.dumps(all_ids)}, bracketIds: [IMMORTAL], positionIds: [POSITION_{i}], gameModeIds: [ALL_PICK_RANKED], take: 7) {{ heroId day matchCount winCount }}"
+            for i in range(1, 6)
+        )
+        q = f"query {{ heroStats {{\n{subqueries}\n}} }}"
         try:
-            data = self._stratz_post(q, timeout=10)
-            rows = (data.get("heroStats") or {}).get("stats") or []
-            grouped: Dict[int, Dict[str, List[float]]] = defaultdict(lambda: defaultdict(lambda: [0, 0, 0.0, 0.0]))
-            for r in rows:
-                pos = r.get("position")
-                if pos not in POS_NAMES:
-                    continue
-                hid = int(r["heroId"])
-                mc = int(r.get("matchCount") or 0)
-                wc = int(r.get("winCount") or 0)
-                grouped[hid][pos][0] += mc
-                grouped[hid][pos][1] += wc
-                grouped[hid][pos][2] += mc * float(r.get("networth") or 0)
-                grouped[hid][pos][3] += mc * float(r.get("goldPerMinute") or 0)
+            data = self._stratz_post(q, timeout=12)
+            hs = data.get("heroStats") or {}
+            all_days = {
+                int(r["day"])
+                for i in range(1, 6)
+                for r in (hs.get(f"p{i}") or [])
+                if r.get("day") is not None
+            }
+            if not all_days:
+                return cached
+
+            latest_day = max(all_days)
+            seven_day_floor = latest_day - 6 * 86400
+            patch_ts = self.active_patch_timestamp or 0
+            post_patch_days = [d for d in all_days if d >= patch_ts]
+            if patch_ts > seven_day_floor:
+                cutoff_day = min(post_patch_days) if post_patch_days else max(seven_day_floor, patch_ts - (patch_ts % 86400))
+            else:
+                cutoff_day = seven_day_floor
+            if not any(d >= cutoff_day for d in all_days):
+                cutoff_day = latest_day
+
+            used_days = {d for d in all_days if d >= cutoff_day}
+            self.active_window_days = max(1, len(used_days))
+
+            grouped: Dict[int, Dict[str, List[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+            for i in range(1, 6):
+                pos = f"POSITION_{i}"
+                for r in hs.get(f"p{i}") or []:
+                    day_val = int(r.get("day") or 0)
+                    if day_val < cutoff_day:
+                        continue
+                    hid = int(r["heroId"])
+                    mc = int(r.get("matchCount") or 0)
+                    wc = int(r.get("winCount") or 0)
+                    grouped[hid][pos][0] += mc
+                    grouped[hid][pos][1] += wc
 
             out: Dict[int, List[Dict[str, Any]]] = {}
             for hid, pmap in grouped.items():
                 tot = sum(v[0] for v in pmap.values()) or 1
                 entries = []
-                for pos, (mc, wc, nw_sum, gpm_sum) in pmap.items():
+                for pos, (mc, wc) in pmap.items():
                     if mc <= 0:
                         continue
                     entries.append({
@@ -401,8 +430,6 @@ class LiveDotaEngine:
                         "wins": int(wc),
                         "win_rate": round(wc / mc * 100, 1),
                         "pick_share": round(mc / tot * 100, 1),
-                        "avg_networth": round(nw_sum / mc),
-                        "avg_gpm": round(gpm_sum / mc),
                     })
                 entries.sort(key=lambda x: x["matches"], reverse=True)
                 out[hid] = entries
@@ -1246,7 +1273,7 @@ class LiveDotaEngine:
         }
 
     def fetch_immortal_tier_list(self, position: Optional[str] = None, limit: int = 12) -> Dict[str, Any]:
-        """Return live Pos 1-5 Divine/Immortal Meta Tier List with hero icons, win rates, and S/A/B tiers."""
+        """Return live Pos 1-5 pure Immortal Ranked Meta Tier List (<=7d & post-patch) with Bayesian S/A/B tiers."""
         patch = self.ensure_fresh_patch()
         pos_enum = self.parse_role_enum(position) if position and position.upper() != "ALL" else None
         if pos_enum == "SUPPORT_ANY":
@@ -1256,29 +1283,44 @@ class LiveDotaEngine:
         ranked = []
 
         if dists:
+            if pos_enum:
+                pool_total = sum(
+                    e["matches"]
+                    for entries in dists.values()
+                    for e in entries
+                    if e["position"] == pos_enum
+                )
+                min_matches = max(150, int(pool_total * 0.008))
+            else:
+                pool_total = sum(e["matches"] for entries in dists.values() for e in entries)
+                min_matches = max(250, int(pool_total * 0.003))
+
+            prior_games = 350.0
             for hid, entries in dists.items():
                 h = self.hero_by_id.get(hid)
                 if not h:
                     continue
                 if pos_enum:
                     row = next((e for e in entries if e["position"] == pos_enum), None)
-                    if not row or row["matches"] < 250 or row["pick_share"] < 12.0:
+                    if not row or row["matches"] < min_matches or row["pick_share"] < 12.0:
                         continue
                     wr = row["win_rate"]
                     mc = row["matches"]
+                    wc = row["wins"]
                     role_label = POS_NAMES[pos_enum]
                 else:
                     tot_m = sum(e["matches"] for e in entries)
                     tot_w = sum(e["wins"] for e in entries)
-                    if tot_m < 400:
+                    if tot_m < min_matches:
                         continue
                     wr = round(tot_w / tot_m * 100, 1)
                     mc = tot_m
+                    wc = tot_w
                     role_label = entries[0]["label"] if entries else "Core"
 
-                # Meta score weights win rate + log sample confidence (like Dota2ProTracker)
-                score = wr + min(2.5, mc / 6000.0)
-                tier = "S" if wr >= 53.0 else ("A" if wr >= 51.0 else "B")
+                # Empirical Bayes shrunk win rate (keeps S > A > B strictly monotonic while penalizing tiny samples)
+                adj_wr = ((wc + 0.50 * prior_games) / (mc + prior_games)) * 100.0
+                tier = "S" if adj_wr >= 52.0 else ("A" if adj_wr >= 50.8 else "B")
                 ranked.append({
                     "hero_id": hid,
                     "hero_name": h["localized_name"],
@@ -1287,7 +1329,7 @@ class LiveDotaEngine:
                     "win_rate": wr,
                     "matches": mc,
                     "tier": tier,
-                    "_score": score,
+                    "_score": adj_wr,
                 })
 
         ranked.sort(key=lambda x: (x["_score"], x["win_rate"]), reverse=True)
@@ -1296,6 +1338,7 @@ class LiveDotaEngine:
 
         return {
             "patch": patch,
+            "window_days": self.active_window_days,
             "position": POS_NAMES.get(pos_enum, "All Roles") if pos_enum else "All Roles",
             "heroes": ranked[: max(1, min(limit, 30))],
         }

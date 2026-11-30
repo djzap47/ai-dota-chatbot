@@ -288,6 +288,31 @@ class KnowledgeTests(unittest.TestCase):
             self.assertTrue(silencer_items & {"Manta Style", "Black King Bar", "Satanic"})
             self.assertTrue(pa_items & {"Monkey King Bar", "Bloodthorn", "Silver Edge"})
 
+    def test_tier_list_clips_pre_patch_days_and_keeps_tiers_monotonic(self):
+        fake_hs = {
+            "p1": [
+                # Pre-patch day (1795400000 < 1795507200) with huge inflated games & WR — must be excluded!
+                {"heroId": 44, "day": 1795400000, "matchCount": 19000, "winCount": 11000},
+                # Post-patch days (>= 1795507200)
+                {"heroId": 44, "day": 1795651200, "matchCount": 2200, "winCount": 1060},
+                {"heroId": 42, "day": 1795651200, "matchCount": 2000, "winCount": 1080},
+                {"heroId": 18, "day": 1795651200, "matchCount": 8000, "winCount": 4070},
+                {"heroId": 41, "day": 1795651200, "matchCount": 2500, "winCount": 1300},
+            ],
+            "p2": [], "p3": [], "p4": [], "p5": [],
+        }
+        with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
+            live_engine, "active_patch_timestamp", 1795507200
+        ), patch.object(live_engine, "_role_dist_cache", (0.0, {})), patch.object(
+            live_engine, "_stratz_post", return_value={"heroStats": fake_hs}
+        ):
+            tier_data = live_engine.fetch_immortal_tier_list("POSITION_1", limit=10)
+            by_name = {h["hero_name"]: h for h in tier_data["heroes"]}
+            self.assertEqual(by_name["Phantom Assassin"]["matches"], 2200)
+            tier_order = {"S": 0, "A": 1, "B": 2}
+            ranks = [tier_order[h["tier"]] for h in tier_data["heroes"]]
+            self.assertEqual(ranks, sorted(ranks))
+
 
 if __name__ == "__main__":
     unittest.main()
