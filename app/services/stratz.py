@@ -40,6 +40,12 @@ def fetch_hero_stats() -> dict:
           winCount
           matchCount
         }
+        winHour(bracketIds: [IMMORTAL], gameModeIds: [ALL_PICK_RANKED], take: 36) {
+          heroId
+          hour
+          winCount
+          matchCount
+        }
       }
     }
     """
@@ -56,6 +62,7 @@ def fetch_hero_stats() -> dict:
 
     heroes_data = data['data']['constants']['heroes']
     stats_data = data['data']['heroStats']['winDay']
+    hours_data = data['data']['heroStats'].get('winHour') or []
     
     # Map hero metadata: {hero_id: {'name': displayName, 'roles': 'CARRY, ESCAPE, ...'}}
     hero_meta = {}
@@ -69,28 +76,43 @@ def fetch_hero_stats() -> dict:
             'roles': roles_str
         }
     
-    # Aggregate pure Immortal Ranked All Pick games over the post-patch / last <=7 day window
+    # Aggregate pure Immortal Ranked All Pick games over the freshest ~48-60h live window (latest completed day + live hours), clipped to active patch
     all_days = {stat['day'] for stat in stats_data if 'day' in stat}
+    all_hours = {h['hour'] for h in hours_data if 'hour' in h}
     latest_day = max(all_days, default=None)
-    cutoff_day = latest_day - 6 * 86400 if latest_day is not None else None
-    if latest_day is not None:
-        try:
-            from app.services.live_dota import live_engine
-            live_engine.ensure_fresh_patch()
-            patch_ts = live_engine.active_patch_timestamp or 0
-            if patch_ts > cutoff_day:
-                post_days = [d for d in all_days if d >= patch_ts]
-                cutoff_day = min(post_days) if post_days else max(cutoff_day, patch_ts - (patch_ts % 86400))
-        except Exception:
-            pass
+    now_ref = max(all_hours) if all_hours else ((latest_day + 86400) if latest_day is not None else 0)
+    recent_floor = latest_day if latest_day is not None else (now_ref - 2 * 86400 if now_ref else 0)
+    patch_ts = 0
+    try:
+        from app.services.live_dota import live_engine
+        live_engine.ensure_fresh_patch()
+        patch_ts = live_engine.active_patch_timestamp or 0
+    except Exception:
+        pass
+    window_start = max(recent_floor, patch_ts)
+    hour_floor = max(window_start, (latest_day + 86400) if latest_day is not None else 0)
 
     agg_counts = {}
     for stat in stats_data:
-        if cutoff_day is not None and stat.get('day', 0) < cutoff_day:
+        if stat.get('day', 0) < window_start:
             continue
         hero_id = stat['heroId']
         prev = agg_counts.get(hero_id, (0, 0))
         agg_counts[hero_id] = (prev[0] + stat.get('matchCount', 0), prev[1] + stat.get('winCount', 0))
+
+    for hr in hours_data:
+        if hr.get('hour', 0) < hour_floor:
+            continue
+        hero_id = hr['heroId']
+        prev = agg_counts.get(hero_id, (0, 0))
+        agg_counts[hero_id] = (prev[0] + hr.get('matchCount', 0), prev[1] + hr.get('winCount', 0))
+
+    if not agg_counts and latest_day is not None:
+        for stat in stats_data:
+            if stat.get('day') == latest_day:
+                hero_id = stat['heroId']
+                prev = agg_counts.get(hero_id, (0, 0))
+                agg_counts[hero_id] = (prev[0] + stat.get('matchCount', 0), prev[1] + stat.get('winCount', 0))
 
     stats_map = {}
     for hero_id, (match_count, win_count) in agg_counts.items():

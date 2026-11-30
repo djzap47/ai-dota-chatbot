@@ -373,12 +373,13 @@ class LiveDotaEngine:
 
         all_ids = sorted(self.hero_by_id.keys())
         subqueries = "\n".join(
-            f"p{i}: winDay(heroIds: {json.dumps(all_ids)}, bracketIds: [IMMORTAL], positionIds: [POSITION_{i}], gameModeIds: [ALL_PICK_RANKED], take: 7) {{ heroId day matchCount winCount }}"
+            f"p{i}: winDay(heroIds: {json.dumps(all_ids)}, bracketIds: [IMMORTAL], positionIds: [POSITION_{i}], gameModeIds: [ALL_PICK_RANKED], take: 7) {{ heroId day matchCount winCount }}\n"
+            f"h{i}: winHour(heroIds: {json.dumps(all_ids)}, bracketIds: [IMMORTAL], positionIds: [POSITION_{i}], gameModeIds: [ALL_PICK_RANKED], take: 36) {{ heroId hour matchCount winCount }}"
             for i in range(1, 6)
         )
         q = f"query {{ heroStats {{\n{subqueries}\n}} }}"
         try:
-            data = self._stratz_post(q, timeout=12)
+            data = self._stratz_post(q, timeout=14)
             hs = data.get("heroStats") or {}
             all_days = {
                 int(r["day"])
@@ -386,35 +387,66 @@ class LiveDotaEngine:
                 for r in (hs.get(f"p{i}") or [])
                 if r.get("day") is not None
             }
-            if not all_days:
+            all_hours = {
+                int(r["hour"])
+                for i in range(1, 6)
+                for r in (hs.get(f"h{i}") or [])
+                if r.get("hour") is not None
+            }
+            if not all_days and not all_hours:
                 return cached
 
-            latest_day = max(all_days)
-            seven_day_floor = latest_day - 6 * 86400
+            now_ref = max(all_hours) if all_hours else (max(all_days) + 86400)
+            # Use a tight ~48-60h live window (latest completed UTC day + live ~30h winHour)
+            # so falling heroes drop immediately instead of coasting on 5-day-old spikes!
+            latest_completed_day = max(all_days) if all_days else 0
+            recent_floor = latest_completed_day if latest_completed_day else (now_ref - 2 * 86400)
             patch_ts = self.active_patch_timestamp or 0
-            post_patch_days = [d for d in all_days if d >= patch_ts]
-            if patch_ts > seven_day_floor:
-                cutoff_day = min(post_patch_days) if post_patch_days else max(seven_day_floor, patch_ts - (patch_ts % 86400))
-            else:
-                cutoff_day = seven_day_floor
-            if not any(d >= cutoff_day for d in all_days):
-                cutoff_day = latest_day
-
-            used_days = {d for d in all_days if d >= cutoff_day}
-            self.active_window_days = max(1, len(used_days))
+            window_start_ts = max(recent_floor, patch_ts)
 
             grouped: Dict[int, Dict[str, List[int]]] = defaultdict(lambda: defaultdict(lambda: [0, 0]))
+            latest_completed_day_end = (max(all_days) + 86400) if all_days else 0
+            active_span_start: Optional[int] = None
+
+            # 1. Sum all completed post-patch UTC days within the <=7-day window
             for i in range(1, 6):
                 pos = f"POSITION_{i}"
                 for r in hs.get(f"p{i}") or []:
                     day_val = int(r.get("day") or 0)
-                    if day_val < cutoff_day:
+                    if day_val < window_start_ts:
                         continue
+                    active_span_start = day_val if active_span_start is None else min(active_span_start, day_val)
                     hid = int(r["heroId"])
-                    mc = int(r.get("matchCount") or 0)
-                    wc = int(r.get("winCount") or 0)
-                    grouped[hid][pos][0] += mc
-                    grouped[hid][pos][1] += wc
+                    grouped[hid][pos][0] += int(r.get("matchCount") or 0)
+                    grouped[hid][pos][1] += int(r.get("winCount") or 0)
+
+            # 2. Add live hourly buckets not yet rolled into winDay (e.g. yesterday/today up to current hour)
+            hour_floor = max(window_start_ts, latest_completed_day_end)
+            for i in range(1, 6):
+                pos = f"POSITION_{i}"
+                for r in hs.get(f"h{i}") or []:
+                    hr_val = int(r.get("hour") or 0)
+                    if hr_val < hour_floor:
+                        continue
+                    active_span_start = hr_val if active_span_start is None else min(active_span_start, hr_val)
+                    hid = int(r["heroId"])
+                    grouped[hid][pos][0] += int(r.get("matchCount") or 0)
+                    grouped[hid][pos][1] += int(r.get("winCount") or 0)
+
+            # Fallback if a brand-new patch just dropped and neither day nor hour >= window_start_ts has rows yet
+            if not grouped and all_days:
+                fallback_day = max(all_days)
+                active_span_start = fallback_day
+                for i in range(1, 6):
+                    pos = f"POSITION_{i}"
+                    for r in hs.get(f"p{i}") or []:
+                        if int(r.get("day") or 0) == fallback_day:
+                            hid = int(r["heroId"])
+                            grouped[hid][pos][0] += int(r.get("matchCount") or 0)
+                            grouped[hid][pos][1] += int(r.get("winCount") or 0)
+
+            if active_span_start is not None:
+                self.active_window_days = max(1, min(7, round((now_ref - active_span_start + 3600) / 86400)))
 
             out: Dict[int, List[Dict[str, Any]]] = {}
             for hid, pmap in grouped.items():

@@ -291,15 +291,21 @@ class KnowledgeTests(unittest.TestCase):
     def test_tier_list_clips_pre_patch_days_and_keeps_tiers_monotonic(self):
         fake_hs = {
             "p1": [
-                # Pre-patch day (1795400000 < 1795507200) with huge inflated games & WR — must be excluded!
+                # Older day spike (56% WR) — excluded by fresh 48-60h window so falling heroes don't coast!
                 {"heroId": 44, "day": 1795400000, "matchCount": 19000, "winCount": 11000},
-                # Post-patch days (>= 1795507200)
-                {"heroId": 44, "day": 1795651200, "matchCount": 2200, "winCount": 1060},
-                {"heroId": 42, "day": 1795651200, "matchCount": 2000, "winCount": 1080},
-                {"heroId": 18, "day": 1795651200, "matchCount": 8000, "winCount": 4070},
-                {"heroId": 41, "day": 1795651200, "matchCount": 2500, "winCount": 1300},
+                {"heroId": 42, "day": 1795564800, "matchCount": 1000, "winCount": 560},
+                # Latest completed UTC day
+                {"heroId": 44, "day": 1795651200, "matchCount": 1200, "winCount": 580},
+                {"heroId": 42, "day": 1795651200, "matchCount": 1000, "winCount": 520},
+                {"heroId": 18, "day": 1795651200, "matchCount": 4000, "winCount": 2035},
+                {"heroId": 41, "day": 1795651200, "matchCount": 1500, "winCount": 815},
+            ],
+            "h1": [
+                # Live recent hours after latest completed day (1795651200 + 86400 = 1795737600)
+                {"heroId": 42, "hour": 1795741200, "matchCount": 1000, "winCount": 490},
             ],
             "p2": [], "p3": [], "p4": [], "p5": [],
+            "h2": [], "h3": [], "h4": [], "h5": [],
         }
         with patch.object(live_engine, "ensure_fresh_patch", return_value="7.42a"), patch.object(
             live_engine, "active_patch_timestamp", 1795507200
@@ -308,7 +314,10 @@ class KnowledgeTests(unittest.TestCase):
         ):
             tier_data = live_engine.fetch_immortal_tier_list("POSITION_1", limit=10)
             by_name = {h["hero_name"]: h for h in tier_data["heroes"]}
-            self.assertEqual(by_name["Phantom Assassin"]["matches"], 2200)
+            self.assertEqual(by_name["Phantom Assassin"]["matches"], 1200)
+            # Wraith King averages latest completed day (520/1000) + live hours (490/1000) = 1010/2000 = 50.5% (excluding old 56% spike!)
+            self.assertEqual(by_name["Wraith King"]["matches"], 2000)
+            self.assertEqual(by_name["Wraith King"]["win_rate"], 50.5)
             tier_order = {"S": 0, "A": 1, "B": 2}
             ranks = [tier_order[h["tier"]] for h in tier_data["heroes"]]
             self.assertEqual(ranks, sorted(ranks))
