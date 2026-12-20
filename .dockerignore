@@ -1,0 +1,43 @@
+# Git & CI
+.git
+.gitignore
+.gitattributes
+.github
+.editorconfig
+
+# Local secrets & environments
+.env
+.env.*
+.venv
+venv
+ENV
+.venv-*
+.vercel
+
+# Python bytecode & caches
+__pycache__
+*.py[cod]
+*$py.class
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.coverage
+htmlcov
+
+# Tests, docs & local artifacts
+tests
+docs
+migrations
+scratch
+*.log
+*.sqlite3*
+*.md
+LICENSE
+vercel.json
+
+# IDE & OS metadata
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+Desktop.ini

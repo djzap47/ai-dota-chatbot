@@ -21,6 +21,7 @@
   <img src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white" alt="Python 3.12 and newer">
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
   <img src="https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL with pgvector">
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-e3b675" alt="MIT license"></a>
 </p>
 
@@ -147,6 +148,36 @@ python -m uvicorn api.index:app --reload --port 8000
 
 For terminal chat, run `python bot.py` in a separate terminal with the environment activated (`clear` resets conversation memory; `exit` quits).
 
+## Run with Docker
+
+You can run the full **FastAPI + PostgreSQL (`pgvector`)** stack locally with [Dockerfile](Dockerfile) and [docker-compose.yml](docker-compose.yml) without setting up an external Supabase project:
+
+```bash
+cp .env.example .env   # add GOOGLE_API_KEY and STRATZ_API_KEY
+docker compose up --build
+```
+
+On first boot, the `db` service (`pgvector/pgvector:pg16`) automatically initializes [schema.sql](schema.sql) and persists data in the `pgdata` volume while `web` runs as a non-root user with a built-in `/health` check. Once running, visit [localhost:8000](http://localhost:8000/) or run one-off tasks inside the container:
+
+```bash
+# Populate local pgvector knowledge index and Immortal stats
+docker compose run --rm web python scripts/bulk_ingest_all_dota_knowledge.py
+docker compose run --rm web python scripts/run_scraper.py
+
+# Run the terminal chatbot inside the container
+docker compose run --rm -it web python bot.py
+
+# Stop and remove containers (add -v to reset the local database volume)
+docker compose down
+```
+
+To run only the application container against your existing Supabase database instead of the local `db` container:
+
+```bash
+docker build -t ai-dota-tracker .
+docker run --rm -p 8000:8000 --env-file .env ai-dota-tracker
+```
+
 ## API at a glance
 
 | Method | Path | Purpose |
@@ -218,7 +249,7 @@ python -m compileall -q api app scripts bot.py
 git diff --check
 ```
 
-Offline regression and security tests use local datasets and mocked services, requiring no API keys or network access. GitHub Actions runs them on Python 3.12 and 3.14, audits `requirements.txt` with `pip-audit`, and runs PostgreSQL/pgvector integration tests (`TEST_DATABASE_URL` pointing to `dota_test`).
+Offline regression and security tests use local datasets and mocked services, requiring no API keys or network access. GitHub Actions runs them on Python 3.12 and 3.14, audits `requirements.txt` with `pip-audit`, runs PostgreSQL/pgvector integration tests (`TEST_DATABASE_URL` pointing to `dota_test`), and verifies the Docker Compose build and container health checks.
 
 For dependency updates, edit `requirements.in`, compile `requirements.txt` with `uv`, reinstall, and run the checks above:
 
