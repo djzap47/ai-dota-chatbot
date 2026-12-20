@@ -17,6 +17,6 @@ langchain-google-genai
 anyio>=4.14.2
 certifi>=2026.10.19
 cryptography>=50.0.0
-langsmith>=0.8.18
+langsmith>=0.18.0
 pyasn1>=0.6.5
 urllib3>=2.8.0
