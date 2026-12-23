@@ -180,18 +180,6 @@ def parse_all_heroes() -> List[Tuple[str, str, str]]:
         if shard:
             parts.append(f"Aghanim's Shard Upgrade: {shard}")
 
-        # Facets
-        facets = hab_data.get("facets", [])
-        if facets and isinstance(facets, list):
-            facet_lines = []
-            for f in facets:
-                if isinstance(f, dict):
-                    ftitle = f.get("title", f.get("name", ""))
-                    fdesc = clean_text(f.get("description", ""))
-                    facet_lines.append(f"• {ftitle}: {fdesc}")
-            if facet_lines:
-                parts.append("Hero Facets:\n" + "\n".join(facet_lines))
-
         content = "\n\n".join(parts)
         chunks.append((cat, title, content[:1600]))
 

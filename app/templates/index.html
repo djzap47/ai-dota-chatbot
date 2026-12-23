@@ -1112,12 +1112,21 @@
           body: JSON.stringify({ role: draftRole.value, allies: alliesNames, enemies: enemiesNames })
         });
         removeTypingIndicator();
-        const card = await res.json();
+        const contentType = res.headers.get('content-type') || '';
+        const card = contentType.includes('application/json')
+          ? await res.json()
+          : { detail: `Service unavailable (${res.status}). Please try again later.` };
+        if (!res.ok) {
+          appendMessage(`⚠️ ${card.detail || 'Unable to compute draft recommendations.'}`, false);
+          return;
+        }
         const topSummary = (card.recommendations || []).map(r => `#${r.rank} ${r.hero_name} (${r.draft_score})`).join(', ');
         const replyTxt = `Top ${roleLabel} picks based on live STRATZ synergy & counter data: ${topSummary}. Click Counter Build on any hero for an adapted 4-phase item build.`;
         appendMessage(replyTxt, false, card);
         chatHistory.push({ role: 'user', content: promptTxt });
         chatHistory.push({ role: 'assistant', content: replyTxt });
+        if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
+        clearChatBtn.textContent = `Clear Memory (${chatHistory.length / 2})`;
       } catch (err) {
         removeTypingIndicator();
         appendMessage(`⚠️ Unable to compute draft recommendations: ${err.message}`, false);

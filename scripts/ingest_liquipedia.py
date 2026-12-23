@@ -65,8 +65,8 @@ def fetch_hero_liquipedia_chunks(hero_name: str) -> List[Dict[str, str]]:
         idx = s.get("index")
         if "upgrades" in line or "aghanim" in line:
             target_sections.append((idx, f"{hero_name} - Aghanim's Scepter & Shard Upgrades"))
-        elif "innate" in line or "facets" in line:
-            target_sections.append((idx, f"{hero_name} - Innate & Facets"))
+        elif "innate" in line:
+            target_sections.append((idx, f"{hero_name} - Innate Ability"))
         elif "abilities" in line:
             target_sections.append((idx, f"{hero_name} - Abilities"))
 

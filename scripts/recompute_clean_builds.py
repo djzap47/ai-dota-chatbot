@@ -726,5 +726,6 @@ def build_all_clean_hero_builds(stratz_path: Optional[Path] = None):
 
 
 if __name__ == "__main__":
-    default_stratz = Path(r"C:\Users\evgen\.gemini\antigravity\brain\51e48ceb-8255-465a-aa55-da9aae6480df\scratch\stratz_role_items_742a.json")
-    build_all_clean_hero_builds(default_stratz if default_stratz.exists() else None)
+    snapshot_arg = sys.argv[1] if len(sys.argv) > 1 else os.getenv("STRATZ_SNAPSHOT_PATH", "")
+    stratz_snapshot = Path(snapshot_arg) if snapshot_arg else None
+    build_all_clean_hero_builds(stratz_snapshot if stratz_snapshot and stratz_snapshot.exists() else None)
